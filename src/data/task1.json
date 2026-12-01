@@ -1,0 +1,1317 @@
+[
+  {
+    "id": "t1-line-01",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Grid-Scale Energy Storage Capacity by Technology (2016–2026)",
+    "prompt": "The line graph below shows the installed utility-scale energy storage capacity (in gigawatt-hours) across four storage technologies in a European power network between 2016 and 2026.",
+    "visual": {
+      "kind": "line",
+      "title": "Installed Utility-Scale Energy Storage Capacity (2016–2026)",
+      "subtitle": "Measured at year-end across four grid-balancing technologies",
+      "unit": "GWh",
+      "labels": ["2016", "2018", "2020", "2022", "2024", "2026"],
+      "series": [
+        {
+          "label": "Lithium-iron battery banks",
+          "data": [1.4, 3.2, 7.8, 16.5, 29.0, 42.6],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Pumped hydro reservoirs",
+          "data": [24.0, 24.5, 25.1, 25.8, 26.4, 27.0],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Compressed air caverns",
+          "data": [1.1, 1.5, 2.3, 4.0, 6.8, 10.4],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        },
+        {
+          "label": "Thermal molten-salt tanks",
+          "data": [3.6, 4.4, 5.2, 5.9, 6.1, 6.3],
+          "pattern": "dots",
+          "dashStyle": "dash_dot"
+        }
+      ],
+      "footnote": "Figures for 2026 reflect commissioned grid assets as of Q4."
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Lithium-iron battery storage grew exponentially from a minor contributor in 2016 to overtake pumped hydro around 2023–2024 and become the dominant technology by 2026, while the other three technologies rose modestly.",
+      "Lithium-iron battery banks surged thirtyfold from 1.4 GWh in 2016 to 42.6 GWh in 2026, crossing above pumped hydro between 2022 (16.5 GWh) and 2024 (29.0 GWh vs 26.4 GWh).",
+      "Pumped hydro started overwhelmingly highest at 24.0 GWh in 2016 but experienced slow, steady growth of only 3.0 GWh over the decade to reach 27.0 GWh.",
+      "Compressed air caverns overtook thermal molten-salt tanks in 2024 (6.8 GWh vs 6.1 GWh), finishing at 10.4 GWh compared with 6.3 GWh for thermal storage."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-02",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Weekday Commuter Mode Share in a Nordic Metropolitan Area (2015–2025)",
+    "prompt": "The graph below illustrates the percentage of employed adults using four primary weekday commuting arrangements in a Nordic metropolitan region from 2015 to 2025.",
+    "visual": {
+      "kind": "line",
+      "title": "Primary Weekday Commuting Arrangements (2015–2025)",
+      "subtitle": "Share of employed residents aged 20–64",
+      "unit": "% of workers",
+      "labels": ["2015", "2017", "2019", "2021", "2023", "2025"],
+      "series": [
+        {
+          "label": "Private petrol/diesel car",
+          "data": [46, 43, 39, 28, 25, 21],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Metro and suburban rail",
+          "data": [31, 33, 35, 22, 34, 38],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Remote or home-based work",
+          "data": [8, 9, 11, 36, 24, 23],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        },
+        {
+          "label": "Cycle and e-bike network",
+          "data": [15, 15, 15, 14, 17, 18],
+          "pattern": "dots",
+          "dashStyle": "dash_dot"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Private internal-combustion car commuting declined steadily across the entire period, whereas metro/rail recovered from a sharp 2021 dip to become the leading mode by 2025 and remote working settled well above pre-2021 levels.",
+      "In 2021, remote work spiked dramatically from 11% (2019) to 36%, temporarily surpassing both car (28%) and rail (22%), before stabilising at 23–24% in 2023–2025.",
+      "Private petrol/diesel car usage more than halved from 46% in 2015 to 21% in 2025, falling below remote work in 2025 (21% vs 23%).",
+      "Cycling and e-bikes remained the most stable mode throughout, hovering at 14–15% until 2021 before edging up to 18% in 2025."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-03",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Freshwater Supply Sources in an Arid Coastal City (2014–2024)",
+    "prompt": "The line graph compares the annual volume of municipal water supplied from three different sources in an arid coastal city between 2014 and 2024.",
+    "visual": {
+      "kind": "line",
+      "title": "Municipal Freshwater Supply by Source (2014–2024)",
+      "subtitle": "Annual delivered volume in million cubic metres",
+      "unit": "million m³",
+      "labels": ["2014", "2016", "2018", "2020", "2022", "2024"],
+      "series": [
+        {
+          "label": "Groundwater aquifers",
+          "data": [142, 134, 118, 96, 78, 62],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Reverse-osmosis desalination",
+          "data": [48, 64, 88, 115, 139, 158],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Purified recycled wastewater",
+          "data": [19, 25, 34, 49, 66, 81],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Reliance on natural groundwater aquifers fell markedly over the decade, whereas reverse-osmosis desalination and purified recycled wastewater both expanded substantially, increasing total municipal supply overall.",
+      "Groundwater extraction dropped by more than half from 142 million m³ in 2014 to 62 million m³ in 2024.",
+      "Desalination more than tripled from 48 million m³ to 158 million m³, overtaking groundwater between 2018 (88 vs 118) and 2020 (115 vs 96).",
+      "Purified recycled wastewater quadrupled from 19 million m³ in 2014 to 81 million m³ in 2024, surpassing groundwater between 2022 and 2024."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-01",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "University Research Funding Allocation Across Five Faculties (2018 vs 2025)",
+    "prompt": "The bar chart shows the distribution of external research grant funding (in million USD) awarded to five academic faculties across a consortium of national universities in 2018, 2021, and 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "External Research Grant Funding by Faculty",
+      "subtitle": "Consortium totals across three benchmark years",
+      "unit": "USD million",
+      "labels": [
+        "AI & Computing",
+        "Clean Energy",
+        "Biomedical Sciences",
+        "Civil Engineering",
+        "Humanities & Law"
+      ],
+      "series": [
+        {
+          "label": "2018",
+          "data": [64, 52, 118, 49, 28],
+          "pattern": "solid_light_grey"
+        },
+        {
+          "label": "2021",
+          "data": [98, 79, 136, 51, 27],
+          "pattern": "diagonal_hatch"
+        },
+        {
+          "label": "2025",
+          "data": [154, 122, 141, 54, 26],
+          "pattern": "solid_black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Grant funding grew sharply in AI & Computing and Clean Energy between 2018 and 2025, rose moderately in Biomedical Sciences and marginally in Civil Engineering, and edged down slightly in Humanities & Law.",
+      "AI & Computing recorded the steepest surge, more than doubling from $64m in 2018 to $154m in 2025 and overtaking Biomedical Sciences ($141m) to become the top-funded faculty.",
+      "Biomedical Sciences led in both 2018 ($118m) and 2021 ($136m) before slipping to second place in 2025 ($141m), while Clean Energy more than doubled from $52m to $122m.",
+      "Humanities & Law received the lowest funding in every year and was the only discipline to decline, dipping from $28m to $26m."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-02",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Post-Consumer Packaging Recovery Rates by Material in Four Countries (2025)",
+    "prompt": "The bar chart compares the percentage of post-consumer packaging waste recovered through recycling in four industrialised countries across three material categories in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "Packaging Recycling Recovery Rates by Material (2025)",
+      "subtitle": "Percentage of collected post-consumer packaging reprocessed",
+      "unit": "% recycled",
+      "labels": ["Germany", "South Korea", "Canada", "Australia"],
+      "series": [
+        {
+          "label": "Corrugated paper & board",
+          "data": [88, 85, 76, 79],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Aluminium & steel cans",
+          "data": [84, 78, 67, 64],
+          "pattern": "diagonal_hatch"
+        },
+        {
+          "label": "Rigid & flexible plastics",
+          "data": [54, 61, 31, 27],
+          "pattern": "dots"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Across all four nations, corrugated paper/board achieved the highest recycling rate and plastics the lowest, with Germany and South Korea substantially outperforming Canada and Australia overall.",
+      "Paper & board recovery was uniformly high, ranging from 76% in Canada to a peak of 88% in Germany.",
+      "Plastic packaging showed the widest international gap: South Korea led at 61% and Germany reached 54%, roughly double the rates in Canada (31%) and Australia (27%).",
+      "Metal can recycling was second highest in every country, spanning 84% in Germany and 78% in South Korea down to 67% in Canada and 64% in Australia."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-03",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Weekly Digital Screen Time by Activity and Age Group (2025)",
+    "prompt": "The chart below shows the average number of hours per week spent on three non-work digital screen activities by four adult age brackets in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "Average Non-Work Screen Hours per Week by Age Group (2025)",
+      "subtitle": "Self-reported leisure digital consumption",
+      "unit": "hours / week",
+      "labels": ["18–24", "25–39", "40–54", "55–69"],
+      "series": [
+        {
+          "label": "Short-form video & social feeds",
+          "data": [16.5, 12.0, 7.5, 4.2],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Long-form streaming & TV apps",
+          "data": [8.4, 10.6, 11.8, 12.5],
+          "pattern": "cross_hatch"
+        },
+        {
+          "label": "Interactive gaming & virtual worlds",
+          "data": [9.2, 6.8, 3.4, 1.6],
+          "pattern": "horizontal_stripe"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Younger adults spent considerably more leisure screen time overall—dominated by short-form video and gaming—whereas long-form streaming increased steadily with age and was the primary digital pastime for adults aged 40 and over.",
+      "Adults aged 18–24 logged the highest combined hours (34.1 hours/week), led by 16.5 hours on short-form video, which dropped almost fourfold to 4.2 hours among 55–69-year-olds.",
+      "Interactive gaming followed a similar downward age gradient from 9.2 hours (18–24) to just 1.6 hours (55–69).",
+      "Conversely, long-form streaming rose consistently across older brackets from 8.4 hours (18–24) to 12.5 hours (55–69), surpassing short-form video in both the 40–54 and 55–69 groups."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-pie-01",
+    "type": "pie_chart",
+    "questionType": "academic_report",
+    "title": "Household Monthly Expenditure Breakdown in an East Asian City (2014 vs 2025)",
+    "prompt": "The two pie charts compare the proportion of average monthly household expenditure allocated to five budget categories in an East Asian metropolis in 2014 and 2025.",
+    "visual": {
+      "kind": "pie",
+      "title": "Share of Monthly Household Expenditure (2014 vs 2025)",
+      "subtitle": "Percentage of disposable household budget",
+      "unit": "%",
+      "labels": [
+        "Housing & utilities",
+        "Food & dining",
+        "Transport & mobility",
+        "Healthcare & wellness",
+        "Digital services & leisure"
+      ],
+      "series": [
+        {
+          "label": "2014",
+          "data": [29, 27, 18, 11, 15]
+        },
+        {
+          "label": "2025",
+          "data": [37, 22, 12, 16, 13]
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Between 2014 and 2025, housing & utilities consolidated its position as the largest household expense and healthcare also expanded, while the shares spent on food, transport, and digital/leisure contracted.",
+      "Housing & utilities rose by 8 percentage points from 29% to 37%, accounting for well over a third of total spending by 2025.",
+      "Healthcare & wellness grew from the smallest category in 2014 (11%) to 16% in 2025, overtaking both transport (12%) and digital services & leisure (13%).",
+      "Food & dining remained the second-largest item despite falling from 27% to 22%, while transport recorded the sharpest proportional drop from 18% to 12%."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-pie-02",
+    "type": "pie_chart",
+    "questionType": "academic_report",
+    "title": "Industrial Electricity Generation Mix in an Island Grid (2015 vs 2025)",
+    "prompt": "The pie charts illustrate the percentage of electricity generated from five energy sources on a mid-sized island power grid in 2015 and 2025.",
+    "visual": {
+      "kind": "pie",
+      "title": "Island Grid Electricity Generation by Source (2015 vs 2025)",
+      "subtitle": "Share of annual megawatt-hours generated",
+      "unit": "%",
+      "labels": [
+        "Imported diesel & fuel oil",
+        "Offshore & coastal wind",
+        "Utility & rooftop solar",
+        "Geothermal steam",
+        "Biomass & waste-to-energy"
+      ],
+      "series": [
+        {
+          "label": "2015",
+          "data": [62, 14, 6, 11, 7]
+        },
+        {
+          "label": "2025",
+          "data": [19, 34, 25, 14, 8]
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Over the decade, the island transitioned decisively from heavy dependence on imported diesel/fuel oil (nearly two-thirds in 2015) to a predominantly renewable grid led by wind and solar (combined 59% in 2025).",
+      "Imported diesel & fuel oil plummeted from 62% in 2015 to 19% in 2025, dropping from first to third place.",
+      "Offshore & coastal wind more than doubled from 14% to 34% to become the single largest power source, while solar surged more than fourfold from 6% to 25%.",
+      "Geothermal (11% to 14%) and biomass/waste-to-energy (7% to 8%) remained comparatively stable baseload contributors."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-pie-03",
+    "type": "pie_chart",
+    "questionType": "academic_report",
+    "title": "Causes of Commercial Microplastic Release in a River Basin (2025)",
+    "prompt": "The pie chart below shows the estimated contribution of five sources to microplastic particle emissions entering a major European river basin in 2025.",
+    "visual": {
+      "kind": "pie",
+      "title": "Sources of Microplastic Emissions in River Basin (2025)",
+      "subtitle": "Share of total annual mass (1,850 metric tonnes)",
+      "unit": "%",
+      "labels": [
+        "Road tyre abrasion",
+        "Synthetic textile laundry",
+        "Industrial polymer pellets",
+        "Exterior architectural coatings",
+        "Agricultural mulch film"
+      ],
+      "series": [
+        {
+          "label": "2025 Share of Emissions",
+          "data": [41, 24, 15, 12, 8]
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Road tyre abrasion and synthetic textile laundry together accounted for nearly two-thirds (65%) of all microplastic release into the basin, dwarfing industrial, architectural, and agricultural sources.",
+      "Road tyre abrasion was by far the dominant contributor at 41%, exceeding the combined share of industrial polymer pellets (15%), architectural coatings (12%), and agricultural mulch film (8%).",
+      "Synthetic textile laundry ranked second at roughly a quarter (24%) of total mass.",
+      "Agricultural mulch film represented the smallest share at 8%, half the level of industrial polymer pellets (15%)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-01",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "High-Speed Rail Corridor Performance in Five Countries (2025)",
+    "prompt": "The table below provides operational data on five national high-speed rail corridors in 2025, comparing route length, annual passenger ridership, average commercial speed, punctuality, and ticket price per kilometre.",
+    "visual": {
+      "kind": "table",
+      "title": "Selected High-Speed Rail Corridor Metrics (2025)",
+      "subtitle": "Operational benchmarks for flagship intercity trunk lines",
+      "unit": "Various operational units",
+      "headers": [
+        "Corridor (Country)",
+        "Route Length (km)",
+        "Annual Riders (millions)",
+        "Avg. Speed (km/h)",
+        "On-Time Arrival (%)",
+        "Avg. Fare (USD / km)"
+      ],
+      "rows": [
+        ["Tokyo–Osaka (Japan)", 515, 158.4, 243, 98.6, 0.21],
+        ["Beijing–Shanghai (China)", 1318, 214.0, 292, 96.2, 0.12],
+        ["Paris–Lyon (France)", 425, 44.8, 256, 91.4, 0.19],
+        ["Madrid–Barcelona (Spain)", 621, 31.5, 248, 94.1, 0.14],
+        ["Seoul–Busan (South Korea)", 417, 68.2, 218, 97.5, 0.13]
+      ],
+      "footnote": "On-time arrival is defined as arriving within 5 minutes of scheduled timetable."
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Beijing–Shanghai was by far the longest, fastest, and most heavily used corridor while charging the lowest fare per kilometre, whereas Tokyo–Osaka led in punctuality and carried the highest passenger density relative to length alongside the highest per-kilometre fare.",
+      "Beijing–Shanghai spanned 1,318 km (more than double any other route), carried 214.0 million riders at 292 km/h, and cost just $0.12/km.",
+      "Tokyo–Osaka (515 km) ranked second in ridership (158.4 million) and first in punctuality (98.6%), but charged the highest average fare ($0.21/km), closely followed by Paris–Lyon ($0.19/km).",
+      "Seoul–Busan was the shortest corridor (417 km) with the slowest commercial speed (218 km/h) yet achieved the second-best punctuality (97.5%) and third-highest ridership (68.2 million), outperforming longer European routes."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-02",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "Hospital Telemedicine Consultation Uptake by Medical Specialty (2020–2025)",
+    "prompt": "The table below shows the percentage of outpatient consultations conducted remotely via telemedicine across six medical specialties in a national health system in 2020, 2022, and 2025, together with patient satisfaction scores in 2025.",
+    "visual": {
+      "kind": "table",
+      "title": "Outpatient Telemedicine Share and Patient Satisfaction",
+      "subtitle": "National public hospital network data",
+      "unit": "% of consultations / score out of 100",
+      "headers": [
+        "Medical Specialty",
+        "2020 Remote (%)",
+        "2022 Remote (%)",
+        "2025 Remote (%)",
+        "2025 Satisfaction (/100)"
+      ],
+      "rows": [
+        ["Mental Health & Psychiatry", 44.0, 56.5, 63.2, 89],
+        ["Endocrinology & Diabetes", 29.5, 34.0, 38.6, 86],
+        ["General Family Practice", 48.2, 31.4, 24.8, 81],
+        ["Dermatology", 21.0, 26.8, 31.5, 84],
+        ["Cardiology Follow-up", 24.6, 20.5, 18.2, 78],
+        ["Orthopaedics & Physiotherapy", 15.4, 10.2, 8.5, 72]
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Telemedicine diverged sharply by specialty between 2020 and 2025—continuing to grow in Mental Health, Endocrinology, and Dermatology while retreating in General Practice, Cardiology, and Orthopaedics—with higher remote shares closely aligned with higher 2025 patient satisfaction.",
+      "Mental Health & Psychiatry rose steadily from 44.0% (second behind General Practice's 48.2% in 2020) to 63.2% in 2025 and achieved the highest satisfaction score (89/100).",
+      "General Family Practice nearly halved from 48.2% in 2020 to 24.8% in 2025, while Orthopaedics remained lowest throughout, falling from 15.4% to 8.5% with the lowest satisfaction (72/100).",
+      "Endocrinology (29.5% to 38.6%, 86/100) and Dermatology (21.0% to 31.5%, 84/100) both expanded consistently over the five-year span."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-03",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "Urban Tree Canopy, Surface Temperature and Stormwater Retention in Six Districts (2025)",
+    "prompt": "The table compares six districts of a subtropical city in 2025 in terms of tree canopy coverage, population density, mean summer afternoon surface temperature, and annual municipal cooling expenditure per resident.",
+    "visual": {
+      "kind": "table",
+      "title": "Urban Microclimate and Tree Canopy Indicators by District (2025)",
+      "subtitle": "Municipal environmental audit across six urban zones",
+      "unit": "District-level environmental metrics",
+      "headers": [
+        "City District",
+        "Tree Canopy (%)",
+        "Residents per km²",
+        "Summer Surface Temp (°C)",
+        "Cooling Spend (USD / resident)"
+      ],
+      "rows": [
+        ["Hillcrest Greenway", 42.5, 3100, 31.2, 118],
+        ["Riverbend North", 34.0, 4850, 32.6, 142],
+        ["Old University Quarter", 27.8, 6900, 34.1, 169],
+        ["Central Financial Core", 11.4, 14200, 38.4, 264],
+        ["East Docklands Industrial", 7.2, 2400, 39.7, 248],
+        ["Midtown Transit Hub", 15.6, 11600, 36.9, 225]
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Districts with denser tree canopy consistently experienced lower summer surface temperatures and substantially lower per-resident cooling expenditure, whereas sparsely vegetated commercial and industrial zones recorded the most severe urban heat.",
+      "Hillcrest Greenway had the highest canopy (42.5%), lowest surface temperature (31.2 °C), and lowest cooling spend ($118/resident), contrasting sharply with East Docklands Industrial (7.2% canopy, 39.7 °C) and Central Financial Core (11.4% canopy, 38.4 °C).",
+      "East Docklands Industrial was an outlier in population density: despite having the fewest residents (2,400/km²), its minimal 7.2% canopy coincided with the hottest surface temperature (39.7 °C) and second-highest cooling cost ($248).",
+      "Central Financial Core combined the highest density (14,200/km²) with low canopy (11.4%) and the highest cooling expenditure ($264/resident, more than double Hillcrest Greenway)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-mixed-01",
+    "type": "mixed_charts",
+    "questionType": "academic_report",
+    "title": "Rooftop Solar Installations and Average System Payback Period (2016–2026)",
+    "prompt": "The chart below combines a bar graph showing the annual number of residential rooftop solar installations (in thousands) with a line graph showing the average household payback period (in years) in an Australian state between 2016 and 2026.",
+    "visual": {
+      "kind": "mixed",
+      "title": "Residential Rooftop Solar Uptake vs Payback Period (2016–2026)",
+      "subtitle": "Bars: annual installations (left axis) · Line: payback time (right axis)",
+      "unit": "thousand systems",
+      "secondaryUnit": "years to break even",
+      "labels": ["2016", "2018", "2020", "2022", "2024", "2026"],
+      "series": [
+        {
+          "label": "Annual residential installations",
+          "data": [38, 54, 82, 96, 118, 134],
+          "pattern": "diagonal_hatch",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Installations paired with home battery",
+          "data": [3, 7, 15, 29, 52, 78],
+          "pattern": "solid_black",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Average payback period",
+          "data": [8.6, 7.1, 5.8, 5.2, 4.4, 3.9],
+          "pattern": "solid_black",
+          "dashStyle": "solid",
+          "chartType": "line",
+          "yAxisID": "y1"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Annual residential solar installations and battery-paired systems both climbed markedly from 2016 to 2026 in clear inverse correlation with the average payback period, which more than halved over the same decade.",
+      "Total annual rooftop installations rose more than threefold from 38,000 in 2016 to 134,000 in 2026.",
+      "Battery-paired installations grew far faster proportionally, surging from just 3,000 (under 8% of installations) in 2016 to 78,000 (over half of all new installations) in 2026.",
+      "Meanwhile, average household break-even time fell continuously from 8.6 years in 2016 to 3.9 years in 2026, with the steepest drop occurring between 2016 and 2020 (8.6 to 5.8 years)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-mixed-02",
+    "type": "mixed_charts",
+    "questionType": "academic_report",
+    "title": "Municipal Food Waste Collected and Landfill Methane Intensity (2017–2025)",
+    "prompt": "The chart below shows the annual tonnage of municipal food waste processed via composting and anaerobic digestion (bars) alongside landfill methane emissions per resident (line) in a UK city between 2017 and 2025.",
+    "visual": {
+      "kind": "mixed",
+      "title": "Organic Waste Diversion and Landfill Methane Intensity (2017–2025)",
+      "subtitle": "Bars: diverted organic tonnage (left axis) · Line: methane per capita (right axis)",
+      "unit": "thousand tonnes",
+      "secondaryUnit": "kg CH₄ / resident",
+      "labels": ["2017", "2019", "2021", "2023", "2025"],
+      "series": [
+        {
+          "label": "Anaerobic biogas digestion",
+          "data": [14, 26, 48, 74, 92],
+          "pattern": "solid_black",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Municipal windrow composting",
+          "data": [28, 32, 35, 34, 33],
+          "pattern": "dots",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Landfill methane per resident",
+          "data": [31.5, 27.2, 20.4, 14.8, 11.2],
+          "pattern": "solid_black",
+          "dashStyle": "dashed",
+          "chartType": "line",
+          "yAxisID": "y1"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: As municipal food waste diversion expanded dramatically—driven almost entirely by anaerobic biogas digestion—per-resident landfill methane emissions declined by roughly two-thirds between 2017 and 2025.",
+      "Anaerobic biogas digestion increased more than sixfold from 14,000 tonnes in 2017 to 92,000 tonnes in 2025, overtaking windrow composting between 2019 (26k vs 32k) and 2021 (48k vs 35k).",
+      "Municipal windrow composting rose slightly from 28,000 tonnes in 2017 to 35,000 tonnes in 2021 before plateauing at 33,000–34,000 tonnes.",
+      "Landfill methane intensity fell consistently from 31.5 kg CH₄ per resident in 2017 to 11.2 kg in 2025, dropping fastest between 2019 and 2023 as biogas capacity surged."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-mixed-03",
+    "type": "mixed_charts",
+    "questionType": "academic_report",
+    "title": "Public EV Fast-Charging Hubs and Charger Utilisation Rate (2019–2025)",
+    "prompt": "The mixed chart illustrates the number of urban and highway fast-charging ports installed in a European country (bars) together with the average daily utilisation rate of public chargers (line) from 2019 to 2025.",
+    "visual": {
+      "kind": "mixed",
+      "title": "Fast-Charging Infrastructure vs Average Daily Utilisation (2019–2025)",
+      "subtitle": "Bars: active DC fast ports (left axis) · Line: daily time in use (right axis)",
+      "unit": "thousand ports",
+      "secondaryUnit": "% of day active",
+      "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+      "series": [
+        {
+          "label": "Urban retail & kerbside fast ports",
+          "data": [2.4, 3.8, 6.2, 9.5, 14.1, 19.8, 25.4],
+          "pattern": "solid_black",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Motorway transit corridor fast ports",
+          "data": [1.8, 2.5, 3.9, 5.8, 8.4, 11.6, 15.0],
+          "pattern": "horizontal_stripe",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Average daily charger utilisation",
+          "data": [9.5, 8.2, 11.8, 15.4, 18.6, 17.9, 17.2],
+          "pattern": "solid_black",
+          "dashStyle": "solid",
+          "chartType": "line",
+          "yAxisID": "y1"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Both urban and motorway fast-charging ports expanded rapidly every year from 2019 to 2025, while daily charger utilisation dipped briefly in 2020, climbed to a 2023 peak, and moderated slightly in 2024–2025 as port supply caught up with demand.",
+      "Urban fast ports grew more than tenfold from 2,400 to 25,400, consistently outnumbering motorway ports, which increased more than eightfold from 1,800 to 15,000.",
+      "Average daily utilisation fell from 9.5% in 2019 to a low of 8.2% in 2020 before doubling to a peak of 18.6% in 2023.",
+      "Between 2023 and 2025, despite total fast ports rising from 22,500 to 40,400 combined, utilisation eased gently from 18.6% to 17.2%."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-01",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Natural Urban Sponge-Basin and Aquifer Recharge Cycle",
+    "prompt": "The diagram below illustrates the natural hydrological cycle within a vegetated coastal sponge-basin and underlying limestone aquifer.",
+    "visual": {
+      "kind": "process",
+      "variant": "natural_cycle",
+      "title": "Vegetated Coastal Sponge-Basin Hydrological Cycle",
+      "subtitle": "Continuous six-stage natural filtration, storage, and evapotranspiration loop",
+      "isCyclic": true,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Coastal Cloud Condensation",
+          "description": "Moist marine air cools over coastal hills, condensing into seasonal rain clouds.",
+          "icon": "cloud"
+        },
+        {
+          "step": 2,
+          "label": "Canopy Interception",
+          "description": "Rainfall is slowed by native tree foliage, preventing topsoil erosion on slopes.",
+          "icon": "leaf"
+        },
+        {
+          "step": 3,
+          "label": "Reed-Bed Biofiltration",
+          "description": "Surface runoff collects in wetland reed beds where roots trap silt and excess nitrates.",
+          "icon": "filter"
+        },
+        {
+          "step": 4,
+          "label": "Limestone Percolation",
+          "description": "Clarified water seeps downward through porous sand and fractured limestone strata.",
+          "icon": "water"
+        },
+        {
+          "step": 5,
+          "label": "Aquifer Storage & Spring Discharge",
+          "description": "Deep groundwater replenishes the freshwater lens and feeds lowland streams.",
+          "icon": "recycle"
+        },
+        {
+          "step": 6,
+          "label": "Solar Evapotranspiration",
+          "description": "Solar heat evaporates surface water and transpires moisture from wetland plants back skyward.",
+          "icon": "sun"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: This is a continuous six-stage closed natural cycle in which coastal precipitation is slowed and biologically filtered by vegetation before recharging a deep limestone aquifer and returning moisture to the atmosphere via solar evapotranspiration.",
+      "Above-ground stages (Steps 1–3) move water from marine cloud condensation through tree canopy interception—which prevents erosion—into wetland reed beds that remove silt and nitrates.",
+      "Subsurface stages (Steps 4–5) involve downward percolation through porous sand and fractured limestone into deep aquifer storage, sustaining lowland springs.",
+      "Stage 6 closes the loop as solar energy drives evaporation from streams and plant transpiration, regenerating the moist air needed for Stage 1 cloud formation."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-02",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Closed-Loop Hydrometallurgical Recycling of Electric Vehicle Batteries",
+    "prompt": "The process diagram shows how end-of-life lithium-ion electric vehicle battery packs are industrially recycled to manufacture cathode-grade mineral salts.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Industrial EV Battery Hydrometallurgical Recovery Process",
+      "subtitle": "Seven-stage linear industrial sequence from spent battery pack to battery-grade salts",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Safe Brine Discharge",
+          "description": "Spent EV battery modules are immersed in conductive salt solution to eliminate residual voltage.",
+          "icon": "water"
+        },
+        {
+          "step": 2,
+          "label": "Inert-Gas Mechanical Shredding",
+          "description": "Discharged modules are crushed inside a nitrogen-sealed chamber to prevent thermal sparks.",
+          "icon": "gear"
+        },
+        {
+          "step": 3,
+          "label": "Vacuum Thermal Drying",
+          "description": "Low-heat vacuum ovens evaporate organic electrolyte solvents for separate condensation.",
+          "icon": "heat"
+        },
+        {
+          "step": 4,
+          "label": "Density & Magnetic Sieving",
+          "description": "Vibrating screens separate copper, aluminium, and plastic casings from fine 'black mass' powder.",
+          "icon": "filter"
+        },
+        {
+          "step": 5,
+          "label": "Acid Leaching Reactor",
+          "description": "Black mass is dissolved in warm mild sulfuric acid and hydrogen peroxide inside agitated tanks.",
+          "icon": "factory"
+        },
+        {
+          "step": 6,
+          "label": "Selective Solvent Crystallisation",
+          "description": "Sequential pH adjustment precipitates purified lithium, nickel, and cobalt sulfate crystals.",
+          "icon": "recycle"
+        },
+        {
+          "step": 7,
+          "label": "Quality Assay & Sealed Packaging",
+          "description": "99.9%-pure cathode salts are tested for moisture and sealed into drums for cell factories.",
+          "icon": "package"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: The manufacturing process is a seven-stage linear sequence divisible into mechanical pre-treatment (Steps 1–4) to isolate 'black mass' powder and chemical hydrometallurgical refining (Steps 5–7) to produce purified cathode salts.",
+      "Safety preparation begins with salt-solution electrical discharge (Step 1) followed by nitrogen-sealed shredding (Step 2) and vacuum thermal drying to capture organic solvents (Step 3).",
+      "Physical sorting via vibrating and magnetic sieves (Step 4) removes plastics, copper, and aluminium foils, leaving fine active 'black mass'.",
+      "Chemical recovery dissolves the black mass in sulfuric acid and peroxide (Step 5), crystallises pure lithium, nickel, and cobalt sulfates via staged pH control (Step 6), and packages 99.9%-pure salts after moisture testing (Step 7)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-03",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Mycelium Bio-Composite Packaging Production Process",
+    "prompt": "The diagram illustrates the commercial manufacturing process used to produce biodegradable protective packaging from agricultural hemp husks and fungal mycelium.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Biodegradable Mycelium Packaging Manufacturing",
+      "subtitle": "Six-stage biological fabrication and heat-curing workflow",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Husk Milling & Hydration",
+          "description": "Dry agricultural hemp stalks are chopped into 5 mm fibres and misted with filtered water.",
+          "icon": "leaf"
+        },
+        {
+          "step": 2,
+          "label": "Steam Pasteurisation",
+          "description": "Moistened fibres are heated to 95 °C for two hours to eliminate competing wild moulds.",
+          "icon": "heat"
+        },
+        {
+          "step": 3,
+          "label": "Fungal Inoculation",
+          "description": "Cooled substrate is blended with pure liquid mycelium culture inside sterile rotary mixers.",
+          "icon": "gear"
+        },
+        {
+          "step": 4,
+          "label": "Thermoformed Tray Moulding",
+          "description": "Inoculated fibres are pressed into perforated reusable moulds shaped like corner cushions.",
+          "icon": "factory"
+        },
+        {
+          "step": 5,
+          "label": "Dark-Room Bio-Growth (5 Days)",
+          "description": "Trays rest at 26 °C and high humidity while fungal threads bind the fibres into a solid matrix.",
+          "icon": "cloud"
+        },
+        {
+          "step": 6,
+          "label": "Kiln Dehydration & Dispatch",
+          "description": "Moulded parts are baked at 75 °C to halt fungal growth permanently, then stacked for shipping.",
+          "icon": "package"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: This linear six-stage manufacturing process converts raw agricultural hemp waste into rigid biodegradable packaging through substrate sterilisation (Steps 1–2), biological binding via fungal growth (Steps 3–5), and final thermal deactivation (Step 6).",
+      "Exact temperatures and durations distinguish the two heating steps: 95 °C steam for 2 hours sterilises the chopped 5 mm hemp fibres initially (Step 2), whereas 75 °C kiln drying at the end (Step 6) dehydrates and deactivates the finished fungus.",
+      "Biological binding occurs after sterile mixing with liquid mycelium (Step 3) and pressing into perforated moulds (Step 4), requiring a 5-day dark incubation at 26 °C and high humidity (Step 5)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-01",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Redevelopment of Westerly Docklands Precinct (2004 vs 2026)",
+    "prompt": "The two maps below show the layout of Westerly Docklands, an industrial riverfront district, in 2004 and after its civic redevelopment in 2026.",
+    "visual": {
+      "kind": "map",
+      "title": "Westerly Docklands Riverfront Transformation",
+      "beforeLabel": "Westerly Docklands — 2004",
+      "afterLabel": "Westerly Docklands — 2026",
+      "legend": [
+        { "label": "Industrial / Commercial", "fill": "dark_grey" },
+        { "label": "Civic & Residential", "fill": "hatch" },
+        { "label": "Parks & Wetlands", "fill": "dots" },
+        { "label": "Transport Infrastructure", "fill": "black" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "b-river",
+          "label": "River Severn",
+          "shape": "river",
+          "x": 0,
+          "y": 8,
+          "width": 100,
+          "height": 14,
+          "fill": "light_grey"
+        },
+        {
+          "id": "b-road",
+          "label": "Harbour Road",
+          "shape": "road_h",
+          "x": 0,
+          "y": 76,
+          "width": 100,
+          "height": 7,
+          "fill": "white"
+        },
+        {
+          "id": "b-crane",
+          "label": "Cargo Cranes",
+          "shape": "rect",
+          "x": 8,
+          "y": 26,
+          "width": 24,
+          "height": 15,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "b-coal",
+          "label": "Timber Yard",
+          "shape": "rect",
+          "x": 40,
+          "y": 26,
+          "width": 24,
+          "height": 18,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "b-silo",
+          "label": "Grain Silos",
+          "shape": "circle",
+          "x": 82,
+          "y": 35,
+          "r": 9,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "b-ware",
+          "label": "Freight Sheds",
+          "shape": "rect",
+          "x": 8,
+          "y": 50,
+          "width": 44,
+          "height": 20,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "b-lot",
+          "label": "Lorry Park",
+          "shape": "rect",
+          "x": 60,
+          "y": 52,
+          "width": 32,
+          "height": 18,
+          "fill": "light_grey"
+        },
+        {
+          "id": "b-pub",
+          "label": "Customs House",
+          "shape": "rect",
+          "x": 12,
+          "y": 86,
+          "width": 28,
+          "height": 10,
+          "fill": "hatch"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "a-river",
+          "label": "River Severn",
+          "shape": "river",
+          "x": 0,
+          "y": 8,
+          "width": 100,
+          "height": 14,
+          "fill": "light_grey"
+        },
+        {
+          "id": "a-bridge",
+          "label": "Footbridge",
+          "shape": "bridge",
+          "x": 46,
+          "y": 5,
+          "width": 10,
+          "height": 20,
+          "fill": "black"
+        },
+        {
+          "id": "a-prom",
+          "label": "Riverfront Park",
+          "shape": "park",
+          "x": 6,
+          "y": 25,
+          "width": 58,
+          "height": 16,
+          "fill": "dots"
+        },
+        {
+          "id": "a-gallery",
+          "label": "Silo Art Hub",
+          "shape": "circle",
+          "x": 82,
+          "y": 35,
+          "r": 9,
+          "fill": "hatch"
+        },
+        {
+          "id": "a-apts",
+          "label": "Eco-Apartments",
+          "shape": "rect",
+          "x": 8,
+          "y": 48,
+          "width": 36,
+          "height": 21,
+          "fill": "hatch"
+        },
+        {
+          "id": "a-tech",
+          "label": "Marine Lab",
+          "shape": "rect",
+          "x": 52,
+          "y": 48,
+          "width": 40,
+          "height": 21,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "a-road",
+          "label": "Harbour Road + Tram",
+          "shape": "road_h",
+          "x": 0,
+          "y": 76,
+          "width": 100,
+          "height": 7,
+          "fill": "black"
+        },
+        {
+          "id": "a-customs",
+          "label": "Customs House",
+          "shape": "rect",
+          "x": 12,
+          "y": 86,
+          "width": 28,
+          "height": 10,
+          "fill": "hatch"
+        },
+        {
+          "id": "a-station",
+          "label": "Tram Stop",
+          "shape": "rect",
+          "x": 62,
+          "y": 86,
+          "width": 26,
+          "height": 10,
+          "fill": "black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Westerly Docklands transformed completely from a heavy freight-handling industrial wharf in 2004 into a pedestrianised, mixed-use residential, recreational, and research quarter by 2026, while preserving heritage structures.",
+      "Along the northern riverbank (River Severn), the Cargo Cranes and Timber Yard were demolished to create a continuous Riverfront Park and a new pedestrian Footbridge across the river, whereas the circular Grain Silos in the northeast were repurposed into the Silo Art Hub.",
+      "In the central belt, Freight Sheds were replaced by Eco-Apartments in the west, and the eastern Lorry Park gave way to a Marine Lab.",
+      "Along the southern corridor, Harbour Road was upgraded to carry a tramway with a new Tram Stop in the southeast, while the historic Customs House in the southwest remained unchanged."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-02",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Northgate Science Campus Expansion (2012 vs Present)",
+    "prompt": "The maps illustrate the layout of Northgate Science Campus in 2012 and its current configuration following a sustainability and transit upgrade.",
+    "visual": {
+      "kind": "map",
+      "title": "Northgate Science Campus Masterplan Changes",
+      "beforeLabel": "Campus Layout — 2012",
+      "afterLabel": "Campus Layout — Present",
+      "legend": [
+        { "label": "Academic & Lab Buildings", "fill": "hatch" },
+        { "label": "Parking & Vehicle Roads", "fill": "dark_grey" },
+        { "label": "Green Space & Lawns", "fill": "dots" },
+        { "label": "Student Amenities & Transit", "fill": "black" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "nb-roadv",
+          "label": "Central Drive",
+          "shape": "road_v",
+          "x": 46,
+          "y": 0,
+          "width": 8,
+          "height": 100,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "nb-phys",
+          "label": "Physics Block",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "nb-lib",
+          "label": "Old Library",
+          "shape": "rect",
+          "x": 62,
+          "y": 10,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "nb-lawn",
+          "label": "West Lawn",
+          "shape": "park",
+          "x": 8,
+          "y": 40,
+          "width": 30,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "nb-car1",
+          "label": "Staff Car Park",
+          "shape": "rect",
+          "x": 62,
+          "y": 40,
+          "width": 30,
+          "height": 22,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "nb-chem",
+          "label": "Chemistry Annex",
+          "shape": "rect",
+          "x": 8,
+          "y": 70,
+          "width": 30,
+          "height": 20,
+          "fill": "hatch"
+        },
+        {
+          "id": "nb-car2",
+          "label": "Visitor Car Park",
+          "shape": "rect",
+          "x": 62,
+          "y": 70,
+          "width": 30,
+          "height": 20,
+          "fill": "dark_grey"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "na-walk",
+          "label": "Cycle Spine",
+          "shape": "road_v",
+          "x": 47,
+          "y": 0,
+          "width": 6,
+          "height": 84,
+          "fill": "dots"
+        },
+        {
+          "id": "na-phys",
+          "label": "Physics Block",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "na-hub",
+          "label": "Digital Library & AI Lab",
+          "shape": "rect",
+          "x": 60,
+          "y": 8,
+          "width": 34,
+          "height": 28,
+          "fill": "hatch"
+        },
+        {
+          "id": "na-quad",
+          "label": "Botanical Quad",
+          "shape": "park",
+          "x": 8,
+          "y": 40,
+          "width": 32,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "na-hall",
+          "label": "Student Residence",
+          "shape": "rect",
+          "x": 62,
+          "y": 42,
+          "width": 30,
+          "height": 20,
+          "fill": "black"
+        },
+        {
+          "id": "na-chem",
+          "label": "Clean-Tech Labs",
+          "shape": "rect",
+          "x": 8,
+          "y": 70,
+          "width": 30,
+          "height": 20,
+          "fill": "hatch"
+        },
+        {
+          "id": "na-shuttle",
+          "label": "Electric Shuttle Hub",
+          "shape": "circle",
+          "x": 76,
+          "y": 80,
+          "r": 10,
+          "fill": "black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Northgate Science Campus removed all private vehicle access and surface car parks in favour of a central pedestrian/cycle spine, expanded digital/clean-tech research facilities, and added on-campus housing and electric transit.",
+      "Central Drive bisecting the campus north-to-south was converted into a narrower car-free Cycle Spine terminating near the southern boundary.",
+      "On the eastern side, the Old Library was enlarged into a Digital Library & AI Lab, the Staff Car Park became a Student Residence, and the Visitor Car Park in the southeast was replaced by a circular Electric Shuttle Hub.",
+      "On the western side, the Physics Block in the northwest remained intact, West Lawn was slightly widened into a Botanical Quad, and the Chemistry Annex in the southwest was refurbished into Clean-Tech Labs."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-03",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Port Alder Civic Square Redevelopment (2010 vs Planned 2028)",
+    "prompt": "The two plans show the centre of the market town of Port Alder in 2010 and the approved council redesign scheduled for completion in 2028.",
+    "visual": {
+      "kind": "map",
+      "title": "Port Alder Town Centre Redesign (2010 vs Planned 2028)",
+      "beforeLabel": "Town Centre — 2010",
+      "afterLabel": "Approved Plan — 2028",
+      "legend": [
+        { "label": "Civic & Cultural Buildings", "fill": "hatch" },
+        { "label": "Retail & Covered Market", "fill": "light_grey" },
+        { "label": "Roads & Roundabout", "fill": "dark_grey" },
+        { "label": "Pedestrian Plaza & Trees", "fill": "dots" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "pa-r1",
+          "label": "High Street",
+          "shape": "road_h",
+          "x": 0,
+          "y": 46,
+          "width": 100,
+          "height": 8,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "pa-r2",
+          "label": "Station Road",
+          "shape": "road_v",
+          "x": 46,
+          "y": 46,
+          "width": 8,
+          "height": 54,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "pa-round",
+          "label": "Roundabout",
+          "shape": "circle",
+          "x": 50,
+          "y": 50,
+          "r": 10,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "pa-hall",
+          "label": "Town Hall",
+          "shape": "rect",
+          "x": 10,
+          "y": 12,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "pa-stall",
+          "label": "Open Market Stalls",
+          "shape": "rect",
+          "x": 58,
+          "y": 12,
+          "width": 32,
+          "height": 22,
+          "fill": "light_grey"
+        },
+        {
+          "id": "pa-shops",
+          "label": "Retail Parade",
+          "shape": "rect",
+          "x": 8,
+          "y": 66,
+          "width": 30,
+          "height": 22,
+          "fill": "light_grey"
+        },
+        {
+          "id": "pa-bus",
+          "label": "Bus Lay-by",
+          "shape": "rect",
+          "x": 62,
+          "y": 66,
+          "width": 28,
+          "height": 22,
+          "fill": "dark_grey"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "pb-ring",
+          "label": "Northern Bypass",
+          "shape": "road_h",
+          "x": 0,
+          "y": 4,
+          "width": 100,
+          "height": 7,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "pb-plaza",
+          "label": "Civic Tree Plaza",
+          "shape": "park",
+          "x": 28,
+          "y": 40,
+          "width": 44,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "pb-hall",
+          "label": "Town Hall",
+          "shape": "rect",
+          "x": 8,
+          "y": 16,
+          "width": 30,
+          "height": 20,
+          "fill": "hatch"
+        },
+        {
+          "id": "pb-mkt",
+          "label": "Solar Covered Market",
+          "shape": "rect",
+          "x": 58,
+          "y": 16,
+          "width": 34,
+          "height": 20,
+          "fill": "light_grey"
+        },
+        {
+          "id": "pb-shops",
+          "label": "Shops & Outdoor Cafes",
+          "shape": "rect",
+          "x": 8,
+          "y": 68,
+          "width": 34,
+          "height": 22,
+          "fill": "light_grey"
+        },
+        {
+          "id": "pb-lib",
+          "label": "Community Arts Centre",
+          "shape": "rect",
+          "x": 58,
+          "y": 68,
+          "width": 34,
+          "height": 22,
+          "fill": "hatch"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: The 2028 redesign diverts through-traffic onto a new Northern Bypass, removing the central High Street, Station Road, and traffic Roundabout to establish a pedestrianised Civic Tree Plaza surrounded by upgraded cultural and retail spaces.",
+      "High Street, Station Road, and the central Roundabout are completely removed from the town core and replaced by a central Civic Tree Plaza, with vehicular traffic rerouted along the new east–west Northern Bypass at the top edge.",
+      "In the northern quadrants, Town Hall in the northwest is retained (shifted slightly south of the new bypass), while the Open Market Stalls in the northeast are enclosed into a slightly wider Solar Covered Market.",
+      "In the south, the southwest Retail Parade is expanded into Shops & Outdoor Cafes, and the southeast Bus Lay-by is replaced by a new Community Arts Centre."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  }
+]
