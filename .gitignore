@@ -1,0 +1,36 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# worktrees
+/.worktrees
+
+# next.js
+/.next/
+/out/
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# local env files (secrets stay local)
+.env
+.env.*
+!.env.example

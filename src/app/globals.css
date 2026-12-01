@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Strictly Monochrome Design Tokens ("Unique" reference video) */
+  --color-canvas-outer: #ededed;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f6f6f6;
+  --color-surface-muted: #ededed;
+  --color-ink: #0a0a0a;
+  --color-ink-muted: #6b6b6b;
+  --color-hairline: #eeeeee;
+
+  /* Semantic colours permitted ONLY inside grading feedback highlights */
+  --color-grade-green-bg: #eef5f0;
+  --color-grade-green-text: #23533a;
+  --color-grade-amber-bg: #f9f3e6;
+  --color-grade-amber-text: #7a5213;
+  --color-grade-red-bg: #f9ecec;
+  --color-grade-red-text: #7d2727;
+
+  --ease-editorial: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  color-scheme: light;
+  --shell-radius: 32px;
+  --card-radius: 26px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --shell-radius: 22px;
+    --card-radius: 20px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ededed;
+  color: #0a0a0a;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+}
+
+/* Custom utility classes for the 3D Practice Book & editorial typography */
+.perspective-book {
+  perspective: 2200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.eyebrow-label {
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+.hero-headline {
+  font-size: clamp(56px, 8.2vw, 140px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0a0a0a;
+}
