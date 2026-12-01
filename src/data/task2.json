@@ -1,0 +1,212 @@
+[
+  {
+    "id": "t2-edu-01",
+    "topic": "Education",
+    "questionType": "opinion",
+    "prompt": "Many secondary schools are replacing traditional timed handwriting examinations with continuous project-based digital portfolios. To what extent do you agree or disagree that this change improves how student ability is assessed?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-edu-02",
+    "topic": "Education",
+    "questionType": "discuss_both_views",
+    "prompt": "Some educators argue that universities should prioritise degree programmes directly aligned with national labour-market shortages, while others maintain that higher education exists primarily to cultivate independent critical inquiry across all disciplines. Discuss both these views and give your own opinion.",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-edu-03",
+    "topic": "Education",
+    "questionType": "two_part_question",
+    "prompt": "Personalised artificial-intelligence tutoring tools are increasingly available to schoolchildren outside classroom hours. How might this trend affect equality of educational opportunity, and what role should classroom teachers play in an era of automated tutoring?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-tech-01",
+    "topic": "Technology",
+    "questionType": "advantages_disadvantages",
+    "prompt": "Municipal authorities in several countries now deploy networks of automated sensors and predictive algorithms to manage traffic flow, street lighting, and waste collection. Do the advantages of such data-driven urban management outweigh the potential disadvantages?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-tech-02",
+    "topic": "Technology",
+    "questionType": "problem_solution",
+    "prompt": "Rapid advances in synthetic voice and video generation have made it difficult for ordinary citizens to verify whether digital recordings are authentic. What problems does this create for public trust, and what measures could technology companies and lawmakers take to address them?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-tech-03",
+    "topic": "Technology",
+    "questionType": "opinion",
+    "prompt": "Manufacturers of smartphones, laptops, and household appliances should be legally required to supply spare parts and diagnostic manuals so consumers can repair their own devices for at least ten years. To what extent do you agree or disagree?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-env-01",
+    "topic": "Environment",
+    "questionType": "discuss_both_views",
+    "prompt": "Some environmental economists believe that imposing higher carbon levies on aviation and shipping is the fairest way to curb emissions, whereas others contend that public subsidies for clean fuels and rail alternatives are far more effective. Discuss both views and give your own opinion.",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-env-02",
+    "topic": "Environment",
+    "questionType": "problem_solution",
+    "prompt": "Low-Cost 'fast-furnishing' and disposable homeware items are contributing to a sharp rise in bulky municipal landfill waste in many cities. Why has demand for short-lived household goods grown so rapidly, and how can this waste stream be reduced?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-env-03",
+    "topic": "Environment",
+    "questionType": "two_part_question",
+    "prompt": "Expanding renewable energy grids and electric vehicle fleets requires substantial mining of lithium, copper, and rare-earth minerals. What environmental or social challenges can intensive mineral extraction cause, and how can countries transition to clean energy responsibly?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-health-01",
+    "topic": "Health and Lifestyle",
+    "questionType": "opinion",
+    "prompt": "Public healthcare budgets would achieve greater long-term improvements in population longevity by funding community sports facilities, walkable streets, and nutritional programmes rather than expanding specialist hospital wards. To what extent do you agree or disagree?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-health-02",
+    "topic": "Health and Lifestyle",
+    "questionType": "advantages_disadvantages",
+    "prompt": "Millions of adults now wear biometric rings and smartwatches that continuously monitor heart rate, sleep stages, and blood glucose levels. Discuss the advantages and disadvantages of constant personal health tracking for individuals and healthcare systems.",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-health-03",
+    "topic": "Health and Lifestyle",
+    "questionType": "problem_solution",
+    "prompt": "Chronic sleep deprivation among working-age adults and adolescents has reached record levels in many industrialised societies. What factors in modern life are driving this decline in sleep quality, and what practical steps could employers and individuals take to reverse it?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-work-01",
+    "topic": "Work and Career",
+    "questionType": "discuss_both_views",
+    "prompt": "Some organisations require newly hired graduates to work on-site five days a week to build mentorship and workplace culture, while others allow staff to work remotely from anywhere to attract wider talent. Discuss both approaches and give your own opinion.",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-work-02",
+    "topic": "Work and Career",
+    "questionType": "advantages_disadvantages",
+    "prompt": "A growing proportion of skilled professionals choose to assemble portfolios of short-term freelance contracts with multiple clients instead of holding a single permanent salaried post. Do the advantages of this career model outweigh the disadvantages?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-work-03",
+    "topic": "Work and Career",
+    "questionType": "two_part_question",
+    "prompt": "In many economies, people are remaining in paid employment well into their late sixties or early seventies. Why are older adults delaying retirement, and how does an ageing workforce affect career progression for younger entrants?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-crime-01",
+    "topic": "Crime and Punishment",
+    "questionType": "opinion",
+    "prompt": "For non-violent financial and property offences, mandatory restitution to victims and supervised community service are far more constructive penalties than custodial prison sentences. To what extent do you agree or disagree?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-crime-02",
+    "topic": "Crime and Punishment",
+    "questionType": "discuss_both_views",
+    "prompt": "Some people support installing automated facial-recognition cameras across transport hubs and shopping districts to deter street crime, while others argue that pervasive biometric surveillance erodes fundamental civil liberties. Discuss both views and state your own opinion.",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-crime-03",
+    "topic": "Crime and Punishment",
+    "questionType": "problem_solution",
+    "prompt": "Online phishing networks and cross-border digital fraud now cause greater financial losses to households than conventional burglary in several countries. Why is cyber-fraud proving so difficult for police forces to prosecute, and how can citizens be better protected?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-gov-01",
+    "topic": "Government and Society",
+    "questionType": "advantages_disadvantages",
+    "prompt": "Several cities have piloted fare-free public buses and commuter trains funded entirely through municipal taxation. Do the social and economic benefits of abolishing transit fares outweigh the drawbacks for public budgets?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-gov-02",
+    "topic": "Government and Society",
+    "questionType": "problem_solution",
+    "prompt": "Housing costs in major employment centres have risen far faster than median wages, pricing out essential workers such as nurses, teachers, and transit staff. What consequences does this trend have for urban communities, and how can governments expand affordable housing?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-gov-03",
+    "topic": "Government and Society",
+    "questionType": "two_part_question",
+    "prompt": "National governments are increasingly expected to fund resilience infrastructure against extreme weather events such as heatwaves and flash floods, even when local budgets are already strained. How should authorities decide which regions receive priority funding, and what responsibilities should private property owners share?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-fam-01",
+    "topic": "Family and Children",
+    "questionType": "opinion",
+    "prompt": "Parents who share images and stories of their young children's daily lives on public social media accounts are infringing their children's future right to privacy. To what extent do you agree or disagree?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-fam-02",
+    "topic": "Family and Children",
+    "questionType": "discuss_both_views",
+    "prompt": "Some child-development specialists recommend filling children's after-school schedules with structured coaching in music, coding, and competitive sport, while others insist that unstructured free play is far more valuable for emotional maturity. Discuss both views and give your opinion.",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-fam-03",
+    "topic": "Family and Children",
+    "questionType": "advantages_disadvantages",
+    "prompt": "Rising living expenses and longer lifespans have led more adult children, parents, and grandparents to live together under one multi-generational roof. What are the advantages and disadvantages of this living arrangement for modern families?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-media-01",
+    "topic": "Media and Advertising",
+    "questionType": "opinion",
+    "prompt": "Commercial endorsements by social-media influencers targeting viewers under the age of sixteen should be subject to the same strict legal bans and disclosures as broadcast television advertising aimed at children. To what extent do you agree or disagree?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-media-02",
+    "topic": "Media and Advertising",
+    "questionType": "problem_solution",
+    "prompt": "Many regional and local newspapers have closed over the past decade as advertising revenue has migrated to global digital platforms. Why does the disappearance of local journalism matter to civic life, and how might sustainable local reporting be preserved?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-media-03",
+    "topic": "Media and Advertising",
+    "questionType": "two_part_question",
+    "prompt": "Algorithmic recommendation feeds tailor news articles and commentary to match each user's prior browsing habits. Why do digital platforms favour personalised news feeds, and does this customisation broaden or narrow public understanding of complex issues?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-cult-01",
+    "topic": "Culture, Globalisation and Tourism",
+    "questionType": "discuss_both_views",
+    "prompt": "Some historic cities now cap daily visitor numbers and charge entry fees to day-trippers to protect fragile heritage neighbourhoods, whereas critics argue that travel to cultural landmarks should remain open and affordable to everyone. Discuss both views and give your own opinion.",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-cult-02",
+    "topic": "Culture, Globalisation and Tourism",
+    "questionType": "advantages_disadvantages",
+    "prompt": "Global streaming platforms have enabled television dramas, documentaries, and music sung in regional or non-English languages to reach huge international audiences. Do the cultural benefits of globalized streaming outweigh the risk of commercialising local traditions?",
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t2-cult-03",
+    "topic": "Culture, Globalisation and Tourism",
+    "questionType": "two_part_question",
+    "prompt": "Several coastal towns and scenic rural areas have introduced 'digital nomad' visas to attract remote foreign workers for stays of six to twelve months. How do long-stay remote visitors differ economically from short-term holidaymakers, and how can host communities prevent local displacement?",
+    "sourceNote": "Exam-style, original wording"
+  }
+]

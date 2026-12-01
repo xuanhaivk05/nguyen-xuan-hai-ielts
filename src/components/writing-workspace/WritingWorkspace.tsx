@@ -1,0 +1,596 @@
+'use client';
+
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type ReactNode,
+} from 'react';
+import { DRAFT_STORAGE_PREFIX, markPromptCompleted } from '@/lib/prompts/catalog';
+import {
+  countParagraphs,
+  countWords,
+  GradeResultSchema,
+  SOURCE_NOTE_LITERAL,
+  TARGET_BANDS,
+  type ActiveModuleId,
+  type DraftRecord,
+  type FeedbackPanelProps,
+  type GradeRequest,
+  type GradeResult,
+  type SavedAttempt,
+  type TargetBand,
+  type Task1VisualData,
+} from '@/types/contracts';
+
+const DEFAULT_TARGET_BAND: TargetBand = 7.5;
+
+export interface WritingWorkspaceProps {
+  task: ActiveModuleId;
+  promptId: string;
+  subtype: string;
+  topicOrTypeLabel: string;
+  promptTitle?: string;
+  promptText: string;
+  officialInstruction: string;
+  sourceNote?: typeof SOURCE_NOTE_LITERAL;
+  minWords: 150 | 250;
+  defaultTimerMinutes: 20 | 40;
+  visualSlot?: ReactNode;
+  visualData?: Task1VisualData;
+  hiddenExaminerNotes?: string[];
+  onAttemptCompleted?: (attempt: SavedAttempt) => void;
+  renderFeedback?: (props: FeedbackPanelProps) => ReactNode;
+}
+
+function getDraftStorageKey(promptId: string): string {
+  return `${DRAFT_STORAGE_PREFIX}${promptId}`;
+}
+
+function isTargetBand(val: unknown): val is TargetBand {
+  return typeof val === 'number' && (TARGET_BANDS as readonly number[]).includes(val);
+}
+
+export function readDraftForPrompt(promptId: string): DraftRecord | null {
+  if (typeof window === 'undefined' || !promptId) return null;
+  try {
+    const raw = window.localStorage.getItem(getDraftStorageKey(promptId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<DraftRecord>;
+    if (typeof parsed.essay !== 'string') return null;
+    return {
+      promptId,
+      task: parsed.task === 'task2' ? 'task2' : 'task1',
+      essay: parsed.essay,
+      targetBand: isTargetBand(parsed.targetBand) ? parsed.targetBand : DEFAULT_TARGET_BAND,
+      updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeDraftForPrompt(record: DraftRecord): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (!record.essay.trim()) {
+      window.localStorage.removeItem(getDraftStorageKey(record.promptId));
+      return false;
+    }
+    window.localStorage.setItem(getDraftStorageKey(record.promptId), JSON.stringify(record));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function removeDraftForPrompt(promptId: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(getDraftStorageKey(promptId));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function formatSeconds(totalSeconds: number): string {
+  const safe = Math.max(0, totalSeconds);
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function makeAttemptId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `attempt-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+interface GradedSnapshot {
+  promptId: string;
+  essay: string;
+  targetBand: TargetBand;
+  result: GradeResult;
+}
+
+export function WritingWorkspace({
+  task,
+  promptId,
+  subtype,
+  topicOrTypeLabel,
+  promptTitle,
+  promptText,
+  officialInstruction,
+  sourceNote = SOURCE_NOTE_LITERAL,
+  minWords,
+  defaultTimerMinutes,
+  visualSlot,
+  visualData,
+  hiddenExaminerNotes,
+  onAttemptCompleted,
+  renderFeedback,
+}: WritingWorkspaceProps) {
+  const selectId = useId();
+  const textareaId = useId();
+
+  const [activePromptId, setActivePromptId] = useState<string>(promptId);
+  const [essay, setEssay] = useState<string>(() => readDraftForPrompt(promptId)?.essay ?? '');
+  const [targetBand, setTargetBand] = useState<TargetBand>(
+    () => readDraftForPrompt(promptId)?.targetBand ?? DEFAULT_TARGET_BAND,
+  );
+  const [draftSavedAt, setDraftSavedAt] = useState<string | null>(
+    () => readDraftForPrompt(promptId)?.updatedAt ?? null,
+  );
+
+  // Timer state
+  const initialSeconds = defaultTimerMinutes * 60;
+  const [timerEnabled, setTimerEnabled] = useState<boolean>(false);
+  const [timerRunning, setTimerRunning] = useState<boolean>(false);
+  const [secondsLeft, setSecondsLeft] = useState<number>(initialSeconds);
+
+  // Grading state
+  const [isGrading, setIsGrading] = useState<boolean>(false);
+  const [gradeError, setGradeError] = useState<string | null>(null);
+  const [gradedSnapshot, setGradedSnapshot] = useState<GradedSnapshot | null>(null);
+
+  // Sync cleanly if promptId changes on an existing mounted instance
+  if (activePromptId !== promptId) {
+    const saved = readDraftForPrompt(promptId);
+    setActivePromptId(promptId);
+    setEssay(saved?.essay ?? '');
+    setTargetBand(saved?.targetBand ?? DEFAULT_TARGET_BAND);
+    setDraftSavedAt(saved?.updatedAt ?? null);
+    setTimerRunning(false);
+    setSecondsLeft(defaultTimerMinutes * 60);
+    setGradeError(null);
+    setGradedSnapshot(null);
+  }
+
+  // Countdown tick effect when timer is active
+  useEffect(() => {
+    if (!timerEnabled || !timerRunning) return;
+    const id = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerEnabled, timerRunning]);
+
+  const persistDraft = useCallback(
+    (nextEssay: string, nextBand: TargetBand) => {
+      const updatedAt = new Date().toISOString();
+      const saved = writeDraftForPrompt({
+        promptId,
+        task,
+        essay: nextEssay,
+        targetBand: nextBand,
+        updatedAt,
+      });
+      setDraftSavedAt(saved ? updatedAt : null);
+    },
+    [promptId, task],
+  );
+
+  const handleEssayChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    const nextEssay = event.target.value;
+    setEssay(nextEssay);
+    if (gradeError) setGradeError(null);
+    persistDraft(nextEssay, targetBand);
+  };
+
+  const handleTargetBandChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const parsed = Number(event.target.value);
+    if (isTargetBand(parsed)) {
+      setTargetBand(parsed);
+      if (essay.trim()) {
+        persistDraft(essay, parsed);
+      }
+    }
+  };
+
+  const handleClearDraft = () => {
+    removeDraftForPrompt(promptId);
+    setEssay('');
+    setDraftSavedAt(null);
+    setGradeError(null);
+  };
+
+  const handleToggleTimer = () => {
+    if (timerEnabled) {
+      setTimerEnabled(false);
+      setTimerRunning(false);
+      setSecondsLeft(initialSeconds);
+    } else {
+      setTimerEnabled(true);
+      setSecondsLeft(initialSeconds);
+      setTimerRunning(true);
+    }
+  };
+
+  const wordCount = useMemo(() => countWords(essay), [essay]);
+  const paragraphCount = useMemo(() => countParagraphs(essay), [essay]);
+  const progressPct = Math.min(100, Math.round((wordCount / minWords) * 100));
+  const meetsMinimum = wordCount >= minWords;
+
+  const handleGradeSubmit = async () => {
+    const trimmedEssay = essay.trim();
+    if (!trimmedEssay || isGrading) {
+      if (!trimmedEssay) {
+        setGradeError('Please write your response before requesting an evaluation.');
+      }
+      return;
+    }
+
+    setIsGrading(true);
+    setGradeError(null);
+
+    const payload: GradeRequest = {
+      task,
+      promptId,
+      subtype,
+      prompt: promptText,
+      ...(visualData ? { visualData } : {}),
+      ...(hiddenExaminerNotes && hiddenExaminerNotes.length > 0 ? { hiddenExaminerNotes } : {}),
+      essay: trimmedEssay,
+      targetBand,
+    };
+
+    try {
+      const response = await fetch('/api/grade', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const body: unknown = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        const message =
+          body &&
+          typeof body === 'object' &&
+          'error' in body &&
+          typeof (body as { error?: unknown }).error === 'string'
+            ? (body as { error: string }).error
+            : body &&
+                typeof body === 'object' &&
+                'message' in body &&
+                typeof (body as { message?: unknown }).message === 'string'
+              ? (body as { message: string }).message
+              : `Grading failed with status ${response.status}. Please verify your Gemini API configuration.`;
+        setGradeError(message);
+        return;
+      }
+
+      const candidate =
+        body &&
+        typeof body === 'object' &&
+        'result' in body &&
+        (body as { result?: unknown }).result
+          ? (body as { result: unknown }).result
+          : body;
+
+      const parsedResult = GradeResultSchema.safeParse(candidate);
+      if (!parsedResult.success) {
+        setGradeError(
+          'Received an unexpected evaluation schema from the grading service. Please try again.',
+        );
+        return;
+      }
+
+      const validatedResult: GradeResult = parsedResult.data;
+      const attempt: SavedAttempt = {
+        id: makeAttemptId(),
+        createdAt: new Date().toISOString(),
+        task,
+        promptId,
+        subtype,
+        topicOrTypeLabel,
+        prompt: promptText,
+        essay: trimmedEssay,
+        targetBand,
+        result: validatedResult,
+      };
+
+      markPromptCompleted(promptId);
+      setTimerRunning(false);
+      setGradedSnapshot({
+        promptId,
+        essay: trimmedEssay,
+        targetBand,
+        result: validatedResult,
+      });
+      onAttemptCompleted?.(attempt);
+    } catch (error) {
+      setGradeError(
+        error instanceof Error
+          ? error.message
+          : 'Network error while contacting the grading service.',
+      );
+    } finally {
+      setIsGrading(false);
+    }
+  };
+
+  const activeFeedback =
+    gradedSnapshot && gradedSnapshot.promptId === promptId ? gradedSnapshot : null;
+
+  return (
+    <div data-testid={`writing-workspace-${task}`} className="space-y-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        {/* LEFT PANE: Prompt Brief + Task 1 Visual */}
+        <div className="space-y-4 lg:col-span-6">
+          <div className="rounded-2xl border border-[#EDEDED] bg-[#F6F6F6]/75 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-semibold tracking-tight text-white">
+                {topicOrTypeLabel}
+              </span>
+              <span
+                data-testid="prompt-source-note"
+                className="inline-flex items-center rounded-full border border-[#EDEDED] bg-white px-3 py-1 text-[11px] font-medium text-[#6B6B6B]"
+              >
+                {sourceNote}
+              </span>
+            </div>
+
+            {promptTitle && (
+              <h3 className="mt-3 text-base font-bold tracking-tight text-[#0A0A0A]">
+                {promptTitle}
+              </h3>
+            )}
+
+            <p
+              data-testid="active-prompt-text"
+              className="mt-3 text-sm leading-relaxed text-[#0A0A0A]"
+            >
+              {promptText}
+            </p>
+
+            <div className="mt-4 border-t border-[#EDEDED] pt-3 text-xs leading-relaxed text-[#6B6B6B]">
+              <p className="font-semibold text-[#0A0A0A]">{officialInstruction}</p>
+              <p className="mt-1">Write at least {minWords} words.</p>
+            </div>
+          </div>
+
+          {visualSlot && <div className="w-full">{visualSlot}</div>}
+        </div>
+
+        {/* RIGHT PANE: Writing Studio Editor */}
+        <div className="flex flex-col rounded-2xl border border-[#EDEDED] bg-white p-5 lg:col-span-6">
+          {/* Top Utility Toolbar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDEDED] pb-3.5">
+            {/* Target Band Selector */}
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor={selectId}
+                className="text-xs font-semibold tracking-tight text-[#6B6B6B]"
+              >
+                Target Band
+              </label>
+              <select
+                id={selectId}
+                data-testid="target-band-select"
+                value={targetBand.toFixed(1)}
+                onChange={handleTargetBandChange}
+                disabled={isGrading}
+                className="rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1.5 text-xs font-bold tabular-nums text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none disabled:opacity-50"
+              >
+                {TARGET_BANDS.map((band) => (
+                  <option key={band} value={band.toFixed(1)}>
+                    Band {band.toFixed(1)}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Optional Exam Countdown Timer */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {!timerEnabled ? (
+                <button
+                  type="button"
+                  data-testid="timer-toggle-button"
+                  onClick={handleToggleTimer}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+                >
+                  <span>⏱</span>
+                  <span>{defaultTimerMinutes}m Timer</span>
+                </button>
+              ) : (
+                <div
+                  data-testid="timer-active-bar"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-[#F6F6F6] px-2.5 py-1 text-xs tabular-nums text-[#0A0A0A]"
+                >
+                  <span
+                    data-testid="timer-readout"
+                    className={`px-1 font-bold ${secondsLeft === 0 ? 'underline' : ''}`}
+                  >
+                    {formatSeconds(secondsLeft)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setTimerRunning((r) => !r)}
+                    className="rounded-full bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-semibold text-white"
+                  >
+                    {timerRunning ? 'Pause' : 'Resume'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTimerRunning(false);
+                      setSecondsLeft(initialSeconds);
+                    }}
+                    className="rounded-full px-1.5 py-0.5 text-[11px] font-medium text-[#6B6B6B] hover:text-[#0A0A0A]"
+                  >
+                    Reset
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Hide timer"
+                    onClick={handleToggleTimer}
+                    className="px-1 text-[11px] font-bold text-[#6B6B6B] hover:text-[#0A0A0A]"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Essay Textarea */}
+          <div className="mt-4 flex-1">
+            <label htmlFor={textareaId} className="sr-only">
+              {task === 'task1' ? 'IELTS Writing Task 1 response' : 'IELTS Writing Task 2 essay'}
+            </label>
+            <textarea
+              id={textareaId}
+              data-testid="essay-textarea"
+              value={essay}
+              onChange={handleEssayChange}
+              disabled={isGrading}
+              rows={task === 'task1' ? 14 : 16}
+              placeholder={
+                task === 'task1'
+                  ? 'Begin with a concise paraphrase of the prompt and a clear overview of the main trends or stages, followed by well-grouped detail paragraphs with accurate comparisons...'
+                  : 'Introduce the topic and state a clear position, develop coherent body paragraphs with well-supported reasoning and relevant examples, and conclude decisively...'
+              }
+              className="w-full resize-y rounded-xl border border-[#EDEDED] bg-[#FAFAFA] p-4 text-sm leading-relaxed text-[#0A0A0A] placeholder:text-[#6B6B6B]/70 focus:border-[#0A0A0A] focus:bg-white focus:outline-none disabled:opacity-60"
+            />
+          </div>
+
+          {/* Word & Paragraph Metrics + Progress Bar */}
+          <div className="mt-4 space-y-2.5 border-t border-[#EDEDED] pt-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-3 tabular-nums">
+                <span data-testid="word-count" className="font-bold text-[#0A0A0A]">
+                  {wordCount} {wordCount === 1 ? 'word' : 'words'}
+                </span>
+                <span className="text-[#EDEDED]">|</span>
+                <span data-testid="paragraph-count" className="font-medium text-[#6B6B6B]">
+                  {paragraphCount} {paragraphCount === 1 ? 'paragraph' : 'paragraphs'}
+                </span>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    meetsMinimum ? 'bg-[#0A0A0A] text-white' : 'bg-[#F6F6F6] text-[#6B6B6B]'
+                  }`}
+                >
+                  {meetsMinimum
+                    ? `Meets ${minWords}-word minimum`
+                    : `${minWords - wordCount} more to ${minWords} min`}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 text-[11px] text-[#6B6B6B]">
+                {draftSavedAt && essay.trim().length > 0 && (
+                  <>
+                    <span data-testid="draft-status" className="font-medium">
+                      Draft saved
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="clear-draft-button"
+                      onClick={handleClearDraft}
+                      disabled={isGrading}
+                      className="font-semibold text-[#0A0A0A] underline underline-offset-2 hover:opacity-75 disabled:opacity-40"
+                    >
+                      Clear draft
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Monochrome Word Minimum Progress Bar */}
+            <div
+              aria-hidden="true"
+              className="h-1.5 w-full overflow-hidden rounded-full bg-[#F6F6F6]"
+            >
+              <div
+                style={{ width: `${progressPct}%` }}
+                className="h-full rounded-full bg-[#0A0A0A] transition-all duration-200"
+              />
+            </div>
+          </div>
+
+          {/* Inline Error Alert */}
+          {gradeError && (
+            <div
+              role="alert"
+              data-testid="grade-error"
+              className="mt-4 rounded-xl border border-[#0A0A0A] bg-[#F6F6F6] px-4 py-3 text-xs font-medium text-[#0A0A0A]"
+            >
+              <span className="font-bold">Evaluation unavailable: </span>
+              <span>{gradeError}</span>
+            </div>
+          )}
+
+          {/* Primary Black Pill Submit CTA */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[11px] text-[#6B6B6B]">
+              Scored against official IELTS TA/TR, CC, LR &amp; GRA descriptors.
+            </p>
+            <button
+              type="button"
+              data-testid="grade-button"
+              onClick={handleGradeSubmit}
+              disabled={isGrading || essay.trim().length === 0}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-2.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {isGrading ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/35 border-t-white"
+                  />
+                  <span>Examiner is evaluating your essay...</span>
+                </>
+              ) : (
+                <span>Grade with Gemini</span>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Examiner Feedback Panel Slot */}
+      {activeFeedback && renderFeedback && (
+        <div data-testid="workspace-feedback-slot" className="pt-2">
+          {renderFeedback({
+            task,
+            essay: activeFeedback.essay,
+            targetBand: activeFeedback.targetBand,
+            result: activeFeedback.result,
+            onClose: () => setGradedSnapshot(null),
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
