@@ -115,6 +115,7 @@ interface GradedSnapshot {
   essay: string;
   targetBand: TargetBand;
   result: GradeResult;
+  previousBand: number | null;
 }
 
 export function WritingWorkspace({
@@ -241,8 +242,23 @@ export function WritingWorkspace({
   const progressPct = Math.min(100, Math.round((wordCount / minWords) * 100));
   const meetsMinimum = wordCount >= minWords;
 
-  const handleGradeSubmit = async () => {
-    const trimmedEssay = essay.trim();
+  const handleGradeSubmit = () => runGrade(essay, targetBand, null);
+
+  const handleRegradeRevision = (revisedEssay: string, nextBand: number) => {
+    const band = isTargetBand(nextBand) ? nextBand : targetBand;
+    const previous = gradedSnapshot?.result.overallBand ?? null;
+    setEssay(revisedEssay);
+    setTargetBand(band);
+    persistDraft(revisedEssay, band);
+    void runGrade(revisedEssay, band, previous);
+  };
+
+  const runGrade = async (
+    essayText: string,
+    band: TargetBand,
+    previousBand: number | null,
+  ): Promise<void> => {
+    const trimmedEssay = essayText.trim();
     if (!trimmedEssay || isGrading) {
       if (!trimmedEssay) {
         setGradeError('Please write your response before requesting an evaluation.');
@@ -261,7 +277,7 @@ export function WritingWorkspace({
       ...(visualData ? { visualData } : {}),
       ...(hiddenExaminerNotes && hiddenExaminerNotes.length > 0 ? { hiddenExaminerNotes } : {}),
       essay: trimmedEssay,
-      targetBand,
+      targetBand: band,
     };
 
     try {
@@ -316,7 +332,7 @@ export function WritingWorkspace({
         topicOrTypeLabel,
         prompt: promptText,
         essay: trimmedEssay,
-        targetBand,
+        targetBand: band,
         result: validatedResult,
       };
 
@@ -325,8 +341,9 @@ export function WritingWorkspace({
       setGradedSnapshot({
         promptId,
         essay: trimmedEssay,
-        targetBand,
+        targetBand: band,
         result: validatedResult,
+        previousBand,
       });
       onAttemptCompleted?.(attempt);
     } catch (error) {
@@ -588,6 +605,10 @@ export function WritingWorkspace({
             targetBand: activeFeedback.targetBand,
             result: activeFeedback.result,
             onClose: () => setGradedSnapshot(null),
+            onRegrade: handleRegradeRevision,
+            isRegrading: isGrading,
+            regradeError: gradeError,
+            previousBand: activeFeedback.previousBand,
           })}
         </div>
       )}

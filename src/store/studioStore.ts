@@ -1,5 +1,7 @@
 import { create } from 'zustand';
-import type { ActiveModuleId, SavedAttempt } from '@/types/contracts';
+import type { ActiveModuleId, PinnedLabBrief, SavedAttempt } from '@/types/contracts';
+
+export type StudioHashTarget = 'lab' | 'task1' | 'task2';
 
 export interface StudioState {
   activeModule: ActiveModuleId;
@@ -7,17 +9,20 @@ export interface StudioState {
   completedPromptIds: string[];
   refreshToken: number;
   inspectedAttempt: SavedAttempt | null;
+  pinnedLabBrief: PinnedLabBrief | null;
   setActiveModule: (module: ActiveModuleId) => void;
   requestModuleFlip: (target: ActiveModuleId) => void;
   setCompletedPromptIds: (ids: string[]) => void;
   recordCompletedAttempt: (attempt: SavedAttempt) => void;
   setInspectedAttempt: (attempt: SavedAttempt | null) => void;
+  setPinnedLabBrief: (brief: PinnedLabBrief | null) => void;
+  openTask2FromLab: (brief: PinnedLabBrief, reducedMotion?: boolean) => void;
   resetStudioStore: () => void;
 }
 
-export function syncUrlModuleHash(module: ActiveModuleId): void {
+export function syncUrlHash(target: StudioHashTarget): void {
   if (typeof window === 'undefined') return;
-  const nextHash = `#${module}`;
+  const nextHash = `#${target}`;
   if (window.location.hash === nextHash) return;
   try {
     window.history.replaceState(null, '', nextHash);
@@ -29,8 +34,20 @@ export function syncUrlModuleHash(module: ActiveModuleId): void {
   }
 }
 
+export function syncUrlModuleHash(module: ActiveModuleId): void {
+  syncUrlHash(module);
+}
+
 export function parseModuleFromHash(hash: string): ActiveModuleId | null {
   const normalized = hash.replace(/^#/, '').trim().toLowerCase();
+  if (normalized === 'task1') return 'task1';
+  if (normalized === 'task2') return 'task2';
+  return null;
+}
+
+export function parseStudioHash(hash: string): StudioHashTarget | null {
+  const normalized = hash.replace(/^#/, '').trim().toLowerCase();
+  if (normalized === 'lab') return 'lab';
   if (normalized === 'task1') return 'task1';
   if (normalized === 'task2') return 'task2';
   return null;
@@ -52,6 +69,7 @@ export const useStudioStore = create<StudioState>((set) => ({
   completedPromptIds: [],
   refreshToken: 0,
   inspectedAttempt: null,
+  pinnedLabBrief: null,
 
   setActiveModule: (module) =>
     set({
@@ -84,6 +102,24 @@ export const useStudioStore = create<StudioState>((set) => ({
       inspectedAttempt: attempt,
     }),
 
+  setPinnedLabBrief: (brief) =>
+    set({
+      pinnedLabBrief: brief,
+    }),
+
+  openTask2FromLab: (brief, reducedMotion = false) => {
+    set((state) => ({
+      pinnedLabBrief: brief,
+      activeModule: 'task2',
+      flipRequest: {
+        target: 'task2',
+        nonce: (state.flipRequest?.nonce ?? 0) + 1,
+      },
+    }));
+    syncUrlHash('task2');
+    scrollToSection('practice-book', reducedMotion);
+  },
+
   resetStudioStore: () =>
     set({
       activeModule: 'task1',
@@ -91,5 +127,6 @@ export const useStudioStore = create<StudioState>((set) => ({
       completedPromptIds: [],
       refreshToken: 0,
       inspectedAttempt: null,
+      pinnedLabBrief: null,
     }),
 }));

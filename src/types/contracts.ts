@@ -81,6 +81,110 @@ export const TableVisualDataSchema = z.object({
 
 export type TableVisualData = z.infer<typeof TableVisualDataSchema>;
 
+export const PROCESS_ICON_NAMES = [
+  'furnace',
+  'kiln',
+  'conveyor',
+  'tank',
+  'pipe',
+  'pump',
+  'filter',
+  'silo',
+  'press',
+  'crusher',
+  'mixer',
+  'truck',
+  'factory',
+  'dam',
+  'turbine',
+  'pylon',
+  'panel',
+  'sun',
+  'cloud',
+  'rain',
+  'river',
+  'sea',
+  'tree',
+  'seed',
+  'egg',
+  'larva',
+  'chrysalis',
+  'butterfly',
+  'fry',
+  'fish',
+  'bottle',
+  'cullet',
+  'box',
+  'roller',
+  'heater',
+  'cooler',
+  'centrifuge',
+  'fermenter',
+  'grinder',
+  'roaster',
+  'mould',
+  'warehouse',
+  'screen',
+  'digester',
+  'membrane',
+  'peat',
+  'coal_seam',
+  'boiler',
+] as const;
+
+export type ProcessIconName = (typeof PROCESS_ICON_NAMES)[number];
+
+export const ProcessSpecStageSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  icon: z.enum(PROCESS_ICON_NAMES),
+  col: z.number().int().min(1).max(12),
+  row: z.number().int().min(1).max(8),
+  note: z.string().optional(),
+});
+
+export type ProcessSpecStage = z.infer<typeof ProcessSpecStageSchema>;
+
+export const ProcessSpecConnectorSchema = z.object({
+  from: z.string().min(1),
+  to: z.string().min(1),
+  route: z.enum(['straight', 'elbow', 'curve']),
+  label: z.string().optional(),
+});
+
+export type ProcessSpecConnector = z.infer<typeof ProcessSpecConnectorSchema>;
+
+export const ProcessSpecCalloutSchema = z.object({
+  stageId: z.string().min(1),
+  text: z.string().min(1),
+  placement: z.enum(['top', 'bottom', 'left', 'right']).optional(),
+});
+
+export type ProcessSpecCallout = z.infer<typeof ProcessSpecCalloutSchema>;
+
+export const ProcessExaminerNotesSchema = z.object({
+  orderedStages: z.array(z.string().min(1)).min(4),
+  expectedOverview: z.string().min(15),
+  languageHints: z.array(z.string().min(3)).min(2),
+  commonMistakes: z.array(z.string().min(3)).min(2),
+});
+
+export type ProcessExaminerNotes = z.infer<typeof ProcessExaminerNotesSchema>;
+
+export const ProcessSpecSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(['man_made', 'natural']),
+  flow: z.enum(['linear', 'cycle', 'branched']),
+  numbered: z.boolean(),
+  prompt: z.string().min(20),
+  stages: z.array(ProcessSpecStageSchema).min(5).max(10),
+  connectors: z.array(ProcessSpecConnectorSchema).min(4),
+  callouts: z.array(ProcessSpecCalloutSchema).optional(),
+  hiddenExaminerNotes: ProcessExaminerNotesSchema,
+});
+
+export type ProcessSpec = z.infer<typeof ProcessSpecSchema>;
+
 export const ProcessStageIconSchema = z.enum([
   'sun',
   'cloud',
@@ -112,6 +216,7 @@ export const ProcessVisualDataSchema = z.object({
   subtitle: z.string().optional(),
   isCyclic: z.boolean(),
   stages: z.array(ProcessStageSchema).min(4),
+  spec: ProcessSpecSchema.optional(),
 });
 
 export type ProcessVisualData = z.infer<typeof ProcessVisualDataSchema>;
@@ -421,7 +526,37 @@ export type FeedbackPanelProps = {
   targetBand: number;
   result: GradeResult;
   onClose?: () => void;
+  /**
+   * When provided, the panel renders the post-grading "Revise to raise your band" studio.
+   * Called with the revised essay and the (possibly raised) target band to re-grade.
+   */
+  onRegrade?: (revisedEssay: string, targetBand: number) => void;
+  isRegrading?: boolean;
+  regradeError?: string | null;
+  /** Overall band of the previous attempt on the same prompt, used to show the band delta. */
+  previousBand?: number | null;
 };
+
+/** Replaces the first exact occurrence of `quote` with `replacement`. Returns null if not found. */
+export function applyQuoteFix(text: string, quote: string, replacement: string): string | null {
+  if (!quote) return null;
+  const at = text.indexOf(quote);
+  if (at === -1) return null;
+  return text.slice(0, at) + replacement + text.slice(at + quote.length);
+}
+
+/** Replaces the 1-based paragraph `paragraphNumber` (blank-line separated) with `rewrite`. */
+export function replaceParagraph(text: string, paragraphNumber: number, rewrite: string): string {
+  const paragraphs = text
+    .trim()
+    .split(/\n\s*\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const idx = paragraphNumber - 1;
+  if (idx < 0 || idx >= paragraphs.length) return text;
+  paragraphs[idx] = rewrite.trim();
+  return paragraphs.join('\n\n');
+}
 
 export type ModuleSharedProps = {
   completedPromptIds?: string[];
@@ -429,11 +564,225 @@ export type ModuleSharedProps = {
   renderFeedback?: (props: FeedbackPanelProps) => ReactNode;
 };
 
-export type Task1ModuleProps = ModuleSharedProps;
-export type Task2ModuleProps = ModuleSharedProps;
+export type Task1ModuleProps = ModuleSharedProps & {
+  onSwitchToOtherModule?: () => void;
+};
+
+export type Task2ModuleProps = ModuleSharedProps & {
+  pinnedLabBrief?: PinnedLabBrief | null;
+  onClearPinnedLabBrief?: () => void;
+  onSwitchToOtherModule?: () => void;
+};
 
 export type ProgressHistoryProps = {
   attempts?: SavedAttempt[];
   refreshToken?: number;
   onSelectAttempt?: (attempt: SavedAttempt) => void;
 };
+
+/* ============================================================================
+ * 5. CHANGE REQUEST 001: IDEA LAB CONTRACTS & ZOD SCHEMAS (SECTION 2.5)
+ * ========================================================================== */
+
+export const COLLOCATION_LEVELS = ['6.0', '6.5', '7.0', '7.5', '8.0+'] as const;
+export type CollocationLevel = (typeof COLLOCATION_LEVELS)[number];
+
+export const COLLOCATION_FUNCTIONS = [
+  'cause',
+  'effect',
+  'opinion',
+  'solution',
+  'contrast',
+  'emphasis',
+  'example',
+  'concession',
+  'trend',
+] as const;
+
+export type CollocationFunction = (typeof COLLOCATION_FUNCTIONS)[number];
+
+export const CollocationItemSchema = z.object({
+  id: z.string().min(1),
+  topic: z.enum(TASK2_TOPICS),
+  subTheme: z.string().min(2),
+  phrase: z.string().min(3),
+  pattern: z.string().min(3),
+  meaningEn: z.string().min(5),
+  meaningVi: z.string().min(2).optional(),
+  example: z.string().min(12),
+  level: z.enum(COLLOCATION_LEVELS),
+  functionTag: z.enum(COLLOCATION_FUNCTIONS).optional(),
+  reviewed: z.boolean(),
+});
+
+export type CollocationItem = z.infer<typeof CollocationItemSchema>;
+
+export const IDEA_SIDES = [
+  'agree',
+  'disagree',
+  'advantage',
+  'disadvantage',
+  'cause',
+  'effect',
+  'solution',
+  'counter-argument',
+] as const;
+
+export type IdeaSide = (typeof IDEA_SIDES)[number];
+
+export const IdeaItemSchema = z.object({
+  id: z.string().min(1),
+  topic: z.enum(TASK2_TOPICS),
+  side: z.enum(IDEA_SIDES),
+  headline: z.string().min(10),
+  explanation: z.string().min(15),
+  exampleAngle: z.string().min(10),
+  linkedCollocationIds: z.array(z.string().min(1)).min(3).max(5),
+  questionTypes: z.array(z.enum(TASK2_QUESTION_TYPES)).min(1),
+  reviewed: z.boolean(),
+});
+
+export type IdeaItem = z.infer<typeof IdeaItemSchema>;
+
+export const TopicLanguageBankSchema = z.object({
+  topic: z.enum(TASK2_TOPICS),
+  subThemes: z.array(z.string().min(2)).min(4),
+  collocations: z.array(CollocationItemSchema).min(10),
+  ideas: z.array(IdeaItemSchema).min(6),
+});
+
+export type TopicLanguageBank = z.infer<typeof TopicLanguageBankSchema>;
+
+export const PARAGRAPH_ROLES = [
+  'introduction',
+  'body_1',
+  'body_2',
+  'conclusion',
+  'full_essay',
+] as const;
+
+export type ParagraphRole = (typeof PARAGRAPH_ROLES)[number];
+
+export const OUTPUT_PARAGRAPH_ROLES = [
+  'introduction',
+  'body_1',
+  'body_2',
+  'conclusion',
+] as const;
+
+export type OutputParagraphRole = (typeof OUTPUT_PARAGRAPH_ROLES)[number];
+
+export const PARAGRAPH_POSITIONS = ['agree', 'disagree', 'partly'] as const;
+export type ParagraphPosition = (typeof PARAGRAPH_POSITIONS)[number];
+
+export const PARAGRAPH_LENGTHS = ['compact', 'standard'] as const;
+export type ParagraphLength = (typeof PARAGRAPH_LENGTHS)[number];
+
+export const PARAGRAPH_PART_LABELS = [
+  'Paraphrase',
+  'Thesis',
+  'Outline',
+  'Topic sentence',
+  'Explanation',
+  'Example',
+  'Link',
+  'Restatement',
+  'Summary',
+] as const;
+
+export type ParagraphPartLabel = (typeof PARAGRAPH_PART_LABELS)[number];
+
+export const LAB_TARGET_BANDS = [6.5, 7.0, 7.5, 8.0, 8.5] as const;
+export type LabTargetBand = (typeof LAB_TARGET_BANDS)[number];
+
+export const LAB_REFERENCE_DISCLAIMER =
+  'Reference only. Examiners penalise memorised answers, so rewrite it in your own words.' as const;
+
+export const LabIdeaContextSchema = z.object({
+  id: z.string().min(1),
+  side: z.enum(IDEA_SIDES),
+  headline: z.string().min(5),
+  explanation: z.string().min(5),
+  exampleAngle: z.string().min(5),
+});
+
+export const LabParagraphRequestSchema = z.object({
+  topic: z.enum(TASK2_TOPICS),
+  questionText: z.string().min(15),
+  questionType: z.enum(TASK2_QUESTION_TYPES),
+  position: z.enum(PARAGRAPH_POSITIONS).optional(),
+  role: z.enum(PARAGRAPH_ROLES),
+  selectedIdeaIds: z.array(z.string().min(1)).min(1).max(4),
+  selectedIdeas: z.array(LabIdeaContextSchema).max(4).optional(),
+  pinnedCollocationIds: z.array(z.string().min(1)).optional(),
+  pinnedCollocationPhrases: z.array(z.string().min(2)).optional(),
+  targetBand: z
+    .number()
+    .min(6.0)
+    .max(9.0)
+    .refine((n) => Number.isInteger(n * 2), {
+      message: 'targetBand must be in 0.5 steps.',
+    }),
+  length: z.enum(PARAGRAPH_LENGTHS),
+});
+
+export type LabParagraphRequest = z.infer<typeof LabParagraphRequestSchema>;
+
+export const LabStructurePartSchema = z.object({
+  label: z.enum(PARAGRAPH_PART_LABELS),
+  quote: z.string().min(1),
+});
+
+export type LabStructurePart = z.infer<typeof LabStructurePartSchema>;
+
+export const LabGeneratedParagraphSchema = z.object({
+  role: z.enum(OUTPUT_PARAGRAPH_ROLES),
+  text: z.string().min(15),
+  parts: z.array(LabStructurePartSchema).min(1),
+});
+
+export type LabGeneratedParagraph = z.infer<typeof LabGeneratedParagraphSchema>;
+
+export const LabParagraphResultSchema = z.object({
+  paragraphs: z.array(LabGeneratedParagraphSchema).min(1).max(4),
+  collocationsUsed: z.array(z.string()),
+  whyThisWorks: z.array(z.string().min(5)).min(2).max(3),
+  makeItYourOwn: z.array(z.string().min(5)).min(1).max(4),
+});
+
+export type LabParagraphResult = z.infer<typeof LabParagraphResultSchema>;
+
+export const LabMoreRequestSchema = z.object({
+  kind: z.enum(['ideas', 'collocations']),
+  topicId: z.enum(TASK2_TOPICS),
+  subTheme: z.string().min(2).optional(),
+  count: z.number().int().min(1).max(10).default(4),
+});
+
+export type LabMoreRequest = z.infer<typeof LabMoreRequestSchema>;
+
+export const LabMoreResultSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('collocations'),
+    items: z.array(CollocationItemSchema),
+  }),
+  z.object({
+    kind: z.literal('ideas'),
+    items: z.array(IdeaItemSchema),
+  }),
+]);
+
+export type LabMoreResult = z.infer<typeof LabMoreResultSchema>;
+
+export type PinnedLabBrief = {
+  topic: Task2Topic;
+  questionText: string;
+  questionType: Task2QuestionType;
+  matchedPromptId?: string;
+  position?: ParagraphPosition;
+  targetBand?: TargetBand;
+  ideas: Pick<IdeaItem, 'id' | 'side' | 'headline' | 'explanation' | 'exampleAngle'>[];
+  collocations: Pick<CollocationItem, 'id' | 'phrase' | 'pattern' | 'meaningEn'>[];
+};
+
+export type TaskItemStatus = 'new' | 'draft' | 'graded';

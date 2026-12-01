@@ -4,31 +4,31 @@ All autonomous defaults chosen where the specification left room for engineering
 
 ## D-01: Multi-Agent Model Assignment (Section 0 & 8)
 - **Context:** Section 0 specifies working as three parallel agents (Claude, GPT, Gemini) and states: *"If a model is missing from the model picker, give its workstream to the closest available one."*
-- **Decision:** In this Antigravity runtime, `invoke_subagent` exposes `inherit` (our active Pro-class orchestrator model), `pro`, `flash`, and `flash_lite`. We define three dedicated, role-specialized subagents (`claude-shell-hero`, `gpt-content-practice`, `gemini-grading-storage`) running on `inherit` inside isolated git worktrees (`.worktrees/shell-hero`, `.worktrees/content-practice`, `.worktrees/grading-storage`), plus the native `browser` subagent (`flash`) for the Phase 2 live browser walkthrough.
+- **Decision:** Defined three role-specialized subagents (`claude-shell-hero`, `gpt-content-practice`, `gemini-grading-storage`) running on `inherit` inside isolated git worktrees, plus `browser` (`flash`) and Playwright for end-to-end verification.
 
 ## D-02: Reference Video Visual System Mapping (Section 3)
-- **Context:** Section 3 references the uploaded *"Unique"* car-rental concept video for visual language.
-- **Decision:** Extracted directly from the reference video frames:
-  - Outer viewport backdrop `#EDEDED` with `16px–28px` padding framing a large `#FFFFFF` rounded application container (`border-radius: 32px` desktop / `24px` mobile, `1px solid #E6E6E6`).
-  - Minimal header inside the white frame: geometric monogram mark + `Nguyen Xuan Hai` bold wordmark left, navigation links (`Task 1`, `Task 2`, `History`) center-right, solid `#0A0A0A` pill CTA (`Start writing`) far right.
-  - Cards use `24px–28px` radius, `1px solid #EEEEEE` hairline border, near-zero shadow, and staggered upward scroll drift (`cubic-bezier(0.65, 0, 0.35, 1)`).
-  - Progress History & Readiness callout uses the signature near-black gradient rounded panel (`#0A0A0A` to `#171717`) with faint concentric SVG arc line art.
+- **Decision:** Strictly monochrome (`#FFFFFF`, `#0A0A0A`, `#6B6B6B`, `#EDEDED`, `#F6F6F6`, `#EEEEEE`) inside a large rounded frame over `#EDEDED` canvas, with semantic muted green/amber/red restricted exclusively to grading feedback highlights and band deltas.
 
 ## D-03: Plus Jakarta Sans Bold 3D Facetype Generation (Section 4)
-- **Context:** `drei <Text3D>` requires a Three.js facetype JSON font generated from **Plus Jakarta Sans Bold**, with fallback to layered `drei <Text>` if unreliable.
-- **Decision:** Added `scripts/build-facetype.mjs` using `opentype.js` in Phase 0 to convert the official OFL `PlusJakartaSans-Bold.ttf` into `public/fonts/PlusJakartaSans-Bold.typeface.json` with full ASCII + punctuation glyphs, and wrapped `<Text3D>` in an error boundary falling back to layered extruded `<Text>` planes so the 3D hero is resilient in all environments.
+- **Decision:** Generated `public/fonts/PlusJakartaSans-Bold.typeface.json` via `opentype.js` (`scripts/build-facetype.mjs`) with an ErrorBoundary fallback to layered `drei <Text>` planes.
 
-## D-04: Gemini Default Model & Offline/Test Fallback (Section 6)
-- **Context:** Section 6 requires server-only `POST /api/grade` reading `GEMINI_API_KEY` and `GEMINI_MODEL` from `.env.local`, defaulting to the newest Pro-class Gemini model available to the key, with 60s timeout, in-memory rate limiting, and 1 Zod retry.
+## D-04: Gemini Default Model, Shared Rate Limiter & Offline Test Determinism
+- **Decision:** Server-only `GEMINI_API_KEY` and `GEMINI_MODEL` (default `'gemini-2.5-pro'`). `/api/grade`, `/api/lab/paragraph` (`temperature: 0.6`), and `/api/lab/more` share the sliding-window rate limiter (`src/lib/grading/rate-limiter.ts`). When `GRADE_MOCK_MODE=deterministic` is set in automated Vitest/Playwright runs, endpoints execute real deterministic evaluators with exact substring quote verification and string-searched `collocationsUsed`.
+
+## D-05: Browser Storage Strategy
+- **Decision:** `IndexedDB` (`nxh-ielts-db`) with transparent `localStorage` fallback for graded attempts, per-prompt essay drafts (`nxh-ielts-draft:<id>`), Idea Lab saved collocations, hidden unnatural items, per-topic selected ideas, and locally generated Idea Lab items.
+
+## D-06: Change Request 001 — Three-Page Flow & Cross-Linking
+- **Context:** CR-001 restructures the studio into 3 pages: Page 1 Hero (handing off on scroll to `#lab`), Page 2 Idea Lab (`#lab`), and Page 3 Practice Book (`#task1`, `#task2`).
 - **Decision:**
-  - `GEMINI_MODEL` defaults to `'gemini-2.5-pro'` (configurable via `.env.local` to any newer Pro model such as `gemini-3.1-pro-preview`).
-  - Rate limit default: `10 requests / 60 seconds` per client IP in memory.
-  - Production requests without `GEMINI_API_KEY` return HTTP `503` (`MISSING_API_KEY`) with clear instructions to add `GEMINI_API_KEY` in `.env.local` (never leaking secrets). For automated Vitest/Playwright E2E runs when no live key is present, setting server-only `GRADE_MOCK_MODE=deterministic` enables a deterministic rubric-accurate evaluator that still performs real word-count, under-length, and exact-quote substring matching against the submitted essay.
+  - TopNav shows Logo left, `"Idea Lab"` (`#lab`) and `"Practice"` (`#practice-book`) links, and black pill `"Start writing"` opening `#task2`.
+  - Clicking `"Write my own version"` in Idea Lab invokes `openTask2FromLab(brief)` in `studioStore`, scrolling to Page 3, flipping the book to `#task2`, matching the selected Task 2 topic/prompt (or activating custom question mode if the user pasted a custom prompt), and pinning chosen ideas + collocations beside the editor.
+  - Preserved `RevisionStudio` (*Sửa để nâng band*) inside `FeedbackPanel` alongside the new `PostGradingNextBar` (`Next task`, `Same type`, `Random`, `Different type`) so learners can either revise the same essay for a higher band or move seamlessly to a fresh prompt.
 
-## D-05: Browser Storage Strategy (Section 1 & 6)
-- **Context:** Single user, no login; drafts and graded attempts stay in the browser (`IndexedDB` or `localStorage`).
-- **Decision:** Implemented an `IndexedDB` primary store (`nxh-ielts-db` with `attempts` and `drafts` object stores) with transparent synchronous fallback to `localStorage` when `indexedDB` is unavailable (e.g., SSR/jsdom unit tests), plus Zustand state synchronization so Progress History and Task 2 "unseen prompt" pickers stay reactive in real time.
+## D-07: Change Request 001 — Complete Pre-Built Language Bank + Two-Pass Generator Script
+- **Context:** CR-001 Section 2.2/6 requires 10 topics with >=30 collocations (>=4 sub-themes) and >=12 ideas each, plus `scripts/generate-language-bank.ts` with a two-pass Gemini review workflow.
+- **Decision:** Shipped all **300+ natural collocations and 120+ defensible ideas** directly in `src/data/lab/*.json` (10+ `reviewed: true` core seeds + 20+ `reviewed: false` curated expansion items per topic so `"AI draft"` badges and `"Report unnatural"` work immediately out-of-the-box without requiring a pre-run CLI step), alongside the full two-pass `scripts/generate-language-bank.ts` CLI tool.
 
-## D-06: Shared Feedback Integration Inside Workspace & Book (Section 5.4 & 6)
-- **Context:** Section 5.1 specifies `<Task1Module />` and `<Task2Module />` inside the Practice Book, Section 5.4 specifies a shared writing workspace, and Section 6 specifies rich grading results + progress history.
-- **Decision:** `WritingWorkspace` accepts an optional `renderFeedback` / `latestResult` slot and emits `onAttemptSaved` so graded results expand smoothly right below/within the active workspace with inline clickable essay highlights, while the Progress History sits right beneath the Practice Book inside the signature dark emphasis panel (allowing past attempts to be inspected anytime).
+## D-08: Change Request 001 — Real-Exam Process SVG Scale & Legibility (`>= 12px` at `1440px`)
+- **Context:** Section 4.3 specifies `viewBox="0 0 1200 800"` and Section 4.4 requires rendered `<text>` of at least `12px` at `1440px` viewport width with zero label overlaps and zero connector-label crossings.
+- **Decision:** Rendered Task 1 visuals in a full-width showcase frame above/across the workspace (`~760–820px` rendered width inside the Right Leaf at `1440px` desktop viewport) and sized SVG labels at `20–23` viewBox units (`~13.5–15.5px` rendered CSS px at `1440px`), verified automatically by `scripts/verify-process-diagrams.ts` and Playwright bounding-box checks at `1440px` and `390px`.

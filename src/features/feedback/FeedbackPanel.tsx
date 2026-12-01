@@ -10,6 +10,7 @@ import {
   type GradeResult,
   type IssueCategory,
 } from '@/types/contracts';
+import { RevisionStudio } from './RevisionStudio';
 
 export type MatchedIssueSpan = {
   id: string;
@@ -343,11 +344,30 @@ function CriterionCard({
   );
 }
 
-export function FeedbackPanel({ task, essay, targetBand, result, onClose }: FeedbackPanelProps) {
+export function FeedbackPanel({
+  task,
+  essay,
+  targetBand,
+  result,
+  onClose,
+  onRegrade,
+  isRegrading,
+  regradeError,
+  previousBand,
+}: FeedbackPanelProps) {
   const panelHeadingId = useId();
   const inspectorRef = useRef<HTMLDivElement | null>(null);
   const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
   const [openRewrites, setOpenRewrites] = useState<Record<number, boolean>>({});
+  const bandDelta =
+    typeof previousBand === 'number' ? Math.round((result.overallBand - previousBand) * 2) / 2 : null;
+
+  const scrollToRevision = () => {
+    const el = typeof document !== 'undefined' ? document.getElementById('revision-studio') : null;
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const { segments, matches } = useMemo(
     () => buildAnnotatedEssay(essay, result.issues),
@@ -423,16 +443,54 @@ export function FeedbackPanel({ task, essay, targetBand, result, onClose }: Feed
           </div>
         </div>
 
-        {onClose && (
-          <button
-            type="button"
-            onClick={onClose}
-            className="self-start rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-4 py-2 text-xs font-semibold text-[#0A0A0A] transition-colors hover:bg-[#EDEDED] md:self-center"
-          >
-            Close Review
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
+          {onRegrade && (
+            <button
+              type="button"
+              data-testid="jump-to-revision"
+              onClick={scrollToRevision}
+              className="rounded-full bg-[#0A0A0A] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Revise to raise band ↓
+            </button>
+          )}
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-4 py-2 text-xs font-semibold text-[#0A0A0A] transition-colors hover:bg-[#EDEDED]"
+            >
+              Close Review
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Band delta after re-grading a revision */}
+      {bandDelta !== null && typeof previousBand === 'number' && (
+        <div
+          role="status"
+          data-testid="band-delta"
+          className={`rounded-2xl border px-5 py-3.5 text-sm leading-relaxed ${
+            bandDelta > 0
+              ? 'border-[#CEE3D5] bg-[#EEF5F0] text-[#23533A]'
+              : bandDelta < 0
+                ? 'border-[#E8C5C5] bg-[#F9ECEC] text-[#7D2727]'
+                : 'border-[#EEEEEE] bg-[#F6F6F6] text-[#0A0A0A]'
+          }`}
+        >
+          <span className="font-bold">
+            Revision result: Band {previousBand.toFixed(1)} → {result.overallBand.toFixed(1)}
+            {bandDelta > 0 ? ` (+${bandDelta.toFixed(1)})` : bandDelta < 0 ? ` (${bandDelta.toFixed(1)})` : ' (no change)'}
+          </span>
+          <span>
+            {' '}
+            {bandDelta > 0
+              ? '— your revision moved the needle. Keep iterating below.'
+              : '— review the new highlights and try another revision.'}
+          </span>
+        </div>
+      )}
 
       {/* Under-length / Length Note Alert */}
       {result.lengthNote && (
@@ -751,6 +809,19 @@ export function FeedbackPanel({ task, essay, targetBand, result, onClose }: Feed
           {result.bandUpSample}
         </blockquote>
       </div>
+
+      {/* 8. Revise-to-raise-band studio (only in the live workspace) */}
+      {onRegrade && (
+        <RevisionStudio
+          task={task}
+          essay={essay}
+          targetBand={targetBand}
+          result={result}
+          onRegrade={onRegrade}
+          isRegrading={isRegrading}
+          regradeError={regradeError}
+        />
+      )}
 
       {/* Footer Rubric Note */}
       <div className="border-t border-[#EDEDED] pt-4 text-xs text-[#6B6B6B]">
