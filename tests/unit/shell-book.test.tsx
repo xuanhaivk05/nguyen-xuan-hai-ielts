@@ -91,27 +91,27 @@ describe('Stream A — Studio Shell, 3D Hero & Spine-Hinged Practice Book', () =
     expect(task2Tab).toHaveAttribute('role', 'tab');
     expect(task1Tab).toHaveAttribute('aria-selected', 'true');
     expect(task2Tab).toHaveAttribute('aria-selected', 'false');
-    expect(screen.getByTestId('task1-module-stub')).toBeInTheDocument();
+    expect(screen.getByTestId('task1-module')).toBeInTheDocument();
 
     // Click Task 2 bookmark tab -> switches to task2, updates hash to #task2, mounts 3D turning leaf
     fireEvent.click(task2Tab);
     expect(task2Tab).toHaveAttribute('aria-selected', 'true');
     expect(task1Tab).toHaveAttribute('aria-selected', 'false');
     expect(window.location.hash).toBe('#task2');
-    expect(screen.getByTestId('task2-module-stub')).toBeInTheDocument();
+    expect(screen.getByTestId('task2-module')).toBeInTheDocument();
     expect(screen.getByTestId('book-turning-leaf')).toBeInTheDocument();
 
     // Press ArrowLeft on tablist -> flips back to Task 1 and updates hash to #task1
     fireEvent.keyDown(tablist, { key: 'ArrowLeft' });
     expect(task1Tab).toHaveAttribute('aria-selected', 'true');
     expect(window.location.hash).toBe('#task1');
-    expect(screen.getByTestId('task1-module-stub')).toBeInTheDocument();
+    expect(screen.getByTestId('task1-module')).toBeInTheDocument();
 
     // Press ArrowRight on window -> flips forward to Task 2 and updates hash to #task2
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(task2Tab).toHaveAttribute('aria-selected', 'true');
     expect(window.location.hash).toBe('#task2');
-    expect(screen.getByTestId('task2-module-stub')).toBeInTheDocument();
+    expect(screen.getByTestId('task2-module')).toBeInTheDocument();
   });
 
   it('ignores ArrowLeft/ArrowRight keystrokes while typing inside a textarea', () => {
@@ -147,7 +147,7 @@ describe('Stream A — Studio Shell, 3D Hero & Spine-Hinged Practice Book', () =
     render(<PracticeBook />);
 
     expect(screen.getByTestId('book-tab-task2')).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByTestId('task2-module-stub')).toBeInTheDocument();
+    expect(screen.getByTestId('task2-module')).toBeInTheDocument();
 
     act(() => {
       window.history.replaceState(null, '', '#task1');
@@ -155,7 +155,7 @@ describe('Stream A — Studio Shell, 3D Hero & Spine-Hinged Practice Book', () =
     });
 
     expect(screen.getByTestId('book-tab-task1')).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByTestId('task1-module-stub')).toBeInTheDocument();
+    expect(screen.getByTestId('task1-module')).toBeInTheDocument();
   });
 
   it('disables 3D flip rotation and 3D hero canvas cleanly under prefers-reduced-motion: reduce', () => {

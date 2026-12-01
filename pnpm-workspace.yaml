@@ -3,3 +3,4 @@ onlyBuiltDependencies:
   - protobufjs
 minimumReleaseAgeExclude:
   - react-chartjs-2
+verifyDepsBeforeRun: false

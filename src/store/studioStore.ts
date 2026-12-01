@@ -9,6 +9,7 @@ export interface StudioState {
   inspectedAttempt: SavedAttempt | null;
   setActiveModule: (module: ActiveModuleId) => void;
   requestModuleFlip: (target: ActiveModuleId) => void;
+  setCompletedPromptIds: (ids: string[]) => void;
   recordCompletedAttempt: (attempt: SavedAttempt) => void;
   setInspectedAttempt: (attempt: SavedAttempt | null) => void;
   resetStudioStore: () => void;
@@ -64,6 +65,11 @@ export const useStudioStore = create<StudioState>((set) => ({
         nonce: (state.flipRequest?.nonce ?? 0) + 1,
       },
     })),
+
+  setCompletedPromptIds: (ids) =>
+    set({
+      completedPromptIds: Array.from(new Set(ids)),
+    }),
 
   recordCompletedAttempt: (attempt) =>
     set((state) => ({

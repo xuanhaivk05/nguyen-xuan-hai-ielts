@@ -13,6 +13,7 @@ import type { ActiveModuleId, SavedAttempt } from '@/types/contracts';
 import { Task1Module } from '@/features/task1/Task1Module';
 import { Task2Module } from '@/features/task2/Task2Module';
 import { FeedbackPanel } from '@/features/feedback/FeedbackPanel';
+import { getCompletedPromptIds, saveAttempt } from '@/lib/storage/attempts-store';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
 import { parseModuleFromHash, syncUrlModuleHash, useStudioStore } from '@/store/studioStore';
 import { BOOK_BRIEFINGS } from './bookBriefingData';
@@ -47,6 +48,7 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
   const flipRequest = useStudioStore((s) => s.flipRequest);
   const completedPromptIds = useStudioStore((s) => s.completedPromptIds);
   const setActiveModule = useStudioStore((s) => s.setActiveModule);
+  const setCompletedPromptIds = useStudioStore((s) => s.setCompletedPromptIds);
   const recordCompletedAttempt = useStudioStore((s) => s.recordCompletedAttempt);
 
   const prefersReducedMotion = useReducedMotionPreference();
@@ -300,9 +302,24 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
     triggerModuleSwitch(nextTarget, { updateHash: true });
   };
 
+  // Hydrate previously completed prompt IDs from browser storage on mount
+  useEffect(() => {
+    let active = true;
+    void getCompletedPromptIds().then((ids) => {
+      if (active && ids.length > 0) {
+        setCompletedPromptIds(ids);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [setCompletedPromptIds]);
+
   const handleAttemptSaved = useCallback(
     (attempt: SavedAttempt) => {
-      recordCompletedAttempt(attempt);
+      void saveAttempt(attempt).finally(() => {
+        recordCompletedAttempt(attempt);
+      });
       onAttemptCompleted?.(attempt);
     },
     [onAttemptCompleted, recordCompletedAttempt],
