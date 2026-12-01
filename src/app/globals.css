@@ -3,7 +3,7 @@
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Strictly Monochrome Design Tokens ("Unique" reference video) */
+  /* Strictly Monochrome Design Tokens ("Unique" reference concept) */
   --color-canvas-outer: #ededed;
   --color-surface: #ffffff;
   --color-surface-subtle: #f6f6f6;
@@ -12,7 +12,7 @@
   --color-ink-muted: #6b6b6b;
   --color-hairline: #eeeeee;
 
-  /* Semantic colours permitted ONLY inside grading feedback highlights */
+  /* Semantic colours permitted ONLY inside grading feedback highlights (Stream C) */
   --color-grade-green-bg: #eef5f0;
   --color-grade-green-text: #23533a;
   --color-grade-amber-bg: #f9f3e6;
@@ -31,8 +31,8 @@
 
 @media (max-width: 767px) {
   :root {
-    --shell-radius: 22px;
-    --card-radius: 20px;
+    --shell-radius: 24px;
+    --card-radius: 22px;
   }
 }
 
@@ -45,6 +45,16 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background-color: #0a0a0a;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -54,22 +64,46 @@ html {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 120ms !important;
+    transition-duration: 200ms !important;
   }
 }
 
-/* Custom utility classes for the 3D Practice Book & editorial typography */
+/* 3D Practice Book & Monochrome Editorial Utilities */
 .perspective-book {
   perspective: 2200px;
+  -webkit-perspective: 2200px;
 }
 
 .preserve-3d {
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .backface-hidden {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+.book-spine-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0) 0%,
+    rgba(10, 10, 10, 0.035) 36%,
+    rgba(10, 10, 10, 0.11) 50%,
+    rgba(255, 255, 255, 0.85) 53%,
+    rgba(10, 10, 10, 0.04) 64%,
+    rgba(10, 10, 10, 0) 100%
+  );
+}
+
+.book-page-stack {
+  box-shadow:
+    0 1px 0 0 #eeeeee,
+    0 4px 0 -1px #fafafa,
+    0 4px 0 0 #e6e6e6,
+    0 8px 0 -2px #f6f6f6,
+    0 8px 0 -1px #e2e2e2,
+    0 24px 60px -24px rgba(10, 10, 10, 0.09);
 }
 
 .eyebrow-label {
@@ -83,8 +117,13 @@ html {
 
 .hero-headline {
   font-size: clamp(56px, 8.2vw, 140px);
-  line-height: 0.98;
+  line-height: 0.95;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #0a0a0a;
+}
+
+.editorial-transition {
+  transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  transition-duration: 500ms;
 }

@@ -12,7 +12,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'Nguyen Xuan Hai IELTS — Writing Task 1 & Task 2 Studio',
   description:
-    'Personal single-user IELTS Writing Task 1 and Task 2 practice book with strict rubric-aligned Gemini grading.',
+    'Personal single-user IELTS Academic Writing Task 1 and Task 2 practice studio with strict rubric-aligned examiner feedback.',
 };
 
 export default function RootLayout({
@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={plusJakartaSans.variable}>
-      <body className="min-h-screen bg-[#EDEDED] p-2 text-[#0A0A0A] antialiased sm:p-4 md:p-6">
+      <body className="min-h-screen bg-[#EDEDED] p-2 text-[#0A0A0A] antialiased sm:p-3.5 md:p-5">
         {children}
       </body>
     </html>
