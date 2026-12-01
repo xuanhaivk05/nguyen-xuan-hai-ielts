@@ -6,6 +6,8 @@ import {
   countParagraphs,
   countWords,
   type GradeRequest,
+  type MapFeature,
+  type MapVisualData,
 } from '@/types/contracts';
 import { minimumWordsForTask } from './postprocess';
 
@@ -185,6 +187,116 @@ export const GRADE_RESPONSE_SCHEMA: Schema = {
   },
 };
 
+function describeCompassSector(feature: Pick<MapFeature, 'x' | 'y'>): string {
+  const vertical = feature.y < 36 ? 'north' : feature.y > 64 ? 'south' : '';
+  const horizontal = feature.x < 36 ? 'west' : feature.x > 64 ? 'east' : '';
+  if (vertical && horizontal) return `${vertical}-${horizontal}`;
+  if (vertical) return vertical;
+  if (horizontal) return horizontal;
+  return 'centre';
+}
+
+function buildMapAuditSummaryLines(map: MapVisualData): string[] {
+  const beforeByLabel = new Map<string, MapFeature>();
+  const afterByLabel = new Map<string, MapFeature>();
+
+  for (const f of map.beforeFeatures) {
+    beforeByLabel.set(f.label.toLowerCase(), f);
+  }
+  for (const f of map.afterFeatures) {
+    afterByLabel.set(f.label.toLowerCase(), f);
+  }
+
+  const retained: string[] = [];
+  const demolishedOrReplaced: string[] = [];
+  const newlyConstructed: string[] = [];
+
+  for (const [key, bf] of beforeByLabel.entries()) {
+    const af = afterByLabel.get(key);
+    if (af) {
+      const bSector = describeCompassSector(bf);
+      const aSector = describeCompassSector(af);
+      retained.push(
+        bSector === aSector
+          ? `${bf.label} (${bSector})`
+          : `${bf.label} (shifted ${bSector} -> ${aSector})`,
+      );
+    } else {
+      demolishedOrReplaced.push(`${bf.label} (${describeCompassSector(bf)})`);
+    }
+  }
+
+  for (const [key, af] of afterByLabel.entries()) {
+    if (!beforeByLabel.has(key)) {
+      newlyConstructed.push(`${af.label} (${describeCompassSector(af)})`);
+    }
+  }
+
+  return [
+    `Comparison Timeframes: "${map.beforeLabel}" -> "${map.afterLabel}"`,
+    `Retained / Modified Features: ${retained.length > 0 ? retained.join('; ') : 'None identical'}`,
+    `Demolished / Cleared Features (${map.beforeLabel} only): ${demolishedOrReplaced.length > 0 ? demolishedOrReplaced.join('; ') : 'None'}`,
+    `Newly Constructed Features (${map.afterLabel} only): ${newlyConstructed.length > 0 ? newlyConstructed.join('; ') : 'None'}`,
+  ];
+}
+
+function buildTask1SpecificRules(req: GradeRequest): string {
+  const baseLines: string[] = [
+    '- TASK 1 VISUAL & DATA AUDIT: Cross-examine every number, unit, trend, stage, and spatial change in the essay against `visualData` and `hiddenExaminerNotes`.',
+    '- OVERVIEW GATEKEEPER: Band 6.0+ in Task Achievement requires a clear macro-level overview of main trends, process structure, or before/after spatial transformation. If there is NO clear overview (or only mechanical listing), cap `TA` at Band 5.0 or lower.',
+  ];
+
+  const isProcess = req.visualData?.kind === 'process' || req.subtype === 'process';
+  const isMap = req.visualData?.kind === 'map' || req.subtype === 'map';
+
+  if (isProcess) {
+    const spec = req.visualData?.kind === 'process' ? req.visualData.spec : undefined;
+    const isManMade =
+      req.visualData?.kind === 'process'
+        ? spec
+          ? spec.kind === 'man_made'
+          : req.visualData.variant === 'manufacturing'
+        : true;
+    const flowTopology =
+      req.visualData?.kind === 'process'
+        ? (spec?.flow ?? (req.visualData.isCyclic ? 'cycle' : 'linear'))
+        : 'linear';
+
+    baseLines.push(
+      '- PROCESS DIAGRAM EXAMINER RULES (SECTION 4.4.4):',
+      '  1. ORDERED STAGE COVERAGE: Verify that ALL stages in `orderedStages` / `stages` are covered in the exact logical order shown in the diagram. Penalise omitted stages or scrambled sequence.',
+      '  2. SEQUENCING LANGUAGE: Require accurate, varied sequencing devices (`Initially`, `Subsequently`, `Once ... has been ...`, `Prior to`, `In the final stage`) rather than mechanical "First, Second, Then, Then" chains.',
+      isManMade
+        ? '  3. PASSIVE VOICE FOR MAN-MADE / MANUFACTURING PROCESS: Because this is a `man_made` (`manufacturing`) process, verify appropriate passive voice (`is crushed`, `are transported`, `is heated in a kiln`) and penalise informal active constructions or personal pronouns (`we`, `you`, `people put`).'
+        : '  3. NATURAL PROCESS VOICE: Because this is a `natural` process/cycle, expect predominantly accurate active process verbs (`evaporates`, `condenses`, `emerges`, `matures`) with passive voice used only where grammatically natural, and penalise informal personal pronouns.',
+      '  4. PRESENT SIMPLE TENSE: Verify that the present simple tense is sustained consistently across the process description.',
+      `  5. PROCESS OVERVIEW REQUIREMENT: Require an explicit overview stating the total number of stages, the start-to-end transformation (or cycle loop), and whether the process is linear, cyclical, or branched (this diagram is "${flowTopology}"). Cap \`TA\` at Band 5.0 if missing.`,
+      '  6. NO OPINIONS OR INVENTED STAGES: Strictly penalise any personal opinions, evaluative judgements, external causal speculation, or invented stages not shown in the diagram.',
+    );
+
+    return baseLines.join('\n');
+  }
+
+  if (isMap) {
+    baseLines.push(
+      '- MAP TRANSFORMATION EXAMINER RULES:',
+      '  1. COMPASS & SPATIAL PRECISION: Audit cardinal and intercardinal directions (`north`, `south`, `east`, `west`, `north-west`, `south-east`, `adjacent to`, `opposite`) against the map compass and feature positions.',
+      '  2. BEFORE-VS-AFTER FEATURE AUDIT: Verify accurate contrasts between retained features, demolished/cleared structures, and newly constructed amenities across `beforeLabel` and `afterLabel`, using precise passive change verbs (`was demolished`, `has been replaced by`, `was converted into`).',
+      '  3. MAP OVERVIEW REQUIREMENT: Require a clear overall transformation summary capturing the primary redevelopment shift between the two maps (cap `TA` at Band 5.0 if missing), and penalise any personal opinions or speculation.',
+    );
+
+    return baseLines.join('\n');
+  }
+
+  baseLines.push(
+    '- CHART & TABLE GROUND-TRUTH FACT AUDIT:',
+    '  1. Explicitly cross-check every numerical claim in the candidate essay against the computed ground-truth `hiddenExaminerNotes` and `visualData` (highest/lowest extrema, crossovers, category totals, units, and pie 100% proportions).',
+    '  2. Penalise factual inaccuracies, misread axes/units, conflating percentages with absolute figures, invented external causes/opinions, or mechanical sentence-by-sentence listing without cross-feature comparisons.',
+  );
+
+  return baseLines.join('\n');
+}
+
 export function buildExaminerSystemInstruction(req: GradeRequest): string {
   const taLabel = CRITERION_LABELS.TA[req.task];
   const minWords = minimumWordsForTask(req.task);
@@ -192,16 +304,11 @@ export function buildExaminerSystemInstruction(req: GradeRequest): string {
 
   const taskSpecificRules =
     req.task === 'task1'
-      ? [
-          '- TASK 1 VISUAL & DATA AUDIT: Cross-examine every number, unit, trend, stage, and spatial change in the essay against `visualData` and `hiddenExaminerNotes`.',
-          '- Penalise factual inaccuracies, misread units/axes, invented external causes/opinions, or omitted key stages/features.',
-          '- OVERVIEW GATEKEEPER: Band 6.0+ in Task Achievement requires a clear macro-level overview of main trends, stages, or before/after changes. If there is NO clear overview (or only mechanical data listing without comparisons), cap `TA` at Band 5.0 or lower.',
-          '- Penalise mechanical sentence-by-sentence listing of figures when meaningful grouping and cross-feature comparisons are absent.',
-        ].join('\n')
+      ? buildTask1SpecificRules(req)
       : [
           '- TASK 2 ARGUMENT & QUESTION-TYPE AUDIT: Verify that the essay directly answers the exact question subtype (`opinion`, `discuss_both_views`, `advantages_disadvantages`, `problem_solution`, or `two_part_question`).',
           '- Require a clear, consistent position throughout (where applicable) and fully extended, logically supported main body arguments rather than generalised assertions or memorised templates.',
-          '- Penalise tangential paragraphs, one-sided coverage when two views/parts are asked, or unclear conclusions.',
+          '- Penalise tangential paragraphs, one-sided coverage when two views/parts are asked, invented fake statistics/studies, or unclear conclusions.',
         ].join('\n');
 
   return [
@@ -248,10 +355,35 @@ export function buildExaminerUserPrompt(req: GradeRequest, retryReason?: string)
   if (req.task === 'task1' && req.visualData) {
     sections.push('', '=== TASK 1 STRUCTURED VISUAL DATA (GROUND TRUTH) ===');
     sections.push(JSON.stringify(req.visualData, null, 2));
+
+    if (req.visualData.kind === 'process' && req.visualData.spec) {
+      const spec = req.visualData.spec;
+      sections.push(
+        '',
+        '=== PROCESS SPECIFICATION & STAGE AUDIT CHECKLIST (SECTION 4.4.4) ===',
+        `Process Kind: ${spec.kind} (${spec.kind === 'man_made' ? 'man-made manufacturing — require passive voice & present simple' : 'natural process — require active natural process verbs & present simple'})`,
+        `Flow Topology: ${spec.flow} | Total Stages: ${spec.stages.length} | Numbered Diagram: ${spec.numbered ? 'yes' : 'no'}`,
+        'Ordered Stages (verify complete in-order coverage):',
+        ...spec.hiddenExaminerNotes.orderedStages.map((stage, i) => `  ${i + 1}. ${stage}`),
+        `Expected Overview Benchmark: ${spec.hiddenExaminerNotes.expectedOverview}`,
+        'Target Sequencing & Lexical Hints:',
+        ...spec.hiddenExaminerNotes.languageHints.map((hint) => `  - ${hint}`),
+        'Common Candidate Mistakes to Penalise:',
+        ...spec.hiddenExaminerNotes.commonMistakes.map((mistake) => `  - ${mistake}`),
+      );
+    }
+
+    if (req.visualData.kind === 'map') {
+      sections.push(
+        '',
+        '=== MAP BEFORE/AFTER SPATIAL AUDIT SUMMARY ===',
+        ...buildMapAuditSummaryLines(req.visualData),
+      );
+    }
   }
 
   if (req.hiddenExaminerNotes && req.hiddenExaminerNotes.length > 0) {
-    sections.push('', '=== EXAMINER VERIFICATION NOTES (KEY FEATURES EXPECTED) ===');
+    sections.push('', '=== EXAMINER VERIFICATION NOTES (COMPUTED GROUND-TRUTH FACTS) ===');
     for (const note of req.hiddenExaminerNotes) {
       sections.push(`- ${note}`);
     }

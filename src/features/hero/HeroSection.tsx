@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { PillButton } from '@/components/ui/PillButton';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
-import { scrollToSection, syncUrlModuleHash, useStudioStore } from '@/store/studioStore';
+import { scrollToSection, syncUrlHash, useStudioStore } from '@/store/studioStore';
 
 const HeroCanvas = dynamic(() => import('./HeroCanvas'), {
   ssr: false,
@@ -57,13 +57,14 @@ export function HeroSection() {
   const showStaticPosterHeadline = prefersReducedMotion || !sceneHydrated;
 
   const handleStartWriting = () => {
+    syncUrlHash('task2');
+    requestModuleFlip('task2');
     scrollToSection('practice-book', prefersReducedMotion);
   };
 
-  const handleExploreTask1 = () => {
-    syncUrlModuleHash('task1');
-    requestModuleFlip('task1');
-    scrollToSection('practice-book', prefersReducedMotion);
+  const handleExploreIdeaLab = () => {
+    syncUrlHash('lab');
+    scrollToSection('lab', prefersReducedMotion);
   };
 
   return (
@@ -124,20 +125,20 @@ export function HeroSection() {
             <PillButton variant="primary" size="lg" onClick={handleStartWriting}>
               Start writing
             </PillButton>
-            <PillButton variant="secondary" size="lg" onClick={handleExploreTask1}>
-              Explore Task 1
+            <PillButton variant="secondary" size="lg" onClick={handleExploreIdeaLab}>
+              Explore Idea Lab
             </PillButton>
           </div>
         </div>
 
-        {/* Refined Monochrome Scroll Cue */}
+        {/* Refined Monochrome Scroll Cue -> Page 2: Idea Lab (#lab) */}
         <a
-          href="#practice-book"
+          href="#lab"
           onClick={(event) => {
             event.preventDefault();
-            handleStartWriting();
+            handleExploreIdeaLab();
           }}
-          aria-label="Scroll to Practice Book"
+          aria-label="Scroll to Idea Lab"
           className="group inline-flex items-center gap-2.5 self-start rounded-full border border-[#EEEEEE] bg-[#FFFFFF]/90 px-4 py-2 text-[11px] font-semibold tracking-[0.12em] text-[#6B6B6B] uppercase transition-colors duration-300 hover:border-[#0A0A0A] hover:text-[#0A0A0A] md:self-end"
         >
           <span>Scroll</span>

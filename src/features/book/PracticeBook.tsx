@@ -47,9 +47,11 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
   const activeModule = useStudioStore((s) => s.activeModule);
   const flipRequest = useStudioStore((s) => s.flipRequest);
   const completedPromptIds = useStudioStore((s) => s.completedPromptIds);
+  const pinnedLabBrief = useStudioStore((s) => s.pinnedLabBrief);
   const setActiveModule = useStudioStore((s) => s.setActiveModule);
   const setCompletedPromptIds = useStudioStore((s) => s.setCompletedPromptIds);
   const recordCompletedAttempt = useStudioStore((s) => s.recordCompletedAttempt);
+  const setPinnedLabBrief = useStudioStore((s) => s.setPinnedLabBrief);
 
   const prefersReducedMotion = useReducedMotionPreference();
 
@@ -325,6 +327,15 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
     [onAttemptCompleted, recordCompletedAttempt],
   );
 
+  const handleClearPinnedLabBrief = useCallback(() => {
+    setPinnedLabBrief(null);
+  }, [setPinnedLabBrief]);
+
+  const handleSwitchToOtherModule = useCallback(() => {
+    const current = useStudioStore.getState().activeModule;
+    triggerModuleSwitch(current === 'task1' ? 'task2' : 'task1', { updateHash: true });
+  }, [triggerModuleSwitch]);
+
   const briefing = BOOK_BRIEFINGS[activeModule];
   const turningBriefing = turnState ? BOOK_BRIEFINGS[turnState.from] : null;
   const nextModuleLabel = activeModule === 'task1' ? 'Task 2' : 'Task 1';
@@ -506,12 +517,16 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
                   <Task1Module
                     completedPromptIds={completedPromptIds}
                     onAttemptCompleted={handleAttemptSaved}
+                    onSwitchToOtherModule={handleSwitchToOtherModule}
                     renderFeedback={(fbProps) => <FeedbackPanel {...fbProps} />}
                   />
                 ) : (
                   <Task2Module
                     completedPromptIds={completedPromptIds}
                     onAttemptCompleted={handleAttemptSaved}
+                    pinnedLabBrief={pinnedLabBrief}
+                    onClearPinnedLabBrief={handleClearPinnedLabBrief}
+                    onSwitchToOtherModule={handleSwitchToOtherModule}
                     renderFeedback={(fbProps) => <FeedbackPanel {...fbProps} />}
                   />
                 )}
