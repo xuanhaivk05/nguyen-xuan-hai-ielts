@@ -1,9 +1,8 @@
 'use client';
 
-import type { ActiveModuleId } from '@/types/contracts';
-import { scrollToSection, syncUrlModuleHash, useStudioStore } from '@/store/studioStore';
 import { PillButton } from '@/components/ui/PillButton';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
+import { scrollToSection, syncUrlHash, useStudioStore } from '@/store/studioStore';
 
 function MonogramMark() {
   return (
@@ -11,7 +10,6 @@ function MonogramMark() {
       aria-hidden="true"
       className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A]"
     >
-      {/* Architectural circle-cutout monogram inspired by the Unique concept reference */}
       <svg
         width="18"
         height="18"
@@ -33,14 +31,20 @@ export function TopNav() {
   const requestModuleFlip = useStudioStore((s) => s.requestModuleFlip);
   const prefersReducedMotion = useReducedMotionPreference();
 
-  const handleModuleNav = (module: ActiveModuleId) => {
-    syncUrlModuleHash(module);
-    requestModuleFlip(module);
+  const handleIdeaLabNav = () => {
+    syncUrlHash('lab');
+    scrollToSection('lab', prefersReducedMotion);
+  };
+
+  const handlePracticeNav = () => {
+    syncUrlHash(activeModule);
     scrollToSection('practice-book', prefersReducedMotion);
   };
 
-  const handleSectionNav = (sectionId: string) => {
-    scrollToSection(sectionId, prefersReducedMotion);
+  const handleStartWriting = () => {
+    syncUrlHash('task2');
+    requestModuleFlip('task2');
+    scrollToSection('practice-book', prefersReducedMotion);
   };
 
   return (
@@ -54,9 +58,9 @@ export function TopNav() {
           href="#hero-studio"
           onClick={(event) => {
             event.preventDefault();
-            handleSectionNav('hero-studio');
+            scrollToSection('hero-studio', prefersReducedMotion);
           }}
-          className="group inline-flex items-center gap-2.5 rounded-full pr-2 py-0.5 text-[#0A0A0A] transition-opacity duration-300 hover:opacity-80"
+          className="group inline-flex items-center gap-2.5 rounded-full py-0.5 pr-2 text-[#0A0A0A] transition-opacity duration-300 hover:opacity-80"
         >
           <MonogramMark />
           <span className="text-[15px] font-bold tracking-[-0.02em] sm:text-base">
@@ -67,48 +71,36 @@ export function TopNav() {
           </span>
         </a>
 
-        {/* Center / Right Navigation Links + Primary CTA */}
-        <div className="flex items-center gap-1.5 sm:gap-2 md:gap-5">
+        {/* Links: "Idea Lab" & "Practice" + Black Pill CTA "Start writing" (-> #task2) */}
+        <div className="flex items-center gap-1.5 sm:gap-2 md:gap-4">
           <nav aria-label="Primary studio navigation" className="hidden items-center gap-1 md:flex">
-            <button
-              type="button"
-              onClick={() => handleModuleNav('task1')}
-              aria-current={activeModule === 'task1' ? 'true' : undefined}
-              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
-                activeModule === 'task1'
-                  ? 'bg-[#F6F6F6] font-semibold text-[#0A0A0A]'
-                  : 'text-[#6B6B6B] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]'
-              }`}
-            >
-              Task 1
-            </button>
-            <button
-              type="button"
-              onClick={() => handleModuleNav('task2')}
-              aria-current={activeModule === 'task2' ? 'true' : undefined}
-              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
-                activeModule === 'task2'
-                  ? 'bg-[#F6F6F6] font-semibold text-[#0A0A0A]'
-                  : 'text-[#6B6B6B] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]'
-              }`}
-            >
-              Task 2
-            </button>
             <a
-              href="#method"
+              href="#lab"
+              data-testid="nav-idea-lab"
               onClick={(event) => {
                 event.preventDefault();
-                handleSectionNav('method');
+                handleIdeaLabNav();
               }}
-              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
+              className="rounded-full px-4 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
             >
-              Method
+              Idea Lab
+            </a>
+            <a
+              href="#practice-book"
+              data-testid="nav-practice"
+              onClick={(event) => {
+                event.preventDefault();
+                handlePracticeNav();
+              }}
+              className="rounded-full px-4 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
+            >
+              Practice
             </a>
             <a
               href="#history"
               onClick={(event) => {
                 event.preventDefault();
-                handleSectionNav('history');
+                scrollToSection('history', prefersReducedMotion);
               }}
               className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
             >
@@ -119,7 +111,8 @@ export function TopNav() {
           <PillButton
             variant="primary"
             size="sm"
-            onClick={() => handleSectionNav('practice-book')}
+            data-testid="nav-start-writing"
+            onClick={handleStartWriting}
             className="sm:h-10 sm:px-5 sm:text-[13px]"
           >
             Start writing
@@ -130,41 +123,33 @@ export function TopNav() {
       {/* Compact Mobile Sub-Bar (< 768px) */}
       <nav
         aria-label="Mobile studio navigation"
-        className="mt-2.5 flex items-center gap-1 overflow-x-auto pt-2 border-t border-[#F1F1F1] md:hidden"
+        className="mt-2.5 flex items-center gap-1.5 overflow-x-auto border-t border-[#F1F1F1] pt-2 md:hidden"
       >
-        <button
-          type="button"
-          onClick={() => handleModuleNav('task1')}
-          className={`shrink-0 cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-            activeModule === 'task1' ? 'bg-[#0A0A0A] text-[#FFFFFF]' : 'bg-[#F6F6F6] text-[#6B6B6B]'
-          }`}
-        >
-          Task 1
-        </button>
-        <button
-          type="button"
-          onClick={() => handleModuleNav('task2')}
-          className={`shrink-0 cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-            activeModule === 'task2' ? 'bg-[#0A0A0A] text-[#FFFFFF]' : 'bg-[#F6F6F6] text-[#6B6B6B]'
-          }`}
-        >
-          Task 2
-        </button>
         <a
-          href="#method"
+          href="#lab"
           onClick={(event) => {
             event.preventDefault();
-            handleSectionNav('method');
+            handleIdeaLabNav();
           }}
-          className="shrink-0 rounded-full bg-[#F6F6F6] px-3 py-1 text-xs font-medium text-[#6B6B6B]"
+          className="shrink-0 rounded-full bg-[#F6F6F6] px-3 py-1 text-xs font-semibold text-[#0A0A0A]"
         >
-          Method
+          Idea Lab
+        </a>
+        <a
+          href="#practice-book"
+          onClick={(event) => {
+            event.preventDefault();
+            handlePracticeNav();
+          }}
+          className="shrink-0 rounded-full bg-[#F6F6F6] px-3 py-1 text-xs font-semibold text-[#0A0A0A]"
+        >
+          Practice
         </a>
         <a
           href="#history"
           onClick={(event) => {
             event.preventDefault();
-            handleSectionNav('history');
+            scrollToSection('history', prefersReducedMotion);
           }}
           className="shrink-0 rounded-full bg-[#F6F6F6] px-3 py-1 text-xs font-medium text-[#6B6B6B]"
         >

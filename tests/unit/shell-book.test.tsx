@@ -65,17 +65,21 @@ describe('Stream A — Studio Shell, 3D Hero & Spine-Hinged Practice Book', () =
     expect(hydratedH1.parentElement).toHaveClass('sr-only');
   });
 
-  it('switches PracticeBook module and URL hash when clicking Task 2 in TopNav', () => {
+  it('switches PracticeBook module to Task 2 when clicking "Start writing" in TopNav and renders 3-page layout', () => {
     render(<HomePage />);
 
-    const topNav = screen.getByTestId('top-nav');
-    const navButtons = topNav.querySelectorAll('button');
-    const task2NavBtn = Array.from(navButtons).find((btn) => btn.textContent?.trim() === 'Task 2');
-    expect(task2NavBtn).toBeDefined();
+    expect(screen.getByTestId('hero-section')).toBeInTheDocument();
+    expect(screen.getByTestId('idea-lab')).toBeInTheDocument();
+    expect(screen.getByTestId('practice-book')).toBeInTheDocument();
 
-    fireEvent.click(task2NavBtn!);
+    const startWritingBtn = screen.getByTestId('nav-start-writing');
+    fireEvent.click(startWritingBtn);
     expect(window.location.hash).toBe('#task2');
     expect(screen.getByTestId('book-tab-task2')).toHaveAttribute('aria-selected', 'true');
+
+    const ideaLabLink = screen.getByTestId('nav-idea-lab');
+    fireEvent.click(ideaLabLink);
+    expect(window.location.hash).toBe('#lab');
   });
 
   it('renders PracticeBook role="tablist" with Task 1 and Task 2 tabs and switches via click and ArrowLeft/ArrowRight with URL hash sync', () => {

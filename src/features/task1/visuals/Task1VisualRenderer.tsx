@@ -1,6 +1,7 @@
 'use client';
 
 import type { Task1VisualData } from '@/types/contracts';
+import { ProcessDiagram } from '../process/ProcessDiagram';
 import { BeforeAfterMapSvg } from './BeforeAfterMapSvg';
 import { MonochromeChart } from './MonochromeChart';
 import { MonochromeTable } from './MonochromeTable';
@@ -20,6 +21,11 @@ export function Task1VisualRenderer({ visual }: Task1VisualRendererProps) {
     case 'table':
       return <MonochromeTable visual={visual} />;
     case 'process':
+      if (visual.spec) {
+        return (
+          <ProcessDiagram spec={visual.spec} title={visual.title} subtitle={visual.subtitle} />
+        );
+      }
       return <ProcessDiagramSvg visual={visual} />;
     case 'map':
       return <BeforeAfterMapSvg visual={visual} />;

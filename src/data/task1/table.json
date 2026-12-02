@@ -1,0 +1,176 @@
+[
+  {
+    "id": "t1-table-01",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "High-Speed Rail Corridor Performance in Five Countries (2025)",
+    "prompt": "The table below provides operational data on five national high-speed rail corridors in 2025, comparing route length, annual passenger ridership, average commercial speed, punctuality, and ticket price per kilometre.",
+    "visual": {
+      "kind": "table",
+      "title": "Selected High-Speed Rail Corridor Metrics (2025)",
+      "subtitle": "Operational benchmarks for flagship intercity trunk lines",
+      "unit": "Various operational units",
+      "headers": [
+        "Corridor (Country)",
+        "Route Length (km)",
+        "Annual Riders (millions)",
+        "Avg. Speed (km/h)",
+        "On-Time Arrival (%)",
+        "Avg. Fare (USD / km)"
+      ],
+      "rows": [
+        ["Tokyo–Osaka (Japan)", 515, 158.4, 243, 98.6, 0.21],
+        ["Beijing–Shanghai (China)", 1318, 214.0, 292, 96.2, 0.12],
+        ["Paris–Lyon (France)", 425, 44.8, 256, 91.4, 0.19],
+        ["Madrid–Barcelona (Spain)", 621, 31.5, 248, 94.1, 0.14],
+        ["Seoul–Busan (South Korea)", 417, 68.2, 218, 97.5, 0.13]
+      ],
+      "footnote": "On-time arrival is defined as arriving within 5 minutes of scheduled timetable."
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Beijing–Shanghai was by far the longest, fastest, and most heavily used corridor while charging the lowest fare per kilometre, whereas Tokyo–Osaka led in punctuality and carried the highest passenger density relative to length alongside the highest per-kilometre fare.",
+      "Beijing–Shanghai spanned 1,318 km (more than double any other route), carried 214.0 million riders at 292 km/h, and cost just $0.12/km.",
+      "Tokyo–Osaka (515 km) ranked second in ridership (158.4 million) and first in punctuality (98.6%), but charged the highest average fare ($0.21/km), closely followed by Paris–Lyon ($0.19/km).",
+      "Seoul–Busan was the shortest corridor (417 km) with the slowest commercial speed (218 km/h) yet achieved the second-best punctuality (97.5%) and third-highest ridership (68.2 million), outperforming longer European routes."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-02",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "Hospital Telemedicine Consultation Uptake by Medical Specialty (2020–2025)",
+    "prompt": "The table below shows the percentage of outpatient consultations conducted remotely via telemedicine across six medical specialties in a national health system in 2020, 2022, and 2025, together with patient satisfaction scores in 2025.",
+    "visual": {
+      "kind": "table",
+      "title": "Outpatient Telemedicine Share and Patient Satisfaction",
+      "subtitle": "National public hospital network data",
+      "unit": "% of consultations / score out of 100",
+      "headers": [
+        "Medical Specialty",
+        "2020 Remote (%)",
+        "2022 Remote (%)",
+        "2025 Remote (%)",
+        "2025 Satisfaction (/100)"
+      ],
+      "rows": [
+        ["Mental Health & Psychiatry", 44.0, 56.5, 63.2, 89],
+        ["Endocrinology & Diabetes", 29.5, 34.0, 38.6, 86],
+        ["General Family Practice", 48.2, 31.4, 24.8, 81],
+        ["Dermatology", 21.0, 26.8, 31.5, 84],
+        ["Cardiology Follow-up", 24.6, 20.5, 18.2, 78],
+        ["Orthopaedics & Physiotherapy", 15.4, 10.2, 8.5, 72]
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Telemedicine diverged sharply by specialty between 2020 and 2025—continuing to grow in Mental Health, Endocrinology, and Dermatology while retreating in General Practice, Cardiology, and Orthopaedics—with higher remote shares closely aligned with higher 2025 patient satisfaction.",
+      "Mental Health & Psychiatry rose steadily from 44.0% (second behind General Practice's 48.2% in 2020) to 63.2% in 2025 and achieved the highest satisfaction score (89/100).",
+      "General Family Practice nearly halved from 48.2% in 2020 to 24.8% in 2025, while Orthopaedics remained lowest throughout, falling from 15.4% to 8.5% with the lowest satisfaction (72/100).",
+      "Endocrinology (29.5% to 38.6%, 86/100) and Dermatology (21.0% to 31.5%, 84/100) both expanded consistently over the five-year span."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-03",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "Urban Tree Canopy, Surface Temperature and Stormwater Retention in Six Districts (2025)",
+    "prompt": "The table compares six districts of a subtropical city in 2025 in terms of tree canopy coverage, population density, mean summer afternoon surface temperature, and annual municipal cooling expenditure per resident.",
+    "visual": {
+      "kind": "table",
+      "title": "Urban Microclimate and Tree Canopy Indicators by District (2025)",
+      "subtitle": "Municipal environmental audit across six urban zones",
+      "unit": "District-level environmental metrics",
+      "headers": [
+        "City District",
+        "Tree Canopy (%)",
+        "Residents per km²",
+        "Summer Surface Temp (°C)",
+        "Cooling Spend (USD / resident)"
+      ],
+      "rows": [
+        ["Hillcrest Greenway", 42.5, 3100, 31.2, 118],
+        ["Riverbend North", 34.0, 4850, 32.6, 142],
+        ["Old University Quarter", 27.8, 6900, 34.1, 169],
+        ["Central Financial Core", 11.4, 14200, 38.4, 264],
+        ["East Docklands Industrial", 7.2, 2400, 39.7, 248],
+        ["Midtown Transit Hub", 15.6, 11600, 36.9, 225]
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Districts with denser tree canopy consistently experienced lower summer surface temperatures and substantially lower per-resident cooling expenditure, whereas sparsely vegetated commercial and industrial zones recorded the most severe urban heat.",
+      "Hillcrest Greenway had the highest canopy (42.5%), lowest surface temperature (31.2 °C), and lowest cooling spend ($118/resident), contrasting sharply with East Docklands Industrial (7.2% canopy, 39.7 °C) and Central Financial Core (11.4% canopy, 38.4 °C).",
+      "East Docklands Industrial was an outlier in population density: despite having the fewest residents (2,400/km²), its minimal 7.2% canopy coincided with the hottest surface temperature (39.7 °C) and second-highest cooling cost ($248).",
+      "Central Financial Core combined the highest density (14,200/km²) with low canopy (11.4%) and the highest cooling expenditure ($264/resident, more than double Hillcrest Greenway)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-04",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "Agricultural Yield, Irrigation Use and Export Value of Five Crops (2025)",
+    "prompt": "The table below compares five irrigated commercial crops grown in a Mediterranean river valley in 2025 across cultivated area, water input per hectare, harvest yield per hectare, and export revenue per tonne.",
+    "visual": {
+      "kind": "table",
+      "title": "Irrigated Crop Production and Economic Returns (2025)",
+      "subtitle": "Regional agricultural board annual summary",
+      "unit": "Agronomic and export indicators",
+      "headers": [
+        "Crop Type",
+        "Cultivated Area (ha)",
+        "Water Input (m³ / ha)",
+        "Yield (tonnes / ha)",
+        "Export Value (USD / tonne)"
+      ],
+      "rows": [
+        ["Citrus orchards", 18400, 5600, 26.5, 920],
+        ["Table grapes", 11200, 4800, 19.2, 1640],
+        ["Almonds", 22500, 7900, 2.4, 5850],
+        ["Greenhouse tomatoes", 4300, 3900, 84.0, 1180],
+        ["Olives (irrigated)", 29600, 2400, 6.8, 2150]
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Extensive tree crops (olives and almonds) occupied the largest land area and commanded the highest export prices per tonne despite low physical yields, whereas greenhouse tomatoes generated extraordinarily high tonnage on minimal land and moderate water input.",
+      "Olives covered the widest area (29,600 ha) while requiring the least water per hectare (2,400 m³/ha) and earning the second-highest price ($2,150/tonne).",
+      "Almonds demanded by far the heaviest irrigation (7,900 m³/ha) across 22,500 ha and produced the lowest physical yield (2.4 tonnes/ha), yet fetched the highest unit export value ($5,850/tonne).",
+      "Greenhouse tomatoes occupied the smallest footprint (4,300 ha) but achieved 84.0 tonnes/ha—more than triple citrus (26.5 tonnes/ha), which had the lowest unit export price ($920/tonne)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-05",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "Demographic Ageing and Healthcare Spending in Five OECD Countries (2005 vs 2025)",
+    "prompt": "The table below shows the proportion of the population aged 65 and over alongside health expenditure as a percentage of GDP in five countries in 2005 and 2025.",
+    "visual": {
+      "kind": "table",
+      "title": "Population Aged 65+ and Health Expenditure Share of GDP (2005 vs 2025)",
+      "subtitle": "Comparative national statistical agency figures",
+      "unit": "% of population / % of GDP",
+      "headers": [
+        "Country",
+        "Aged 65+ in 2005 (%)",
+        "Aged 65+ in 2025 (%)",
+        "Health Spend 2005 (% GDP)",
+        "Health Spend 2025 (% GDP)"
+      ],
+      "rows": [
+        ["Japan", 20.2, 29.8, 7.8, 11.4],
+        ["Italy", 19.6, 24.5, 8.4, 9.6],
+        ["South Korea", 9.1, 20.3, 4.9, 9.7],
+        ["Germany", 18.9, 22.7, 10.3, 12.6],
+        ["Mexico", 5.6, 8.9, 5.8, 6.3]
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Both the share of residents aged 65+ and health spending as a percentage of GDP increased in every country between 2005 and 2025, with Japan remaining the oldest society, Germany spending the highest share of GDP on healthcare, and South Korea experiencing the fastest transformation in both metrics.",
+      "South Korea more than doubled its 65+ share from 9.1% to 20.3% (+11.2 percentage points) and nearly doubled health expenditure from 4.9% to 9.7% of GDP.",
+      "Japan held the highest 65+ proportion in both years (20.2% rising to nearly 30% at 29.8%), whereas Germany allocated the largest GDP share to healthcare throughout (10.3% rising to 12.6%).",
+      "Mexico had the youngest population (5.6% to 8.9%) and the smallest healthcare spending rise (+0.5 points, from 5.8% to 6.3% of GDP)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  }
+]

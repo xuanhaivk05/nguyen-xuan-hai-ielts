@@ -1,0 +1,956 @@
+[
+  {
+    "id": "t1-map-01",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Redevelopment of Westerly Docklands Precinct (2004 vs 2026)",
+    "prompt": "The two maps below show the layout of Westerly Docklands, an industrial riverfront district, in 2004 and after its civic redevelopment in 2026.",
+    "visual": {
+      "kind": "map",
+      "title": "Westerly Docklands Riverfront Transformation",
+      "beforeLabel": "Westerly Docklands — 2004",
+      "afterLabel": "Westerly Docklands — 2026",
+      "legend": [
+        { "label": "Industrial / Commercial", "fill": "dark_grey" },
+        { "label": "Civic & Residential", "fill": "hatch" },
+        { "label": "Parks & Wetlands", "fill": "dots" },
+        { "label": "Transport Infrastructure", "fill": "black" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "b-river",
+          "label": "River Severn",
+          "shape": "river",
+          "x": 0,
+          "y": 8,
+          "width": 100,
+          "height": 14,
+          "fill": "light_grey"
+        },
+        {
+          "id": "b-road",
+          "label": "Harbour Road",
+          "shape": "road_h",
+          "x": 0,
+          "y": 76,
+          "width": 100,
+          "height": 7,
+          "fill": "white"
+        },
+        {
+          "id": "b-crane",
+          "label": "Cargo Cranes",
+          "shape": "rect",
+          "x": 8,
+          "y": 26,
+          "width": 24,
+          "height": 15,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "b-coal",
+          "label": "Timber Yard",
+          "shape": "rect",
+          "x": 40,
+          "y": 26,
+          "width": 24,
+          "height": 18,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "b-silo",
+          "label": "Grain Silos",
+          "shape": "circle",
+          "x": 82,
+          "y": 35,
+          "r": 9,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "b-ware",
+          "label": "Freight Sheds",
+          "shape": "rect",
+          "x": 8,
+          "y": 50,
+          "width": 44,
+          "height": 20,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "b-lot",
+          "label": "Lorry Park",
+          "shape": "rect",
+          "x": 60,
+          "y": 52,
+          "width": 32,
+          "height": 18,
+          "fill": "light_grey"
+        },
+        {
+          "id": "b-pub",
+          "label": "Customs House",
+          "shape": "rect",
+          "x": 12,
+          "y": 86,
+          "width": 28,
+          "height": 10,
+          "fill": "hatch"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "a-river",
+          "label": "River Severn",
+          "shape": "river",
+          "x": 0,
+          "y": 8,
+          "width": 100,
+          "height": 14,
+          "fill": "light_grey"
+        },
+        {
+          "id": "a-bridge",
+          "label": "Footbridge",
+          "shape": "bridge",
+          "x": 46,
+          "y": 5,
+          "width": 10,
+          "height": 20,
+          "fill": "black"
+        },
+        {
+          "id": "a-prom",
+          "label": "Riverfront Park",
+          "shape": "park",
+          "x": 6,
+          "y": 25,
+          "width": 58,
+          "height": 16,
+          "fill": "dots"
+        },
+        {
+          "id": "a-gallery",
+          "label": "Silo Art Hub",
+          "shape": "circle",
+          "x": 82,
+          "y": 35,
+          "r": 9,
+          "fill": "hatch"
+        },
+        {
+          "id": "a-apts",
+          "label": "Eco-Apartments",
+          "shape": "rect",
+          "x": 8,
+          "y": 48,
+          "width": 36,
+          "height": 21,
+          "fill": "hatch"
+        },
+        {
+          "id": "a-tech",
+          "label": "Marine Lab",
+          "shape": "rect",
+          "x": 52,
+          "y": 48,
+          "width": 40,
+          "height": 21,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "a-road",
+          "label": "Harbour Road + Tram",
+          "shape": "road_h",
+          "x": 0,
+          "y": 76,
+          "width": 100,
+          "height": 7,
+          "fill": "black"
+        },
+        {
+          "id": "a-customs",
+          "label": "Customs House",
+          "shape": "rect",
+          "x": 12,
+          "y": 86,
+          "width": 28,
+          "height": 10,
+          "fill": "hatch"
+        },
+        {
+          "id": "a-station",
+          "label": "Tram Stop",
+          "shape": "rect",
+          "x": 62,
+          "y": 86,
+          "width": 26,
+          "height": 10,
+          "fill": "black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Westerly Docklands transformed completely from a heavy freight-handling industrial wharf in 2004 into a pedestrianised, mixed-use residential, recreational, and research quarter by 2026, while preserving heritage structures.",
+      "Along the northern riverbank (River Severn), the Cargo Cranes and Timber Yard were demolished to create a continuous Riverfront Park and a new pedestrian Footbridge across the river, whereas the circular Grain Silos in the northeast were repurposed into the Silo Art Hub.",
+      "In the central belt, Freight Sheds were replaced by Eco-Apartments in the west, and the eastern Lorry Park gave way to a Marine Lab.",
+      "Along the southern corridor, Harbour Road was upgraded to carry a tramway with a new Tram Stop in the southeast, while the historic Customs House in the southwest remained unchanged."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-02",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Northgate Science Campus Expansion (2012 vs Present)",
+    "prompt": "The maps illustrate the layout of Northgate Science Campus in 2012 and its current configuration following a sustainability and transit upgrade.",
+    "visual": {
+      "kind": "map",
+      "title": "Northgate Science Campus Masterplan Changes",
+      "beforeLabel": "Campus Layout — 2012",
+      "afterLabel": "Campus Layout — Present",
+      "legend": [
+        { "label": "Academic & Lab Buildings", "fill": "hatch" },
+        { "label": "Parking & Vehicle Roads", "fill": "dark_grey" },
+        { "label": "Green Space & Lawns", "fill": "dots" },
+        { "label": "Student Amenities & Transit", "fill": "black" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "nb-roadv",
+          "label": "Central Drive",
+          "shape": "road_v",
+          "x": 46,
+          "y": 0,
+          "width": 8,
+          "height": 100,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "nb-phys",
+          "label": "Physics Block",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "nb-lib",
+          "label": "Old Library",
+          "shape": "rect",
+          "x": 62,
+          "y": 10,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "nb-lawn",
+          "label": "West Lawn",
+          "shape": "park",
+          "x": 8,
+          "y": 40,
+          "width": 30,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "nb-car1",
+          "label": "Staff Car Park",
+          "shape": "rect",
+          "x": 62,
+          "y": 40,
+          "width": 30,
+          "height": 22,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "nb-chem",
+          "label": "Chemistry Annex",
+          "shape": "rect",
+          "x": 8,
+          "y": 70,
+          "width": 30,
+          "height": 20,
+          "fill": "hatch"
+        },
+        {
+          "id": "nb-car2",
+          "label": "Visitor Car Park",
+          "shape": "rect",
+          "x": 62,
+          "y": 70,
+          "width": 30,
+          "height": 20,
+          "fill": "dark_grey"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "na-walk",
+          "label": "Cycle Spine",
+          "shape": "road_v",
+          "x": 47,
+          "y": 0,
+          "width": 6,
+          "height": 84,
+          "fill": "dots"
+        },
+        {
+          "id": "na-phys",
+          "label": "Physics Block",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "na-hub",
+          "label": "Digital Library & AI Lab",
+          "shape": "rect",
+          "x": 60,
+          "y": 8,
+          "width": 34,
+          "height": 28,
+          "fill": "hatch"
+        },
+        {
+          "id": "na-quad",
+          "label": "Botanical Quad",
+          "shape": "park",
+          "x": 8,
+          "y": 40,
+          "width": 32,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "na-hall",
+          "label": "Student Residence",
+          "shape": "rect",
+          "x": 62,
+          "y": 42,
+          "width": 30,
+          "height": 20,
+          "fill": "black"
+        },
+        {
+          "id": "na-chem",
+          "label": "Clean-Tech Labs",
+          "shape": "rect",
+          "x": 8,
+          "y": 70,
+          "width": 30,
+          "height": 20,
+          "fill": "hatch"
+        },
+        {
+          "id": "na-shuttle",
+          "label": "Electric Shuttle Hub",
+          "shape": "circle",
+          "x": 76,
+          "y": 80,
+          "r": 10,
+          "fill": "black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Northgate Science Campus removed all private vehicle access and surface car parks in favour of a central pedestrian/cycle spine, expanded digital/clean-tech research facilities, and added on-campus housing and electric transit.",
+      "Central Drive bisecting the campus north-to-south was converted into a narrower car-free Cycle Spine terminating near the southern boundary.",
+      "On the eastern side, the Old Library was enlarged into a Digital Library & AI Lab, the Staff Car Park became a Student Residence, and the Visitor Car Park in the southeast was replaced by a circular Electric Shuttle Hub.",
+      "On the western side, the Physics Block in the northwest remained intact, West Lawn was slightly widened into a Botanical Quad, and the Chemistry Annex in the southwest was refurbished into Clean-Tech Labs."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-03",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Port Alder Civic Square Redevelopment (2010 vs Planned 2028)",
+    "prompt": "The two plans show the centre of the market town of Port Alder in 2010 and the approved council redesign scheduled for completion in 2028.",
+    "visual": {
+      "kind": "map",
+      "title": "Port Alder Town Centre Redesign (2010 vs Planned 2028)",
+      "beforeLabel": "Town Centre — 2010",
+      "afterLabel": "Approved Plan — 2028",
+      "legend": [
+        { "label": "Civic & Cultural Buildings", "fill": "hatch" },
+        { "label": "Retail & Covered Market", "fill": "light_grey" },
+        { "label": "Roads & Roundabout", "fill": "dark_grey" },
+        { "label": "Pedestrian Plaza & Trees", "fill": "dots" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "pa-r1",
+          "label": "High Street",
+          "shape": "road_h",
+          "x": 0,
+          "y": 46,
+          "width": 100,
+          "height": 8,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "pa-r2",
+          "label": "Station Road",
+          "shape": "road_v",
+          "x": 46,
+          "y": 46,
+          "width": 8,
+          "height": 54,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "pa-round",
+          "label": "Roundabout",
+          "shape": "circle",
+          "x": 50,
+          "y": 50,
+          "r": 10,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "pa-hall",
+          "label": "Town Hall",
+          "shape": "rect",
+          "x": 10,
+          "y": 12,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "pa-stall",
+          "label": "Open Market Stalls",
+          "shape": "rect",
+          "x": 58,
+          "y": 12,
+          "width": 32,
+          "height": 22,
+          "fill": "light_grey"
+        },
+        {
+          "id": "pa-shops",
+          "label": "Retail Parade",
+          "shape": "rect",
+          "x": 8,
+          "y": 66,
+          "width": 30,
+          "height": 22,
+          "fill": "light_grey"
+        },
+        {
+          "id": "pa-bus",
+          "label": "Bus Lay-by",
+          "shape": "rect",
+          "x": 62,
+          "y": 66,
+          "width": 28,
+          "height": 22,
+          "fill": "dark_grey"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "pb-ring",
+          "label": "Northern Bypass",
+          "shape": "road_h",
+          "x": 0,
+          "y": 4,
+          "width": 100,
+          "height": 7,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "pb-plaza",
+          "label": "Civic Tree Plaza",
+          "shape": "park",
+          "x": 28,
+          "y": 40,
+          "width": 44,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "pb-hall",
+          "label": "Town Hall",
+          "shape": "rect",
+          "x": 8,
+          "y": 16,
+          "width": 30,
+          "height": 20,
+          "fill": "hatch"
+        },
+        {
+          "id": "pb-mkt",
+          "label": "Solar Covered Market",
+          "shape": "rect",
+          "x": 58,
+          "y": 16,
+          "width": 34,
+          "height": 20,
+          "fill": "light_grey"
+        },
+        {
+          "id": "pb-shops",
+          "label": "Shops & Outdoor Cafes",
+          "shape": "rect",
+          "x": 8,
+          "y": 68,
+          "width": 34,
+          "height": 22,
+          "fill": "light_grey"
+        },
+        {
+          "id": "pb-lib",
+          "label": "Community Arts Centre",
+          "shape": "rect",
+          "x": 58,
+          "y": 68,
+          "width": 34,
+          "height": 22,
+          "fill": "hatch"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: The 2028 redesign diverts through-traffic onto a new Northern Bypass, removing the central High Street, Station Road, and traffic Roundabout to establish a pedestrianised Civic Tree Plaza surrounded by upgraded cultural and retail spaces.",
+      "High Street, Station Road, and the central Roundabout are completely removed from the town core and replaced by a central Civic Tree Plaza, with vehicular traffic rerouted along the new east–west Northern Bypass at the top edge.",
+      "In the northern quadrants, Town Hall in the northwest is retained (shifted slightly south of the new bypass), while the Open Market Stalls in the northeast are enclosed into a slightly wider Solar Covered Market.",
+      "In the south, the southwest Retail Parade is expanded into Shops & Outdoor Cafes, and the southeast Bus Lay-by is replaced by a new Community Arts Centre."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-04",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "havenport Fishing Harbour Conversion (1998 vs 2025)",
+    "prompt": "The two maps below show the coastal fishing harbour of Havenport in 1998 and its layout in 2025 following conversion into a leisure and eco-tourism marina.",
+    "visual": {
+      "kind": "map",
+      "title": "Havenport Coastal Harbour Transformation",
+      "beforeLabel": "Havenport — 1998",
+      "afterLabel": "Havenport — 2025",
+      "legend": [
+        { "label": "Marine & Water Basin", "fill": "light_grey" },
+        { "label": "Fishing / Commercial", "fill": "dark_grey" },
+        { "label": "Tourism & Civic Facilities", "fill": "hatch" },
+        { "label": "Coastal Dunes & Walkways", "fill": "dots" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "hp1-bay",
+          "label": "Harbour Bay",
+          "shape": "river",
+          "x": 0,
+          "y": 6,
+          "width": 100,
+          "height": 18,
+          "fill": "light_grey"
+        },
+        {
+          "id": "hp1-pier",
+          "label": "Trawler Pier",
+          "shape": "rect",
+          "x": 12,
+          "y": 24,
+          "width": 26,
+          "height": 14,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "hp1-ice",
+          "label": "Ice & Fish Market",
+          "shape": "rect",
+          "x": 52,
+          "y": 26,
+          "width": 34,
+          "height": 16,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "hp1-dunes",
+          "label": "Sand Dunes",
+          "shape": "park",
+          "x": 8,
+          "y": 48,
+          "width": 32,
+          "height": 20,
+          "fill": "dots"
+        },
+        {
+          "id": "hp1-nets",
+          "label": "Net Repair Yard",
+          "shape": "rect",
+          "x": 52,
+          "y": 50,
+          "width": 34,
+          "height": 18,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "hp1-rd",
+          "label": "Coast Road",
+          "shape": "road_h",
+          "x": 0,
+          "y": 78,
+          "width": 100,
+          "height": 8,
+          "fill": "white"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "hp2-bay",
+          "label": "Harbour Bay",
+          "shape": "river",
+          "x": 0,
+          "y": 6,
+          "width": 100,
+          "height": 18,
+          "fill": "light_grey"
+        },
+        {
+          "id": "hp2-marina",
+          "label": "Yacht Marina",
+          "shape": "rect",
+          "x": 8,
+          "y": 24,
+          "width": 34,
+          "height": 15,
+          "fill": "hatch"
+        },
+        {
+          "id": "hp2-cafe",
+          "label": "Seafood Hall",
+          "shape": "rect",
+          "x": 52,
+          "y": 26,
+          "width": 36,
+          "height": 16,
+          "fill": "hatch"
+        },
+        {
+          "id": "hp2-park",
+          "label": "Dune Nature Reserve",
+          "shape": "park",
+          "x": 8,
+          "y": 48,
+          "width": 36,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "hp2-hotel",
+          "label": "Boutique Eco-Hotel",
+          "shape": "rect",
+          "x": 54,
+          "y": 50,
+          "width": 34,
+          "height": 20,
+          "fill": "hatch"
+        },
+        {
+          "id": "hp2-rd",
+          "label": "Coast Road + Cycleway",
+          "shape": "road_h",
+          "x": 0,
+          "y": 78,
+          "width": 100,
+          "height": 8,
+          "fill": "black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Between 1998 and 2025, Havenport replaced all commercial trawler and fish-processing infrastructure with leisure sailing, hospitality, and protected coastal conservation amenities.",
+      "Along the northern Harbour Bay waterfront, the Trawler Pier in the northwest was expanded into a Yacht Marina, while the Ice & Fish Market in the northeast was converted into a Seafood Hall.",
+      "In the central belt, the western Sand Dunes were enlarged and protected as a Dune Nature Reserve, whereas the eastern Net Repair Yard was demolished to build a Boutique Eco-Hotel.",
+      "Along the southern edge, Coast Road was retained and upgraded to include a dedicated Cycleway."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-05",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Central Municipal Library Floorplan Refurbishment (2015 vs 2026)",
+    "prompt": "The floorplans below show the ground floor of a municipal central library in 2015 and its redesigned layout in 2026.",
+    "visual": {
+      "kind": "map",
+      "title": "Central Library Ground Floor Redesign",
+      "beforeLabel": "Ground Floor — 2015",
+      "afterLabel": "Ground Floor — 2026",
+      "legend": [
+        { "label": "Book Stacks & Reading", "fill": "hatch" },
+        { "label": "Staff & Counter Desks", "fill": "dark_grey" },
+        { "label": "Digital & Collaborative", "fill": "black" },
+        { "label": "Atrium & Cafe Seating", "fill": "dots" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "lb1-fict",
+          "label": "Adult Fiction",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 34,
+          "height": 24,
+          "fill": "hatch"
+        },
+        {
+          "id": "lb1-ref",
+          "label": "Reference Books",
+          "shape": "rect",
+          "x": 56,
+          "y": 10,
+          "width": 34,
+          "height": 24,
+          "fill": "hatch"
+        },
+        {
+          "id": "lb1-news",
+          "label": "Newspapers",
+          "shape": "rect",
+          "x": 8,
+          "y": 44,
+          "width": 28,
+          "height": 20,
+          "fill": "light_grey"
+        },
+        {
+          "id": "lb1-cd",
+          "label": "CD & DVD Hire",
+          "shape": "rect",
+          "x": 62,
+          "y": 44,
+          "width": 28,
+          "height": 20,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "lb1-desk",
+          "label": "Loan Desk",
+          "shape": "rect",
+          "x": 8,
+          "y": 74,
+          "width": 30,
+          "height": 16,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "lb1-ent",
+          "label": "Main Entrance",
+          "shape": "park",
+          "x": 46,
+          "y": 74,
+          "width": 44,
+          "height": 16,
+          "fill": "dots"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "lb2-fict",
+          "label": "Fiction & Quiet Study",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 36,
+          "height": 24,
+          "fill": "hatch"
+        },
+        {
+          "id": "lb2-pod",
+          "label": "Podcast & Media Lab",
+          "shape": "rect",
+          "x": 56,
+          "y": 10,
+          "width": 34,
+          "height": 24,
+          "fill": "black"
+        },
+        {
+          "id": "lb2-child",
+          "label": "Children's Zone",
+          "shape": "park",
+          "x": 8,
+          "y": 44,
+          "width": 30,
+          "height": 20,
+          "fill": "dots"
+        },
+        {
+          "id": "lb2-cafe",
+          "label": "Reading Cafe",
+          "shape": "park",
+          "x": 60,
+          "y": 44,
+          "width": 30,
+          "height": 20,
+          "fill": "dots"
+        },
+        {
+          "id": "lb2-kiosk",
+          "label": "Self-Scan Kiosks",
+          "shape": "circle",
+          "x": 22,
+          "y": 82,
+          "r": 8,
+          "fill": "black"
+        },
+        {
+          "id": "lb2-ent",
+          "label": "Open Atrium Entrance",
+          "shape": "park",
+          "x": 44,
+          "y": 74,
+          "width": 46,
+          "height": 16,
+          "fill": "dots"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: The 2026 refurbishment modernised the library ground floor by replacing physical reference/media sections and staffed counters with automated kiosks, digital media labs, a cafe, and dedicated children's space.",
+      "Along the northern wall, Adult Fiction in the northwest was retained and combined with Quiet Study, whereas Reference Books in the northeast were replaced by a Podcast & Media Lab.",
+      "In the middle section, Newspapers on the west became a Children's Zone, and the eastern CD & DVD Hire room was converted into a Reading Cafe.",
+      "At the southern entrance, the staffed Loan Desk in the southwest gave way to circular Self-Scan Kiosks alongside a slightly widened Open Atrium Entrance."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-06",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Oakridge Regional Hospital Precinct Reconfiguration (2014 vs 2026)",
+    "prompt": "The two site plans illustrate the layout of Oakridge Regional Hospital in 2014 and after major clinical and transport upgrades completed in 2026.",
+    "visual": {
+      "kind": "map",
+      "title": "Oakridge Regional Hospital Precinct (2014 vs 2026)",
+      "beforeLabel": "Hospital Site — 2014",
+      "afterLabel": "Hospital Site — 2026",
+      "legend": [
+        { "label": "Clinical & Ward Wings", "fill": "hatch" },
+        { "label": "Roads, Parking & Transit", "fill": "dark_grey" },
+        { "label": "Emergency & Helipad", "fill": "black" },
+        { "label": "Healing Gardens", "fill": "dots" }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "oh1-ward",
+          "label": "Main Inpatient Wing",
+          "shape": "rect",
+          "x": 10,
+          "y": 10,
+          "width": 42,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "oh1-out",
+          "label": "Outpatient Clinic",
+          "shape": "rect",
+          "x": 60,
+          "y": 10,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "oh1-car",
+          "label": "Surface Car Park",
+          "shape": "rect",
+          "x": 10,
+          "y": 42,
+          "width": 80,
+          "height": 22,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "oh1-rd",
+          "label": "Ring Avenue",
+          "shape": "road_h",
+          "x": 0,
+          "y": 76,
+          "width": 100,
+          "height": 8,
+          "fill": "dark_grey"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "oh2-ward",
+          "label": "Main Inpatient Wing",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 38,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "oh2-er",
+          "label": "Trauma & Emergency",
+          "shape": "rect",
+          "x": 54,
+          "y": 10,
+          "width": 36,
+          "height": 22,
+          "fill": "black"
+        },
+        {
+          "id": "oh2-gdn",
+          "label": "Sensory Garden",
+          "shape": "park",
+          "x": 8,
+          "y": 42,
+          "width": 34,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "oh2-out",
+          "label": "Multi-Storey Clinic",
+          "shape": "rect",
+          "x": 48,
+          "y": 42,
+          "width": 26,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "oh2-heli",
+          "label": "Helipad",
+          "shape": "circle",
+          "x": 85,
+          "y": 53,
+          "r": 7,
+          "fill": "black"
+        },
+        {
+          "id": "oh2-rd",
+          "label": "Ring Avenue + Ambulance Lane",
+          "shape": "road_h",
+          "x": 0,
+          "y": 76,
+          "width": 100,
+          "height": 8,
+          "fill": "black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: By 2026, Oakridge Regional Hospital eliminated its sprawling central surface car park to accommodate a Sensory Garden, a relocated Multi-Storey Clinic, and an air-ambulance Helipad, while adding dedicated emergency facilities.",
+      "In the northern zone, the Main Inpatient Wing in the northwest remained in place, while the northeast Outpatient Clinic was converted into a new Trauma & Emergency centre.",
+      "Across the central band, the large Surface Car Park was replaced by three distinct features from west to east: a Sensory Garden, a relocated Multi-Storey Clinic, and a circular Helipad.",
+      "Along the southern perimeter, Ring Avenue was upgraded to incorporate a priority Ambulance Lane."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  }
+]

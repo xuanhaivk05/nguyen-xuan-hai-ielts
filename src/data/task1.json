@@ -14,19 +14,19 @@
       "series": [
         {
           "label": "Lithium-iron battery banks",
-          "data": [1.4, 3.2, 7.8, 16.5, 29.0, 42.6],
+          "data": [1.4, 3.2, 7.8, 16.5, 29, 42.6],
           "pattern": "solid_black",
           "dashStyle": "solid"
         },
         {
           "label": "Pumped hydro reservoirs",
-          "data": [24.0, 24.5, 25.1, 25.8, 26.4, 27.0],
+          "data": [24, 24.5, 25.1, 25.8, 26.4, 27],
           "pattern": "solid_mid_grey",
           "dashStyle": "dashed"
         },
         {
           "label": "Compressed air caverns",
-          "data": [1.1, 1.5, 2.3, 4.0, 6.8, 10.4],
+          "data": [1.1, 1.5, 2.3, 4, 6.8, 10.4],
           "pattern": "diagonal_hatch",
           "dashStyle": "dotted"
         },
@@ -136,6 +136,141 @@
     "sourceNote": "Exam-style, original wording"
   },
   {
+    "id": "t1-line-04",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "International Postgraduate Enrolment by Field in Canada (2010–2025)",
+    "prompt": "The line graph below shows the number of international postgraduate students enrolled in four academic disciplines in Canadian universities between 2010 and 2025.",
+    "visual": {
+      "kind": "line",
+      "title": "International Postgraduate Enrolment by Discipline (2010–2025)",
+      "subtitle": "Full-time master's and doctoral candidates across public universities",
+      "unit": "thousand students",
+      "labels": ["2010", "2013", "2016", "2019", "2022", "2025"],
+      "series": [
+        {
+          "label": "Data Science & Computing",
+          "data": [11.2, 15.8, 24.5, 38, 51.4, 64.2],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Business & Finance",
+          "data": [28.4, 31, 34.6, 39.2, 41, 39.8],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Public Health & Nursing",
+          "data": [7.5, 8.9, 10.4, 12.6, 19.8, 24.5],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        },
+        {
+          "label": "Mechanical Engineering",
+          "data": [18, 19.6, 21.2, 22, 21.4, 21.8],
+          "pattern": "dots",
+          "dashStyle": "dash_dot"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Enrolment climbed substantially in Data Science & Computing and Public Health & Nursing over the 15-year period, whereas Business & Finance plateaued after 2019 and Mechanical Engineering remained largely flat.",
+      "Data Science & Computing expanded nearly sixfold from 11.2 thousand in 2010 to 64.2 thousand in 2025, overtaking Mechanical Engineering by 2016 (24.5k vs 21.2k) and surpassing Business & Finance between 2019 (38.0k vs 39.2k) and 2022 (51.4k vs 41.0k).",
+      "Business & Finance led from 2010 (28.4k) to 2019 (39.2k), peaked at 41.0k in 2022, and edged down slightly to 39.8k in 2025.",
+      "Public Health & Nursing more than tripled from 7.5k to 24.5k, overtaking Mechanical Engineering (21.8k) between 2022 and 2025."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-05",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Industrial Steel Production Intensity by Furnace Route (2005–2025)",
+    "prompt": "The line graph illustrates the average carbon dioxide emissions per tonne of crude steel produced via three industrial furnace technologies between 2005 and 2025.",
+    "visual": {
+      "kind": "line",
+      "title": "CO₂ Emission Intensity of Steelmaking Routes (2005–2025)",
+      "subtitle": "Tonnes of CO₂ emitted per tonne of crude steel cast",
+      "unit": "t CO₂ / tonne steel",
+      "labels": ["2005", "2010", "2015", "2020", "2025"],
+      "series": [
+        {
+          "label": "Coal blast furnace",
+          "data": [2.28, 2.21, 2.14, 2.06, 1.98],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Natural-gas direct reduction",
+          "data": [1.38, 1.31, 1.22, 1.11, 0.96],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Scrap electric-arc furnace",
+          "data": [0.74, 0.65, 0.52, 0.39, 0.28],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Carbon emission intensity declined steadily across all three steelmaking methods from 2005 to 2025, while their relative ranking remained unchanged throughout, with coal blast furnaces far exceeding gas reduction and electric-arc recycling.",
+      "Coal blast furnaces remained the most carbon-intensive route by a wide margin, edging down by only 0.30 tonnes from 2.28 to 1.98 t CO₂ per tonne of steel.",
+      "Scrap electric-arc furnaces achieved the steepest proportional reduction (over 60%), dropping from 0.74 to 0.28 t CO₂/tonne.",
+      "Natural-gas direct reduction occupied the middle tier throughout, falling gradually from 1.38 t CO₂ in 2005 to just below 1.0 (0.96 t CO₂) in 2025."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-06",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Public Library Borrowing Formats in New Zealand (2012–2026)",
+    "prompt": "The graph below shows the annual number of items borrowed per registered library member across four media formats in New Zealand from 2012 to 2026.",
+    "visual": {
+      "kind": "line",
+      "title": "Annual Public Library Loans per Member by Format (2012–2026)",
+      "subtitle": "National municipal library consortium statistics",
+      "unit": "loans / member",
+      "labels": ["2012", "2014", "2016", "2018", "2020", "2022", "2024", "2026"],
+      "series": [
+        {
+          "label": "Printed adult & children's books",
+          "data": [18.4, 17.6, 16.8, 16.2, 11.5, 14.8, 15.1, 15],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Digital e-books",
+          "data": [1.8, 3.1, 4.7, 6.5, 12.2, 11.4, 12.6, 13.8],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Downloadable audiobooks",
+          "data": [0.6, 1.1, 2, 3.4, 5.8, 7.9, 9.6, 11.2],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        },
+        {
+          "label": "CDs, DVDs & physical media",
+          "data": [6.4, 5.3, 4.1, 3, 1.4, 1.1, 0.8, 0.5],
+          "pattern": "dots",
+          "dashStyle": "dash_dot"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Printed books remained the most borrowed library format overall despite a temporary 2020 dip, while e-books and downloadable audiobooks expanded dramatically and physical CDs/DVDs almost vanished.",
+      "In 2020, printed book loans dropped sharply from 16.2 (2018) to 11.5 per member, allowing digital e-books (surging to 12.2) to briefly overtake print before print rebounded to ~15.0 in 2022–2026.",
+      "Downloadable audiobooks grew continuously every period—nearly twentyfold from 0.6 in 2012 to 11.2 in 2026—overtaking physical CDs/DVDs between 2016 and 2018.",
+      "Physical CDs and DVDs fell uninterruptedly from 6.4 loans per member in 2012 to a negligible 0.5 in 2026."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
     "id": "t1-bar-01",
     "type": "bar_chart",
     "questionType": "academic_report",
@@ -232,7 +367,7 @@
       "series": [
         {
           "label": "Short-form video & social feeds",
-          "data": [16.5, 12.0, 7.5, 4.2],
+          "data": [16.5, 12, 7.5, 4.2],
           "pattern": "solid_black"
         },
         {
@@ -252,6 +387,121 @@
       "Adults aged 18–24 logged the highest combined hours (34.1 hours/week), led by 16.5 hours on short-form video, which dropped almost fourfold to 4.2 hours among 55–69-year-olds.",
       "Interactive gaming followed a similar downward age gradient from 9.2 hours (18–24) to just 1.6 hours (55–69).",
       "Conversely, long-form streaming rose consistently across older brackets from 8.4 hours (18–24) to 12.5 hours (55–69), surpassing short-form video in both the 40–54 and 55–69 groups."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-04",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Per-Capita Domestic Water Consumption by End Use in Five Cities (2025)",
+    "prompt": "The bar chart compares daily residential water consumption per person (in litres) across three household end uses in five international cities in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "Daily Residential Water Use per Person by Category (2025)",
+      "subtitle": "Litres per resident per day across metered households",
+      "unit": "litres / person / day",
+      "labels": ["Phoenix", "Sydney", "Tokyo", "Copenhagen", "Singapore"],
+      "series": [
+        {
+          "label": "Showers, baths & taps",
+          "data": [94, 78, 86, 62, 74],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Laundry, dishwashing & sanitation",
+          "data": [68, 52, 64, 41, 49],
+          "pattern": "diagonal_hatch"
+        },
+        {
+          "label": "Garden irrigation & outdoor use",
+          "data": [112, 46, 11, 8, 9],
+          "pattern": "dots"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Phoenix recorded by far the highest total daily water usage—driven overwhelmingly by outdoor garden irrigation—whereas Copenhagen, Singapore, and Tokyo used minimal outdoor water and focused consumption indoors.",
+      "Outdoor irrigation showed the starkest contrast: 112 L/day in Phoenix (exceeding indoor categories there) and 46 L/day in Sydney, compared with only 8–11 L/day in Copenhagen, Singapore, and Tokyo.",
+      "In four of the five cities (all except Phoenix), showers, baths & taps formed the largest single component, ranging from 62 L/day in Copenhagen to 86 L/day in Tokyo (and 94 L/day in Phoenix).",
+      "Copenhagen achieved the lowest usage across every single category (62, 41, and 8 L/day; 111 L/day combined vs 274 L/day in Phoenix)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-05",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Share of New Passenger Vehicles Sold by Powertrain in Four Markets (2020 vs 2025)",
+    "prompt": "The bar chart illustrates the percentage of new passenger cars sold across three powertrain types in Norway, China, the European Union, and the United States in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "New Passenger Car Sales Share by Powertrain (2025)",
+      "subtitle": "Percentage of annual light-duty registrations",
+      "unit": "% of new sales",
+      "labels": ["Norway", "China", "European Union", "United States"],
+      "series": [
+        {
+          "label": "Battery electric (BEV)",
+          "data": [89, 34, 21, 11],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Plug-in & full hybrid",
+          "data": [8, 24, 36, 20],
+          "pattern": "cross_hatch"
+        },
+        {
+          "label": "Conventional petrol / diesel",
+          "data": [3, 42, 43, 69],
+          "pattern": "solid_light_grey"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Electrified adoption varied dramatically across the four markets in 2025, with Norway almost entirely battery-electric, the United States still heavily dominated by conventional petrol/diesel cars, and China and the EU split more evenly across powertrains.",
+      "Norway was an extreme outlier where battery electric vehicles accounted for 89% of sales and conventional combustion cars just 3%.",
+      "Conversely, conventional petrol/diesel cars represented over two-thirds (69%) of US sales and remained the single largest segment in both the EU (43%) and China (42%).",
+      "Hybrids captured their highest share in the European Union (36%, exceeding BEVs at 21%), whereas China ranked second in pure BEV adoption (34% vs 24% hybrids)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-06",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Employer Skills Training Hours per Worker by Industry Sector (2019 vs 2025)",
+    "prompt": "The chart below compares the average annual hours of employer-funded training completed by full-time and part-time staff across five industry sectors in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "Annual Employer-Sponsored Training Hours per Employee (2025)",
+      "subtitle": "Comparison by employment contract across five sectors",
+      "unit": "hours / year",
+      "labels": [
+        "Financial Services",
+        "Healthcare",
+        "Advanced Manufacturing",
+        "Logistics & Transport",
+        "Hospitality & Retail"
+      ],
+      "series": [
+        {
+          "label": "Full-time employees",
+          "data": [48, 52, 41, 26, 18],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Part-time employees",
+          "data": [22, 39, 19, 15, 12],
+          "pattern": "horizontal_stripe"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Full-time staff received substantially more employer-funded training hours than part-time staff in every sector in 2025, with Healthcare and Financial Services investing the most overall and Hospitality & Retail the least.",
+      "Healthcare led both contract categories, providing 52 hours/year to full-time employees and 39 hours/year to part-time workers—a relatively narrow gap due to mandatory clinical certification.",
+      "Financial Services (48 vs 22 hours) and Advanced Manufacturing (41 vs 19 hours) gave full-time staff more than double the training hours of part-time staff.",
+      "Hospitality & Retail recorded the lowest figures for both full-time (18 hours) and part-time workers (12 hours), alongside the smallest absolute gap (6 hours)."
     ],
     "sourceNote": "Exam-style, original wording"
   },
@@ -363,6 +613,43 @@
     "sourceNote": "Exam-style, original wording"
   },
   {
+    "id": "t1-pie-04",
+    "type": "pie_chart",
+    "questionType": "academic_report",
+    "title": "Operating Revenue Sources of Public Museums in Two Regions (2025)",
+    "prompt": "The two pie charts compare the percentage breakdown of annual operating income for public museums in Western Europe and North America in 2025.",
+    "visual": {
+      "kind": "pie",
+      "title": "Public Museum Operating Income by Revenue Stream (2025)",
+      "subtitle": "Percentage of total annual institutional budget",
+      "unit": "%",
+      "labels": [
+        "Government & municipal grants",
+        "Private philanthropy & endowments",
+        "Ticket sales & memberships",
+        "Corporate sponsorship",
+        "Retail, licensing & venue hire"
+      ],
+      "series": [
+        {
+          "label": "Western Europe",
+          "data": [54, 9, 21, 7, 9]
+        },
+        {
+          "label": "North America",
+          "data": [18, 38, 24, 11, 9]
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Western European museums relied primarily on government grants for over half their income, whereas North American museums depended chiefly on private philanthropy and endowments, while earned ticket and retail shares were closely comparable across both regions.",
+      "Government & municipal grants provided 54% of museum revenue in Western Europe—exactly triple North America's 18% share.",
+      "Conversely, private philanthropy & endowments generated 38% of North American museum budgets, more than four times Western Europe's 9%.",
+      "Self-generated commercial streams showed minimal regional divergence: ticket sales & memberships stood at 21% in Western Europe versus 24% in North America, corporate sponsorship was 7% vs 11%, and retail/venue hire was identical at 9%."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
     "id": "t1-table-01",
     "type": "table",
     "questionType": "academic_report",
@@ -383,7 +670,7 @@
       ],
       "rows": [
         ["Tokyo–Osaka (Japan)", 515, 158.4, 243, 98.6, 0.21],
-        ["Beijing–Shanghai (China)", 1318, 214.0, 292, 96.2, 0.12],
+        ["Beijing–Shanghai (China)", 1318, 214, 292, 96.2, 0.12],
         ["Paris–Lyon (France)", 425, 44.8, 256, 91.4, 0.19],
         ["Madrid–Barcelona (Spain)", 621, 31.5, 248, 94.1, 0.14],
         ["Seoul–Busan (South Korea)", 417, 68.2, 218, 97.5, 0.13]
@@ -417,10 +704,10 @@
         "2025 Satisfaction (/100)"
       ],
       "rows": [
-        ["Mental Health & Psychiatry", 44.0, 56.5, 63.2, 89],
-        ["Endocrinology & Diabetes", 29.5, 34.0, 38.6, 86],
+        ["Mental Health & Psychiatry", 44, 56.5, 63.2, 89],
+        ["Endocrinology & Diabetes", 29.5, 34, 38.6, 86],
         ["General Family Practice", 48.2, 31.4, 24.8, 81],
-        ["Dermatology", 21.0, 26.8, 31.5, 84],
+        ["Dermatology", 21, 26.8, 31.5, 84],
         ["Cardiology Follow-up", 24.6, 20.5, 18.2, 78],
         ["Orthopaedics & Physiotherapy", 15.4, 10.2, 8.5, 72]
       ]
@@ -453,7 +740,7 @@
       ],
       "rows": [
         ["Hillcrest Greenway", 42.5, 3100, 31.2, 118],
-        ["Riverbend North", 34.0, 4850, 32.6, 142],
+        ["Riverbend North", 34, 4850, 32.6, 142],
         ["Old University Quarter", 27.8, 6900, 34.1, 169],
         ["Central Financial Core", 11.4, 14200, 38.4, 264],
         ["East Docklands Industrial", 7.2, 2400, 39.7, 248],
@@ -465,6 +752,74 @@
       "Hillcrest Greenway had the highest canopy (42.5%), lowest surface temperature (31.2 °C), and lowest cooling spend ($118/resident), contrasting sharply with East Docklands Industrial (7.2% canopy, 39.7 °C) and Central Financial Core (11.4% canopy, 38.4 °C).",
       "East Docklands Industrial was an outlier in population density: despite having the fewest residents (2,400/km²), its minimal 7.2% canopy coincided with the hottest surface temperature (39.7 °C) and second-highest cooling cost ($248).",
       "Central Financial Core combined the highest density (14,200/km²) with low canopy (11.4%) and the highest cooling expenditure ($264/resident, more than double Hillcrest Greenway)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-04",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "Agricultural Yield, Irrigation Use and Export Value of Five Crops (2025)",
+    "prompt": "The table below compares five irrigated commercial crops grown in a Mediterranean river valley in 2025 across cultivated area, water input per hectare, harvest yield per hectare, and export revenue per tonne.",
+    "visual": {
+      "kind": "table",
+      "title": "Irrigated Crop Production and Economic Returns (2025)",
+      "subtitle": "Regional agricultural board annual summary",
+      "unit": "Agronomic and export indicators",
+      "headers": [
+        "Crop Type",
+        "Cultivated Area (ha)",
+        "Water Input (m³ / ha)",
+        "Yield (tonnes / ha)",
+        "Export Value (USD / tonne)"
+      ],
+      "rows": [
+        ["Citrus orchards", 18400, 5600, 26.5, 920],
+        ["Table grapes", 11200, 4800, 19.2, 1640],
+        ["Almonds", 22500, 7900, 2.4, 5850],
+        ["Greenhouse tomatoes", 4300, 3900, 84, 1180],
+        ["Olives (irrigated)", 29600, 2400, 6.8, 2150]
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Extensive tree crops (olives and almonds) occupied the largest land area and commanded the highest export prices per tonne despite low physical yields, whereas greenhouse tomatoes generated extraordinarily high tonnage on minimal land and moderate water input.",
+      "Olives covered the widest area (29,600 ha) while requiring the least water per hectare (2,400 m³/ha) and earning the second-highest price ($2,150/tonne).",
+      "Almonds demanded by far the heaviest irrigation (7,900 m³/ha) across 22,500 ha and produced the lowest physical yield (2.4 tonnes/ha), yet fetched the highest unit export value ($5,850/tonne).",
+      "Greenhouse tomatoes occupied the smallest footprint (4,300 ha) but achieved 84.0 tonnes/ha—more than triple citrus (26.5 tonnes/ha), which had the lowest unit export price ($920/tonne)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-table-05",
+    "type": "table",
+    "questionType": "academic_report",
+    "title": "Demographic Ageing and Healthcare Spending in Five OECD Countries (2005 vs 2025)",
+    "prompt": "The table below shows the proportion of the population aged 65 and over alongside health expenditure as a percentage of GDP in five countries in 2005 and 2025.",
+    "visual": {
+      "kind": "table",
+      "title": "Population Aged 65+ and Health Expenditure Share of GDP (2005 vs 2025)",
+      "subtitle": "Comparative national statistical agency figures",
+      "unit": "% of population / % of GDP",
+      "headers": [
+        "Country",
+        "Aged 65+ in 2005 (%)",
+        "Aged 65+ in 2025 (%)",
+        "Health Spend 2005 (% GDP)",
+        "Health Spend 2025 (% GDP)"
+      ],
+      "rows": [
+        ["Japan", 20.2, 29.8, 7.8, 11.4],
+        ["Italy", 19.6, 24.5, 8.4, 9.6],
+        ["South Korea", 9.1, 20.3, 4.9, 9.7],
+        ["Germany", 18.9, 22.7, 10.3, 12.6],
+        ["Mexico", 5.6, 8.9, 5.8, 6.3]
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Both the share of residents aged 65+ and health spending as a percentage of GDP increased in every country between 2005 and 2025, with Japan remaining the oldest society, Germany spending the highest share of GDP on healthcare, and South Korea experiencing the fastest transformation in both metrics.",
+      "South Korea more than doubled its 65+ share from 9.1% to 20.3% (+11.2 percentage points) and nearly doubled health expenditure from 4.9% to 9.7% of GDP.",
+      "Japan held the highest 65+ proportion in both years (20.2% rising to nearly 30% at 29.8%), whereas Germany allocated the largest GDP share to healthcare throughout (10.3% rising to 12.6%).",
+      "Mexico had the youngest population (5.6% to 8.9%) and the smallest healthcare spending rise (+0.5 points, from 5.8% to 6.3% of GDP)."
     ],
     "sourceNote": "Exam-style, original wording"
   },
@@ -583,7 +938,7 @@
         },
         {
           "label": "Motorway transit corridor fast ports",
-          "data": [1.8, 2.5, 3.9, 5.8, 8.4, 11.6, 15.0],
+          "data": [1.8, 2.5, 3.9, 5.8, 8.4, 11.6, 15],
           "pattern": "horizontal_stripe",
           "chartType": "bar",
           "yAxisID": "y"
@@ -607,61 +962,254 @@
     "sourceNote": "Exam-style, original wording"
   },
   {
-    "id": "t1-process-01",
-    "type": "process",
+    "id": "t1-mixed-04",
+    "type": "mixed_charts",
     "questionType": "academic_report",
-    "title": "Natural Urban Sponge-Basin and Aquifer Recharge Cycle",
-    "prompt": "The diagram below illustrates the natural hydrological cycle within a vegetated coastal sponge-basin and underlying limestone aquifer.",
+    "title": "Container Port Cargo Throughput and Average Vessel Turnaround Time (2015–2025)",
+    "prompt": "The chart below combines bars showing annual international and coastal container cargo handled at a Southeast Asian deep-water port (in million TEUs) with a line showing average vessel turnaround time (in hours) from 2015 to 2025.",
     "visual": {
-      "kind": "process",
-      "variant": "natural_cycle",
-      "title": "Vegetated Coastal Sponge-Basin Hydrological Cycle",
-      "subtitle": "Continuous six-stage natural filtration, storage, and evapotranspiration loop",
-      "isCyclic": true,
-      "stages": [
+      "kind": "mixed",
+      "title": "Port Container Throughput vs Vessel Turnaround Time (2015–2025)",
+      "subtitle": "Bars: cargo volume in million TEUs (left axis) · Line: hours in port (right axis)",
+      "unit": "million TEUs",
+      "secondaryUnit": "hours per vessel",
+      "labels": ["2015", "2017", "2019", "2021", "2023", "2025"],
+      "series": [
         {
-          "step": 1,
-          "label": "Coastal Cloud Condensation",
-          "description": "Moist marine air cools over coastal hills, condensing into seasonal rain clouds.",
-          "icon": "cloud"
+          "label": "International transshipment cargo",
+          "data": [11.4, 13.2, 15.6, 16.8, 19.5, 22.4],
+          "pattern": "solid_black",
+          "chartType": "bar",
+          "yAxisID": "y"
         },
         {
-          "step": 2,
-          "label": "Canopy Interception",
-          "description": "Rainfall is slowed by native tree foliage, preventing topsoil erosion on slopes.",
-          "icon": "leaf"
+          "label": "Domestic & regional feeder cargo",
+          "data": [4.2, 4.6, 5.1, 4.8, 5.9, 6.7],
+          "pattern": "diagonal_hatch",
+          "chartType": "bar",
+          "yAxisID": "y"
         },
         {
-          "step": 3,
-          "label": "Reed-Bed Biofiltration",
-          "description": "Surface runoff collects in wetland reed beds where roots trap silt and excess nitrates.",
-          "icon": "filter"
-        },
-        {
-          "step": 4,
-          "label": "Limestone Percolation",
-          "description": "Clarified water seeps downward through porous sand and fractured limestone strata.",
-          "icon": "water"
-        },
-        {
-          "step": 5,
-          "label": "Aquifer Storage & Spring Discharge",
-          "description": "Deep groundwater replenishes the freshwater lens and feeds lowland streams.",
-          "icon": "recycle"
-        },
-        {
-          "step": 6,
-          "label": "Solar Evapotranspiration",
-          "description": "Solar heat evaporates surface water and transpires moisture from wetland plants back skyward.",
-          "icon": "sun"
+          "label": "Average vessel turnaround time",
+          "data": [28.5, 25, 22.4, 29.8, 19.6, 16.8],
+          "pattern": "solid_black",
+          "dashStyle": "solid",
+          "chartType": "line",
+          "yAxisID": "y1"
         }
       ]
     },
     "hiddenExaminerNotes": [
-      "Overview: This is a continuous six-stage closed natural cycle in which coastal precipitation is slowed and biologically filtered by vegetation before recharging a deep limestone aquifer and returning moisture to the atmosphere via solar evapotranspiration.",
-      "Above-ground stages (Steps 1–3) move water from marine cloud condensation through tree canopy interception—which prevents erosion—into wetland reed beds that remove silt and nitrates.",
-      "Subsurface stages (Steps 4–5) involve downward percolation through porous sand and fractured limestone into deep aquifer storage, sustaining lowland springs.",
-      "Stage 6 closes the loop as solar energy drives evaporation from streams and plant transpiration, regenerating the moist air needed for Stage 1 cloud formation."
+      "Overview: Both international and regional container throughput grew substantially over the decade while average vessel turnaround time fell markedly overall, interrupted only by a sharp temporary congestion spike in 2021.",
+      "International transshipment cargo nearly doubled from 11.4 million TEUs in 2015 to 22.4 million TEUs in 2025, consistently exceeding domestic/regional cargo by roughly threefold.",
+      "Domestic & regional feeder volume rose more modestly from 4.2 to 6.7 million TEUs, experiencing a slight dip in 2021 (4.8m vs 5.1m in 2019).",
+      "Vessel turnaround time improved from 28.5 hours in 2015 to 22.4 hours in 2019, spiked to a decade high of 29.8 hours in 2021, and then dropped sharply following crane automation to 16.8 hours by 2025."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-01",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Cement Production and Concrete Mixing for Construction",
+    "prompt": "The diagrams below show the stages and equipment used in the cement-making process, and how cement is subsequently combined with other materials to produce concrete for building purposes.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Cement Manufacturing and Concrete Production",
+      "subtitle": "Two-branch industrial process from raw quarried minerals to ready-mix concrete",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Limestone crusher",
+          "description": "Limestone and clay are pulverized into fine mineral powder.",
+          "icon": "gear"
+        },
+        {
+          "step": 2,
+          "label": "Powder mixer",
+          "description": "Crushed minerals are blended homogeneously inside a dry chamber.",
+          "icon": "gear"
+        },
+        {
+          "step": 3,
+          "label": "Rotary kiln",
+          "description": "Blended powder is heated intensely at 1,450 °C while rotating.",
+          "icon": "heat"
+        },
+        {
+          "step": 4,
+          "label": "Cement mill",
+          "description": "Cooled clinker nodules are ground into finished grey cement.",
+          "icon": "factory"
+        },
+        {
+          "step": 5,
+          "label": "Sand silo",
+          "description": "Washed fine sand is measured at 25% of concrete volume.",
+          "icon": "filter"
+        },
+        {
+          "step": 6,
+          "label": "Gravel hopper",
+          "description": "Small crushed stones provide 50% structural aggregate.",
+          "icon": "package"
+        },
+        {
+          "step": 7,
+          "label": "Concrete mixer",
+          "description": "Cement (15%), water (10%), sand, and gravel rotate together.",
+          "icon": "recycle"
+        },
+        {
+          "step": 8,
+          "label": "Mixer truck",
+          "description": "Fresh liquid concrete is agitated during delivery to sites.",
+          "icon": "package"
+        }
+      ],
+      "spec": {
+        "id": "proc-cement-concrete",
+        "kind": "man_made",
+        "flow": "branched",
+        "numbered": false,
+        "prompt": "The diagrams below show the stages and equipment used in the cement-making process, and how cement is subsequently combined with other materials to produce concrete for building purposes.",
+        "stages": [
+          {
+            "id": "crusher",
+            "label": "Limestone crusher",
+            "icon": "crusher",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "mixer_dry",
+            "label": "Powder mixer",
+            "icon": "mixer",
+            "col": 5,
+            "row": 2
+          },
+          {
+            "id": "kiln",
+            "label": "Rotary kiln",
+            "icon": "kiln",
+            "col": 8,
+            "row": 2
+          },
+          {
+            "id": "mill",
+            "label": "Cement mill",
+            "icon": "grinder",
+            "col": 11,
+            "row": 2
+          },
+          {
+            "id": "sand",
+            "label": "Sand silo",
+            "icon": "silo",
+            "col": 2,
+            "row": 6
+          },
+          {
+            "id": "gravel",
+            "label": "Gravel conveyor",
+            "icon": "conveyor",
+            "col": 5,
+            "row": 6
+          },
+          {
+            "id": "conc_mixer",
+            "label": "Concrete mixer",
+            "icon": "mixer",
+            "col": 8,
+            "row": 6
+          },
+          {
+            "id": "truck",
+            "label": "Mixer truck",
+            "icon": "truck",
+            "col": 11,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "crusher",
+            "to": "mixer_dry",
+            "route": "straight"
+          },
+          {
+            "from": "mixer_dry",
+            "to": "kiln",
+            "route": "straight"
+          },
+          {
+            "from": "kiln",
+            "to": "mill",
+            "route": "straight"
+          },
+          {
+            "from": "mill",
+            "to": "conc_mixer",
+            "route": "elbow",
+            "label": "15% cement"
+          },
+          {
+            "from": "sand",
+            "to": "gravel",
+            "route": "straight",
+            "label": "25% sand"
+          },
+          {
+            "from": "gravel",
+            "to": "conc_mixer",
+            "route": "straight",
+            "label": "50% gravel"
+          },
+          {
+            "from": "conc_mixer",
+            "to": "truck",
+            "route": "straight"
+          }
+        ],
+        "callouts": [
+          {
+            "stageId": "kiln",
+            "text": "1,450 °C",
+            "placement": "top"
+          },
+          {
+            "stageId": "conc_mixer",
+            "text": "10% water",
+            "placement": "bottom"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Crushing limestone and clay into powder",
+            "Dry mixing of mineral powder",
+            "High-temperature heating in rotary kiln (1,450 °C)",
+            "Grinding cooled clinker in cement mill",
+            "Proportioning 15% cement, 25% sand, 50% gravel, and 10% water in concrete mixer",
+            "Dispatching ready-mix concrete via rotating mixer truck"
+          ],
+          "expectedOverview": "Cement manufacture is a multi-stage thermal and mechanical transformation requiring crushing, kiln firing at 1,450 °C, and milling, whereas concrete production is a simpler cold-blending operation combining four measured ingredients.",
+          "languageHints": [
+            "Use passive voice consistently (is pulverized, is fed into, are blended in exact proportions).",
+            "Contrast the energy-intensive chemical kiln stage with the purely mechanical mixing of concrete."
+          ],
+          "commonMistakes": [
+            "Confusing cement (an intermediate binder at 15%) with finished concrete.",
+            "Omitting the exact ingredient proportions (50% gravel, 25% sand, 15% cement, 10% water) or the 1,450 °C kiln temperature."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Cement manufacture is a multi-stage thermal and mechanical transformation (crushing, mixing, firing at 1,450 °C, milling), whereas concrete production is a simpler mechanical blending of four measured inputs.",
+      "Cement branch: Limestone and clay are crushed, blended in a powder mixer, heated at 1,450 °C in a rotary kiln, and ground in a cement mill.",
+      "Concrete branch: Gravel makes up half the mix (50%), combined with 25% sand, 15% milled cement, and 10% water inside a rotating concrete mixer before dispatch by mixer truck."
     ],
     "sourceNote": "Exam-style, original wording"
   },
@@ -669,64 +1217,154 @@
     "id": "t1-process-02",
     "type": "process",
     "questionType": "academic_report",
-    "title": "Closed-Loop Hydrometallurgical Recycling of Electric Vehicle Batteries",
-    "prompt": "The process diagram shows how end-of-life lithium-ion electric vehicle battery packs are industrially recycled to manufacture cathode-grade mineral salts.",
+    "title": "Industrial Paper Recycling Process",
+    "prompt": "The diagram below illustrates how used paper is collected and reprocessed industrially to manufacture recycled paper rolls.",
     "visual": {
       "kind": "process",
       "variant": "manufacturing",
-      "title": "Industrial EV Battery Hydrometallurgical Recovery Process",
-      "subtitle": "Seven-stage linear industrial sequence from spent battery pack to battery-grade salts",
+      "title": "Commercial Waste Paper Recycling",
+      "subtitle": "Six-stage numbered industrial recovery sequence",
       "isCyclic": false,
       "stages": [
         {
           "step": 1,
-          "label": "Safe Brine Discharge",
-          "description": "Spent EV battery modules are immersed in conductive salt solution to eliminate residual voltage.",
-          "icon": "water"
+          "label": "Waste collection",
+          "description": "Used paper from households and offices is gathered into bales.",
+          "icon": "recycle"
         },
         {
           "step": 2,
-          "label": "Inert-Gas Mechanical Shredding",
-          "description": "Discharged modules are crushed inside a nitrogen-sealed chamber to prevent thermal sparks.",
+          "label": "Sorting belt",
+          "description": "Conveyor workers and sensors remove plastics and non-paper items.",
           "icon": "gear"
         },
         {
           "step": 3,
-          "label": "Vacuum Thermal Drying",
-          "description": "Low-heat vacuum ovens evaporate organic electrolyte solvents for separate condensation.",
-          "icon": "heat"
+          "label": "Pulping vat",
+          "description": "Sorted paper is mixed with warm water and chemicals into pulp.",
+          "icon": "water"
         },
         {
           "step": 4,
-          "label": "Density & Magnetic Sieving",
-          "description": "Vibrating screens separate copper, aluminium, and plastic casings from fine 'black mass' powder.",
+          "label": "Fine screening",
+          "description": "Mesh filters remove staples, glue residues, and coarse fibres.",
           "icon": "filter"
         },
         {
           "step": 5,
-          "label": "Acid Leaching Reactor",
-          "description": "Black mass is dissolved in warm mild sulfuric acid and hydrogen peroxide inside agitated tanks.",
-          "icon": "factory"
+          "label": "De-inking tank",
+          "description": "Air flotation and soap wash strip printing ink from pulp.",
+          "icon": "water"
         },
         {
           "step": 6,
-          "label": "Selective Solvent Crystallisation",
-          "description": "Sequential pH adjustment precipitates purified lithium, nickel, and cobalt sulfate crystals.",
-          "icon": "recycle"
-        },
-        {
-          "step": 7,
-          "label": "Quality Assay & Sealed Packaging",
-          "description": "99.9%-pure cathode salts are tested for moisture and sealed into drums for cell factories.",
-          "icon": "package"
+          "label": "Heated rollers",
+          "description": "Clean pulp is pressed and dried into finished paper reels.",
+          "icon": "heat"
         }
-      ]
+      ],
+      "spec": {
+        "id": "proc-paper-recycling",
+        "kind": "man_made",
+        "flow": "linear",
+        "numbered": true,
+        "prompt": "The diagram below illustrates how used paper is collected and reprocessed industrially to manufacture recycled paper rolls.",
+        "stages": [
+          {
+            "id": "collect",
+            "label": "Waste collection",
+            "icon": "truck",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "sort",
+            "label": "Sorting conveyor",
+            "icon": "conveyor",
+            "col": 6,
+            "row": 2
+          },
+          {
+            "id": "pulp",
+            "label": "Pulping mixer",
+            "icon": "mixer",
+            "col": 10,
+            "row": 2
+          },
+          {
+            "id": "screen",
+            "label": "Pulp screening",
+            "icon": "screen",
+            "col": 10,
+            "row": 6
+          },
+          {
+            "id": "deink",
+            "label": "De-inking tank",
+            "icon": "tank",
+            "col": 6,
+            "row": 6
+          },
+          {
+            "id": "rollers",
+            "label": "Heated rollers",
+            "icon": "roller",
+            "col": 2,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "collect",
+            "to": "sort",
+            "route": "straight"
+          },
+          {
+            "from": "sort",
+            "to": "pulp",
+            "route": "straight"
+          },
+          {
+            "from": "pulp",
+            "to": "screen",
+            "route": "straight"
+          },
+          {
+            "from": "screen",
+            "to": "deink",
+            "route": "straight"
+          },
+          {
+            "from": "deink",
+            "to": "rollers",
+            "route": "straight"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "1. Waste paper collection by truck",
+            "2. Manual and optical grading on sorting conveyor",
+            "3. Breakdown with water into slurry in pulping mixer",
+            "4. Removal of contaminants via pulp screening",
+            "5. Ink extraction inside de-inking tank",
+            "6. Pressing and drying through heated rollers into paper reels"
+          ],
+          "expectedOverview": "This is a six-stage linear industrial recycling process that converts discarded paper into clean paper rolls via collection and sorting, wet pulping and purification, and final thermal rolling.",
+          "languageHints": [
+            "Group Stages 1–2 (dry handling), Stages 3–5 (wet pulping and cleaning), and Stage 6 (sheet formation).",
+            "Use sequencers such as 'Initially', 'Once pulped', 'Subsequently', and 'In the final stage'."
+          ],
+          "commonMistakes": [
+            "Reversing the snake direction on the bottom row (reading Stage 6 before Stage 4).",
+            "Treating the process as a natural cycle rather than a linear manufacturing workflow."
+          ]
+        }
+      }
     },
     "hiddenExaminerNotes": [
-      "Overview: The manufacturing process is a seven-stage linear sequence divisible into mechanical pre-treatment (Steps 1–4) to isolate 'black mass' powder and chemical hydrometallurgical refining (Steps 5–7) to produce purified cathode salts.",
-      "Safety preparation begins with salt-solution electrical discharge (Step 1) followed by nitrogen-sealed shredding (Step 2) and vacuum thermal drying to capture organic solvents (Step 3).",
-      "Physical sorting via vibrating and magnetic sieves (Step 4) removes plastics, copper, and aluminium foils, leaving fine active 'black mass'.",
-      "Chemical recovery dissolves the black mass in sulfuric acid and peroxide (Step 5), crystallises pure lithium, nickel, and cobalt sulfates via staged pH control (Step 6), and packages 99.9%-pure salts after moisture testing (Step 7)."
+      "Overview: A six-stage numbered linear industrial process transforming discarded paper into fresh paper rolls via dry sorting (Steps 1–2), wet pulping and purification (Steps 3–5), and heated roller drying (Step 6).",
+      "Dry preparation collects waste paper by truck (Step 1) and separates unsuitable grades along a sorting conveyor (Step 2).",
+      "Wet refining breaks paper down in a pulping mixer (Step 3), filters out debris via pulp screening (Step 4), removes ink in a de-inking tank (Step 5), and presses sheets over heated rollers (Step 6)."
     ],
     "sourceNote": "Exam-style, original wording"
   },
@@ -734,57 +1372,2077 @@
     "id": "t1-process-03",
     "type": "process",
     "questionType": "academic_report",
-    "title": "Mycelium Bio-Composite Packaging Production Process",
-    "prompt": "The diagram illustrates the commercial manufacturing process used to produce biodegradable protective packaging from agricultural hemp husks and fungal mycelium.",
+    "title": "Glass Bottle Recovery and Remanufacturing",
+    "prompt": "The diagram shows the industrial process by which used glass bottles are recycled into new glass containers.",
     "visual": {
       "kind": "process",
       "variant": "manufacturing",
-      "title": "Biodegradable Mycelium Packaging Manufacturing",
-      "subtitle": "Six-stage biological fabrication and heat-curing workflow",
+      "title": "Glass Bottle Recycling Process",
+      "subtitle": "Seven-stage closed-material industrial remanufacturing workflow",
       "isCyclic": false,
       "stages": [
         {
           "step": 1,
-          "label": "Husk Milling & Hydration",
-          "description": "Dry agricultural hemp stalks are chopped into 5 mm fibres and misted with filtered water.",
+          "label": "Bottle bank",
+          "description": "Consumers deposit empty glass bottles at collection points.",
+          "icon": "recycle"
+        },
+        {
+          "step": 2,
+          "label": "Washing plant",
+          "description": "High-pressure jets sterilize glass and peel off paper labels.",
+          "icon": "water"
+        },
+        {
+          "step": 3,
+          "label": "Colour sorting",
+          "description": "Bottles are separated into clear, green, and amber streams.",
+          "icon": "filter"
+        },
+        {
+          "step": 4,
+          "label": "Cullet crushing",
+          "description": "Sorted glass is broken into small fragments called cullet.",
+          "icon": "gear"
+        },
+        {
+          "step": 5,
+          "label": "Melting furnace",
+          "description": "Cullet and silica sand melt into molten glass.",
+          "icon": "heat"
+        },
+        {
+          "step": 6,
+          "label": "Bottle moulding",
+          "description": "Compressed air blows molten gobs into steel container moulds.",
+          "icon": "factory"
+        },
+        {
+          "step": 7,
+          "label": "Warehouse dispatch",
+          "description": "Cooled bottles are boxed and delivered to beverage plants.",
+          "icon": "package"
+        }
+      ],
+      "spec": {
+        "id": "proc-glass-recycling",
+        "kind": "man_made",
+        "flow": "linear",
+        "numbered": false,
+        "prompt": "The diagram shows the industrial process by which used glass bottles are recycled into new glass containers.",
+        "stages": [
+          {
+            "id": "bank",
+            "label": "Bottle collection",
+            "icon": "bottle",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "wash",
+            "label": "Jet washing",
+            "icon": "pump",
+            "col": 5,
+            "row": 2
+          },
+          {
+            "id": "sort_col",
+            "label": "Colour sorting",
+            "icon": "conveyor",
+            "col": 8,
+            "row": 2
+          },
+          {
+            "id": "cullet",
+            "label": "Cullet crushing",
+            "icon": "cullet",
+            "col": 11,
+            "row": 2
+          },
+          {
+            "id": "furnace",
+            "label": "Melting furnace",
+            "icon": "furnace",
+            "col": 11,
+            "row": 6
+          },
+          {
+            "id": "mould",
+            "label": "Bottle moulding",
+            "icon": "mould",
+            "col": 7,
+            "row": 6
+          },
+          {
+            "id": "dispatch",
+            "label": "Warehouse dispatch",
+            "icon": "warehouse",
+            "col": 3,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "bank",
+            "to": "wash",
+            "route": "straight"
+          },
+          {
+            "from": "wash",
+            "to": "sort_col",
+            "route": "straight"
+          },
+          {
+            "from": "sort_col",
+            "to": "cullet",
+            "route": "straight"
+          },
+          {
+            "from": "cullet",
+            "to": "furnace",
+            "route": "straight"
+          },
+          {
+            "from": "furnace",
+            "to": "mould",
+            "route": "straight"
+          },
+          {
+            "from": "mould",
+            "to": "dispatch",
+            "route": "straight"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Used bottle collection",
+            "High-pressure jet washing",
+            "Optical colour sorting on conveyor",
+            "Crushing into glass cullet",
+            "High-heat liquefaction in melting furnace",
+            "Shaping new containers via bottle moulding",
+            "Packing and warehouse dispatch"
+          ],
+          "expectedOverview": "Glass recycling is a seven-stage linear industrial sequence comprising cleaning and colour separation, mechanical crushing into cullet, high-temperature melting and remoulding, and commercial dispatch.",
+          "languageHints": [
+            "Use technical nouns accurately ('cullet', 'molten glass', 'moulds').",
+            "Highlight that washing and colour sorting precede crushing."
+          ],
+          "commonMistakes": [
+            "Placing crushing before washing or colour sorting.",
+            "Failing to trace the unnumbered arrows from right to left across the lower row."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A seven-stage unnumbered linear process divided into cleaning/sorting (Bottle collection, Jet washing, Colour sorting), mechanical crushing into cullet, and thermal remanufacturing (Melting furnace, Bottle moulding, Warehouse dispatch).",
+      "Crucial sequence detail: Bottles are washed and colour-sorted while intact before being crushed into cullet.",
+      "Thermal stages liquefy crushed cullet in a melting furnace and shape new containers in bottle moulds prior to warehouse dispatch."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-04",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Commercial Liquid and Moulded Chocolate Manufacturing",
+    "prompt": "The diagram illustrates the process of manufacturing commercial chocolate bars from ripe cacao pods harvested on tropical plantations.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "From Cacao Pod to Commercial Chocolate",
+      "subtitle": "Eight-stage plantation post-harvest and factory refining sequence",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Pod harvesting",
+          "description": "Ripe cacao pods are cut from trees and split open.",
           "icon": "leaf"
         },
         {
           "step": 2,
-          "label": "Steam Pasteurisation",
-          "description": "Moistened fibres are heated to 95 °C for two hours to eliminate competing wild moulds.",
-          "icon": "heat"
+          "label": "Bean fermentation",
+          "description": "White cocoa pulp and beans ferment for 48 hours.",
+          "icon": "recycle"
         },
         {
           "step": 3,
-          "label": "Fungal Inoculation",
-          "description": "Cooled substrate is blended with pure liquid mycelium culture inside sterile rotary mixers.",
+          "label": "Sun drying",
+          "description": "Fermented beans are spread outdoors under direct sunlight.",
+          "icon": "sun"
+        },
+        {
+          "step": 4,
+          "label": "Factory shipping",
+          "description": "Dried cocoa sacks are transported to processing plants.",
+          "icon": "package"
+        },
+        {
+          "step": 5,
+          "label": "Bean roasting",
+          "description": "Beans are roasted in rotary drums to develop aroma.",
+          "icon": "heat"
+        },
+        {
+          "step": 6,
+          "label": "Shell winnowing",
+          "description": "Outer husks are cracked away to isolate cocoa nibs.",
+          "icon": "gear"
+        },
+        {
+          "step": 7,
+          "label": "Roller grinding",
+          "description": "Heavy rollers press cocoa nibs into smooth liquid liquor.",
+          "icon": "factory"
+        },
+        {
+          "step": 8,
+          "label": "Bar moulding",
+          "description": "Sweetened chocolate is tempered, moulded, and wrapped.",
+          "icon": "package"
+        }
+      ],
+      "spec": {
+        "id": "proc-chocolate-making",
+        "kind": "man_made",
+        "flow": "linear",
+        "numbered": true,
+        "prompt": "The diagram illustrates the process of manufacturing commercial chocolate bars from ripe cacao pods harvested on tropical plantations.",
+        "stages": [
+          {
+            "id": "harvest",
+            "label": "Cacao harvesting",
+            "icon": "tree",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "ferment",
+            "label": "Bean fermentation",
+            "icon": "fermenter",
+            "col": 5,
+            "row": 2
+          },
+          {
+            "id": "dry",
+            "label": "Solar drying",
+            "icon": "sun",
+            "col": 8,
+            "row": 2
+          },
+          {
+            "id": "ship",
+            "label": "Truck transport",
+            "icon": "truck",
+            "col": 11,
+            "row": 2
+          },
+          {
+            "id": "roast",
+            "label": "Drum roasting",
+            "icon": "roaster",
+            "col": 11,
+            "row": 6
+          },
+          {
+            "id": "crush_shell",
+            "label": "Husk crushing",
+            "icon": "crusher",
+            "col": 8,
+            "row": 6
+          },
+          {
+            "id": "grind",
+            "label": "Nib pressing",
+            "icon": "roller",
+            "col": 5,
+            "row": 6
+          },
+          {
+            "id": "mould_bar",
+            "label": "Bar moulding",
+            "icon": "mould",
+            "col": 2,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "harvest",
+            "to": "ferment",
+            "route": "straight"
+          },
+          {
+            "from": "ferment",
+            "to": "dry",
+            "route": "straight"
+          },
+          {
+            "from": "dry",
+            "to": "ship",
+            "route": "straight"
+          },
+          {
+            "from": "ship",
+            "to": "roast",
+            "route": "straight"
+          },
+          {
+            "from": "roast",
+            "to": "crush_shell",
+            "route": "straight"
+          },
+          {
+            "from": "crush_shell",
+            "to": "grind",
+            "route": "straight"
+          },
+          {
+            "from": "grind",
+            "to": "mould_bar",
+            "route": "straight"
+          }
+        ],
+        "callouts": [
+          {
+            "stageId": "ferment",
+            "text": "48 hours",
+            "placement": "top"
+          },
+          {
+            "stageId": "roast",
+            "text": "135 °C",
+            "placement": "right"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "1. Cacao harvesting from trees",
+            "2. Bean fermentation (48 hours)",
+            "3. Open-air solar drying",
+            "4. Truck transport to factory",
+            "5. Drum roasting at 135 °C",
+            "6. Husk crushing and shell removal",
+            "7. Nib pressing between rollers into liquid chocolate",
+            "8. Final bar moulding"
+          ],
+          "expectedOverview": "Chocolate production spans eight numbered stages split evenly between tropical farm preparation (harvesting, 48-hour fermentation, solar drying, and transport) and industrial factory processing (135 °C roasting, de-husking, roller pressing, and moulding).",
+          "languageHints": [
+            "Divide body paragraphs cleanly at Stage 4 (plantation vs factory).",
+            "Cite both the 48-hour fermentation duration and 135 °C roasting temperature."
+          ],
+          "commonMistakes": [
+            "Skipping the logistics transition (Stage 4 Truck transport) between plantation and factory.",
+            "Omitting quantitative callouts (48 hours and 135 °C)."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: An eight-stage linear manufacturing process clearly divided into plantation post-harvest handling (Stages 1–4) and industrial factory conversion into solid bars (Stages 5–8).",
+      "Plantation stages: Cacao harvesting (1) is followed by 48-hour bean fermentation (2), solar drying (3), and truck transport (4).",
+      "Factory stages: Dried beans undergo drum roasting at 135 °C (5), husk crushing (6), roller nib pressing into liquid paste (7), and bar moulding (8)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-05",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Cold-Pressed Extra-Virgin Olive Oil Production",
+    "prompt": "The diagram below shows the stages involved in producing cold-pressed olive oil for retail sale.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Cold-Pressed Olive Oil Extraction",
+      "subtitle": "Seven-stage agricultural milling and centrifugal separation sequence",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Olive harvesting",
+          "description": "Ripe olives are picked from grove trees into crates.",
+          "icon": "leaf"
+        },
+        {
+          "step": 2,
+          "label": "Leaf rinsing",
+          "description": "Cold water baths remove twigs, dust, and leaves.",
+          "icon": "water"
+        },
+        {
+          "step": 3,
+          "label": "Stone milling",
+          "description": "Whole olives and pits are crushed into coarse paste.",
           "icon": "gear"
         },
         {
           "step": 4,
-          "label": "Thermoformed Tray Moulding",
-          "description": "Inoculated fibres are pressed into perforated reusable moulds shaped like corner cushions.",
+          "label": "Paste malaxing",
+          "description": "Slow mixing coalesces microscopic oil droplets.",
+          "icon": "recycle"
+        },
+        {
+          "step": 5,
+          "label": "Hydraulic pressing",
+          "description": "Mechanical pressure extracts liquid emulsion from pomace.",
+          "icon": "factory"
+        },
+        {
+          "step": 6,
+          "label": "Centrifuge separation",
+          "description": "High-speed spinning separates pure oil from vegetation water.",
+          "icon": "filter"
+        },
+        {
+          "step": 7,
+          "label": "Dark bottling",
+          "description": "Filtered oil is sealed in tinted bottles for storage.",
+          "icon": "package"
+        }
+      ],
+      "spec": {
+        "id": "proc-olive-oil",
+        "kind": "man_made",
+        "flow": "linear",
+        "numbered": false,
+        "prompt": "The diagram below shows the stages involved in producing cold-pressed olive oil for retail sale.",
+        "stages": [
+          {
+            "id": "groves",
+            "label": "Olive harvesting",
+            "icon": "tree",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "rinse",
+            "label": "Cold rinsing",
+            "icon": "tank",
+            "col": 5,
+            "row": 2
+          },
+          {
+            "id": "crush_olives",
+            "label": "Olive crushing",
+            "icon": "grinder",
+            "col": 8,
+            "row": 2
+          },
+          {
+            "id": "malax",
+            "label": "Paste mixing",
+            "icon": "mixer",
+            "col": 11,
+            "row": 2
+          },
+          {
+            "id": "press_oil",
+            "label": "Hydraulic press",
+            "icon": "press",
+            "col": 11,
+            "row": 6
+          },
+          {
+            "id": "spin",
+            "label": "Oil centrifuge",
+            "icon": "centrifuge",
+            "col": 7,
+            "row": 6
+          },
+          {
+            "id": "bottle_oil",
+            "label": "Bottle filling",
+            "icon": "bottle",
+            "col": 3,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "groves",
+            "to": "rinse",
+            "route": "straight"
+          },
+          {
+            "from": "rinse",
+            "to": "crush_olives",
+            "route": "straight"
+          },
+          {
+            "from": "crush_olives",
+            "to": "malax",
+            "route": "straight"
+          },
+          {
+            "from": "malax",
+            "to": "press_oil",
+            "route": "straight"
+          },
+          {
+            "from": "press_oil",
+            "to": "spin",
+            "route": "straight",
+            "label": "Liquid must"
+          },
+          {
+            "from": "spin",
+            "to": "bottle_oil",
+            "route": "straight",
+            "label": "Pure oil"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Olive harvesting from orchard trees",
+            "Cold rinsing in water tank",
+            "Mechanical olive crushing into paste",
+            "Slow paste mixing",
+            "Extraction via hydraulic press producing liquid must",
+            "Water-oil separation in oil centrifuge",
+            "Final bottle filling"
+          ],
+          "expectedOverview": "Cold-pressed olive oil manufacturing is a seven-stage linear process progressing from orchard harvesting and washing through mechanical crushing and pressing to centrifugal purification and bottling.",
+          "languageHints": [
+            "Distinguish paste preparation (crushing + mixing) from liquid extraction and separation (hydraulic press + centrifuge).",
+            "Incorporate the intermediate product labels ('Liquid must' vs 'Pure oil')."
+          ],
+          "commonMistakes": [
+            "Assuming heat is applied (the process relies entirely on cold mechanical extraction and centrifugation).",
+            "Misreading the unnumbered lower row from left to right instead of following the arrows right to left."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A seven-stage cold mechanical food-processing sequence moving from harvesting and rinsing through paste preparation (crushing and mixing) to liquid extraction (hydraulic press, centrifuge) and bottle filling.",
+      "Solid-to-paste stages: Harvested olives are washed in a cold rinsing tank, ground via olive crushing, and homogenized by paste mixing.",
+      "Liquid separation stages: A hydraulic press extracts 'Liquid must', an oil centrifuge isolates 'Pure oil' from water, and finished oil enters bottle filling."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-06",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Refined Crystal Sugar Manufacturing from Sugar Cane",
+    "prompt": "The diagram below shows the manufacturing process for producing refined crystal sugar from mature sugar cane plants.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Sugar Manufacturing from Sugar Cane",
+      "subtitle": "Seven-stage numbered agro-industrial refining sequence",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Cane cultivation",
+          "description": "Sugar cane grows in tropical fields for 12–18 months.",
+          "icon": "leaf"
+        },
+        {
+          "step": 2,
+          "label": "Stalk harvesting",
+          "description": "Mature cane stalks are cut mechanically or manually.",
+          "icon": "gear"
+        },
+        {
+          "step": 3,
+          "label": "Roller crushing",
+          "description": "Heavy mill rollers squeeze raw sweet juice from stalks.",
+          "icon": "factory"
+        },
+        {
+          "step": 4,
+          "label": "Limestone filter",
+          "description": "Juice passes through a limestone filter to trap impurities.",
+          "icon": "filter"
+        },
+        {
+          "step": 5,
+          "label": "Syrup evaporator",
+          "description": "Boiler heat evaporates water, thickening juice into syrup.",
+          "icon": "heat"
+        },
+        {
+          "step": 6,
+          "label": "Crystal centrifuge",
+          "description": "Spinning separates solid sugar crystals from dark molasses.",
+          "icon": "recycle"
+        },
+        {
+          "step": 7,
+          "label": "Drying & cooling",
+          "description": "Crystals are dried, cooled, and packed into sacks.",
+          "icon": "package"
+        }
+      ],
+      "spec": {
+        "id": "proc-sugar-cane",
+        "kind": "man_made",
+        "flow": "linear",
+        "numbered": true,
+        "prompt": "The diagram below shows the manufacturing process for producing refined crystal sugar from mature sugar cane plants.",
+        "stages": [
+          {
+            "id": "grow",
+            "label": "Cane growing",
+            "icon": "seed",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "cut",
+            "label": "Cane harvesting",
+            "icon": "truck",
+            "col": 5,
+            "row": 2
+          },
+          {
+            "id": "mill_cane",
+            "label": "Juice crushing",
+            "icon": "roller",
+            "col": 8,
+            "row": 2
+          },
+          {
+            "id": "purify",
+            "label": "Limestone filter",
+            "icon": "filter",
+            "col": 11,
+            "row": 2
+          },
+          {
+            "id": "evap",
+            "label": "Syrup evaporator",
+            "icon": "boiler",
+            "col": 11,
+            "row": 6
+          },
+          {
+            "id": "spin_sugar",
+            "label": "Crystal centrifuge",
+            "icon": "centrifuge",
+            "col": 7,
+            "row": 6
+          },
+          {
+            "id": "cool_pack",
+            "label": "Drying and cooling",
+            "icon": "cooler",
+            "col": 3,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "grow",
+            "to": "cut",
+            "route": "straight"
+          },
+          {
+            "from": "cut",
+            "to": "mill_cane",
+            "route": "straight"
+          },
+          {
+            "from": "mill_cane",
+            "to": "purify",
+            "route": "straight",
+            "label": "Raw juice"
+          },
+          {
+            "from": "purify",
+            "to": "evap",
+            "route": "straight"
+          },
+          {
+            "from": "evap",
+            "to": "spin_sugar",
+            "route": "straight",
+            "label": "Thick syrup"
+          },
+          {
+            "from": "spin_sugar",
+            "to": "cool_pack",
+            "route": "straight"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "1. Cane growing",
+            "2. Cane harvesting",
+            "3. Juice crushing via rollers to extract raw juice",
+            "4. Purification through a limestone filter",
+            "5. Thermal concentration in a syrup evaporator to form thick syrup",
+            "6. Separation of sugar grains in a crystal centrifuge",
+            "7. Final drying and cooling"
+          ],
+          "expectedOverview": "Producing crystal sugar from sugar cane is a seven-stage linear process moving from field cultivation and harvesting through juice extraction and filtration to thermal evaporation, centrifugation, and cooling.",
+          "languageHints": [
+            "Track state changes of the material: solid stalks -> raw juice -> clarified juice -> thick syrup -> dry sugar crystals.",
+            "Contrast thermal thickening (evaporator) with mechanical phase separation (centrifuge)."
+          ],
+          "commonMistakes": [
+            "Confusing the role of the evaporator (removes water to thicken juice) with the centrifuge (separates crystals from liquid).",
+            "Ignoring the transition labels 'Raw juice' and 'Thick syrup'."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A seven-stage numbered agro-industrial workflow converting sugar cane stalks into dry sugar crystals via harvesting, roller extraction, limestone filtration, thermal evaporation, and centrifugation.",
+      "Agricultural and extraction phases (Steps 1–4): Cane growing and harvesting lead to roller juice crushing ('Raw juice') and clarification in a limestone filter.",
+      "Crystallisation phases (Steps 5–7): Filtered juice is boiled into 'Thick syrup' in a syrup evaporator, spun in a crystal centrifuge, and finished by drying and cooling."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-07",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Municipal Wastewater Treatment and Biogas Recovery",
+    "prompt": "The diagram below illustrates how municipal sewage is treated at a modern water reclamation plant to produce clean river effluent and renewable biogas.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Municipal Wastewater Reclamation & Sludge Digestion",
+      "subtitle": "Branched eight-stage civil treatment network separating water and biosolids",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Bar screening",
+          "description": "Coarse grates remove rags, plastics, and solid grit.",
+          "icon": "filter"
+        },
+        {
+          "step": 2,
+          "label": "Primary clarifier",
+          "description": "Heavy organic solids settle to the tank floor as sludge.",
+          "icon": "water"
+        },
+        {
+          "step": 3,
+          "label": "Aeration tank",
+          "description": "Pumped oxygen feeds aerobic bacteria that digest dissolved waste.",
+          "icon": "recycle"
+        },
+        {
+          "step": 4,
+          "label": "Membrane filter",
+          "description": "Ultrafiltration membranes remove remaining microbes.",
+          "icon": "filter"
+        },
+        {
+          "step": 5,
+          "label": "River outfall",
+          "description": "Purified water is safely discharged back into the river.",
+          "icon": "water"
+        },
+        {
+          "step": 6,
+          "label": "Sludge digester",
+          "description": "Settled solids ferment anaerobically in sealed domes.",
+          "icon": "factory"
+        },
+        {
+          "step": 7,
+          "label": "Biogas boiler",
+          "description": "Captured methane gas generates heat and plant electricity.",
+          "icon": "heat"
+        },
+        {
+          "step": 8,
+          "label": "Biosolids press",
+          "description": "Digested sludge cake is dewatered for agricultural compost.",
+          "icon": "package"
+        }
+      ],
+      "spec": {
+        "id": "proc-wastewater",
+        "kind": "man_made",
+        "flow": "branched",
+        "numbered": false,
+        "prompt": "The diagram below illustrates how municipal sewage is treated at a modern water reclamation plant to produce clean river effluent and renewable biogas.",
+        "stages": [
+          {
+            "id": "bar_screen",
+            "label": "Bar screening",
+            "icon": "screen",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "clarifier",
+            "label": "Primary tank",
+            "icon": "tank",
+            "col": 5,
+            "row": 2
+          },
+          {
+            "id": "aeration",
+            "label": "Aeration basin",
+            "icon": "pump",
+            "col": 8,
+            "row": 2
+          },
+          {
+            "id": "uf_membrane",
+            "label": "Membrane filter",
+            "icon": "membrane",
+            "col": 11,
+            "row": 2
+          },
+          {
+            "id": "outfall",
+            "label": "River discharge",
+            "icon": "river",
+            "col": 11,
+            "row": 6
+          },
+          {
+            "id": "digester_unit",
+            "label": "Sludge digester",
+            "icon": "digester",
+            "col": 5,
+            "row": 6
+          },
+          {
+            "id": "biogas",
+            "label": "Biogas boiler",
+            "icon": "boiler",
+            "col": 2,
+            "row": 6
+          },
+          {
+            "id": "cake_press",
+            "label": "Filter press",
+            "icon": "press",
+            "col": 8,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "bar_screen",
+            "to": "clarifier",
+            "route": "straight"
+          },
+          {
+            "from": "clarifier",
+            "to": "aeration",
+            "route": "straight",
+            "label": "Settled water"
+          },
+          {
+            "from": "aeration",
+            "to": "uf_membrane",
+            "route": "straight"
+          },
+          {
+            "from": "uf_membrane",
+            "to": "outfall",
+            "route": "straight"
+          },
+          {
+            "from": "clarifier",
+            "to": "digester_unit",
+            "route": "straight",
+            "label": "Raw sludge"
+          },
+          {
+            "from": "digester_unit",
+            "to": "biogas",
+            "route": "straight",
+            "label": "Methane gas"
+          },
+          {
+            "from": "digester_unit",
+            "to": "cake_press",
+            "route": "straight",
+            "label": "Dry cake"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Coarse debris removal via bar screening",
+            "Settling in primary tank, splitting into clarified water and raw sludge",
+            "Water branch: biological treatment in aeration basin -> membrane filter -> clean river discharge",
+            "Sludge branch: anaerobic digestion in sludge digester -> splits into methane gas for biogas boiler and solid dry cake via filter press"
+          ],
+          "expectedOverview": "Municipal sewage treatment is a branched process that splits after primary settling into a liquid purification line returning clean water to the river and a sludge digestion line recovering both methane energy and dewatered cake.",
+          "languageHints": [
+            "Clearly identify the two bifurcation points: Primary tank (water vs sludge) and Sludge digester (methane gas vs dry cake).",
+            "Organise body paragraphs by pathway rather than jumping randomly between rows."
+          ],
+          "commonMistakes": [
+            "Describing the diagram as a single straight chain and missing the split at the Primary tank.",
+            "Failing to mention both outputs of the Sludge digester (Biogas boiler and Filter press)."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A branched eight-stage civil engineering process that separates incoming sewage at the Primary tank into a clean-water reclamation stream and a resource-recovering sludge stream.",
+      "Liquid pathway: After bar screening and primary settling, clarified water flows through an aeration basin and membrane filter before clean river discharge.",
+      "Solids pathway: Raw sludge drops from the primary tank into an anaerobic sludge digester, which branches into methane gas for a biogas boiler and solid dry cake in a filter press."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-08",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Hydroelectric Dam Electricity Generation and Transmission",
+    "prompt": "The diagram below shows how electricity is generated in a hydroelectric power station and transmitted to urban consumers.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Hydroelectric Power Generation System",
+      "subtitle": "Six-stage hydraulic-to-electrical energy conversion and grid delivery",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Mountain reservoir",
+          "description": "River water is impounded behind a concrete dam wall.",
+          "icon": "water"
+        },
+        {
+          "step": 2,
+          "label": "Intake penstock",
+          "description": "Sluice gates release pressurized water down an inclined pipe.",
+          "icon": "filter"
+        },
+        {
+          "step": 3,
+          "label": "Hydraulic turbine",
+          "description": "Fast-flowing water spins angled steel turbine blades.",
+          "icon": "gear"
+        },
+        {
+          "step": 4,
+          "label": "Powerhouse transformer",
+          "description": "Generators and transformers step up voltage for transmission.",
           "icon": "factory"
         },
         {
           "step": 5,
-          "label": "Dark-Room Bio-Growth (5 Days)",
-          "description": "Trays rest at 26 °C and high humidity while fungal threads bind the fibres into a solid matrix.",
-          "icon": "cloud"
+          "label": "High-voltage pylons",
+          "description": "Overhead grid cables carry electricity across long distances.",
+          "icon": "heat"
         },
         {
           "step": 6,
-          "label": "Kiln Dehydration & Dispatch",
-          "description": "Moulded parts are baked at 75 °C to halt fungal growth permanently, then stacked for shipping.",
-          "icon": "package"
+          "label": "Tailrace river",
+          "description": "Spent turbine water exits cleanly into the downstream river.",
+          "icon": "water"
         }
-      ]
+      ],
+      "spec": {
+        "id": "proc-hydroelectric",
+        "kind": "man_made",
+        "flow": "linear",
+        "numbered": false,
+        "prompt": "The diagram below shows how electricity is generated in a hydroelectric power station and transmitted to urban consumers.",
+        "stages": [
+          {
+            "id": "dam_res",
+            "label": "Dam reservoir",
+            "icon": "dam",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "penstock",
+            "label": "Pressure pipe",
+            "icon": "pipe",
+            "col": 6,
+            "row": 2
+          },
+          {
+            "id": "hydro_turb",
+            "label": "Water turbine",
+            "icon": "turbine",
+            "col": 10,
+            "row": 2
+          },
+          {
+            "id": "power_stn",
+            "label": "Generator hall",
+            "icon": "factory",
+            "col": 10,
+            "row": 6
+          },
+          {
+            "id": "grid_pylon",
+            "label": "Grid pylons",
+            "icon": "pylon",
+            "col": 6,
+            "row": 6
+          },
+          {
+            "id": "city_dist",
+            "label": "City substation",
+            "icon": "warehouse",
+            "col": 2,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "dam_res",
+            "to": "penstock",
+            "route": "straight"
+          },
+          {
+            "from": "penstock",
+            "to": "hydro_turb",
+            "route": "straight",
+            "label": "High flow"
+          },
+          {
+            "from": "hydro_turb",
+            "to": "power_stn",
+            "route": "straight"
+          },
+          {
+            "from": "power_stn",
+            "to": "grid_pylon",
+            "route": "straight",
+            "label": "High voltage"
+          },
+          {
+            "from": "grid_pylon",
+            "to": "city_dist",
+            "route": "straight"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Water storage behind dam reservoir",
+            "Downward channelling through pressure pipe",
+            "Mechanical rotation of water turbine",
+            "Electromagnetic conversion in generator hall",
+            "Long-distance transmission via high-voltage grid pylons",
+            "Local step-down distribution at city substation"
+          ],
+          "expectedOverview": "Hydroelectric power generation is a six-stage linear process that converts gravitational water pressure from a dammed reservoir into mechanical rotation and then steps up electrical power for grid transmission to urban users.",
+          "languageHints": [
+            "Trace the energy transformations: gravitational potential -> kinetic water flow -> mechanical rotation -> high-voltage electricity.",
+            "Use precise engineering verbs ('impounded', 'channelled', 'drives', 'transmitted')."
+          ],
+          "commonMistakes": [
+            "Saying the turbine itself stores electricity rather than driving the generator.",
+            "Omitting the voltage step-up and grid transmission stages."
+          ]
+        }
+      }
     },
     "hiddenExaminerNotes": [
-      "Overview: This linear six-stage manufacturing process converts raw agricultural hemp waste into rigid biodegradable packaging through substrate sterilisation (Steps 1–2), biological binding via fungal growth (Steps 3–5), and final thermal deactivation (Step 6).",
-      "Exact temperatures and durations distinguish the two heating steps: 95 °C steam for 2 hours sterilises the chopped 5 mm hemp fibres initially (Step 2), whereas 75 °C kiln drying at the end (Step 6) dehydrates and deactivates the finished fungus.",
-      "Biological binding occurs after sterile mixing with liquid mycelium (Step 3) and pressing into perforated moulds (Step 4), requiring a 5-day dark incubation at 26 °C and high humidity (Step 5)."
+      "Overview: A six-stage linear energy-conversion chain converting stored water behind a dam reservoir into mechanical turbine motion and high-voltage grid electricity for city distribution.",
+      "Hydraulic stages: Impounded water in the dam reservoir accelerates through a pressure pipe ('High flow') to spin a water turbine.",
+      "Electrical stages: Turbine rotation powers the generator hall, sending 'High voltage' current along grid pylons to a city substation."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-09",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Domestic Rooftop Solar Thermal Water Heating System",
+    "prompt": "The diagram below illustrates how a domestic rooftop solar thermal collector heats household water alongside a backup gas boiler.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Domestic Solar Water Heating Circuit",
+      "subtitle": "Six-stage numbered residential thermal exchange system",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Cold water inlet",
+          "description": "Mains cold water enters the base of the insulated cylinder.",
+          "icon": "water"
+        },
+        {
+          "step": 2,
+          "label": "Circulation pump",
+          "description": "An electric pump pushes heat-transfer fluid up to the roof.",
+          "icon": "gear"
+        },
+        {
+          "step": 3,
+          "label": "Solar collector",
+          "description": "Dark rooftop absorber panels capture solar radiation.",
+          "icon": "sun"
+        },
+        {
+          "step": 4,
+          "label": "Thermal coil tank",
+          "description": "Hot roof fluid warms stored domestic water to 65 °C via a coil.",
+          "icon": "heat"
+        },
+        {
+          "step": 5,
+          "label": "Backup boiler",
+          "description": "An auxiliary heater boosts water temperature on cloudy days.",
+          "icon": "factory"
+        },
+        {
+          "step": 6,
+          "label": "Hot taps & shower",
+          "description": "Heated potable water flows to domestic taps and showers.",
+          "icon": "water"
+        }
+      ],
+      "spec": {
+        "id": "proc-solar-heating",
+        "kind": "man_made",
+        "flow": "linear",
+        "numbered": true,
+        "prompt": "The diagram below illustrates how a domestic rooftop solar thermal collector heats household water alongside a backup gas boiler.",
+        "stages": [
+          {
+            "id": "solar_rays",
+            "label": "Solar radiation",
+            "icon": "sun",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "roof_panel",
+            "label": "Collector panel",
+            "icon": "panel",
+            "col": 6,
+            "row": 2
+          },
+          {
+            "id": "circ_pump",
+            "label": "Fluid pump",
+            "icon": "pump",
+            "col": 10,
+            "row": 2
+          },
+          {
+            "id": "coil_tank",
+            "label": "Thermal tank",
+            "icon": "tank",
+            "col": 10,
+            "row": 6
+          },
+          {
+            "id": "aux_boiler",
+            "label": "Backup boiler",
+            "icon": "boiler",
+            "col": 6,
+            "row": 6
+          },
+          {
+            "id": "home_taps",
+            "label": "Household taps",
+            "icon": "pipe",
+            "col": 2,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "solar_rays",
+            "to": "roof_panel",
+            "route": "straight"
+          },
+          {
+            "from": "roof_panel",
+            "to": "circ_pump",
+            "route": "straight",
+            "label": "Heated fluid"
+          },
+          {
+            "from": "circ_pump",
+            "to": "coil_tank",
+            "route": "straight"
+          },
+          {
+            "from": "coil_tank",
+            "to": "aux_boiler",
+            "route": "straight"
+          },
+          {
+            "from": "aux_boiler",
+            "to": "home_taps",
+            "route": "straight",
+            "label": "Hot water"
+          }
+        ],
+        "callouts": [
+          {
+            "stageId": "coil_tank",
+            "text": "65 °C",
+            "placement": "right"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "1. Solar radiation strikes roof",
+            "2. Rooftop collector panel warms heat-transfer fluid",
+            "3. Fluid pump circulates heated fluid downward",
+            "4. Insulated thermal tank heats domestic water to 65 °C",
+            "5. Backup boiler tops up heat when sunlight is insufficient",
+            "6. Hot water is piped to household taps"
+          ],
+          "expectedOverview": "The domestic solar water heating system operates as a six-stage numbered sequence in which solar energy captured by rooftop panels transfers heat to an insulated 65 °C storage tank, supported by a backup boiler before supplying household taps.",
+          "languageHints": [
+            "Clarify that rooftop collector panels generate thermal heat (heated fluid), NOT photovoltaic electricity.",
+            "Include the 65 °C target storage temperature and the role of the backup boiler."
+          ],
+          "commonMistakes": [
+            "Confusing solar thermal water panels with photovoltaic electricity panels.",
+            "Omitting the 65 °C callout on the thermal tank."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A six-stage numbered residential thermal system capturing solar radiation via rooftop collector panels to warm stored water to 65 °C, supplemented by a backup boiler prior to household tap delivery.",
+      "Heat collection (Steps 1–3): Solar radiation heats fluid inside a rooftop collector panel, which a fluid pump circulates into the building.",
+      "Storage and delivery (Steps 4–6): Heat transfers inside an insulated thermal tank (65 °C), passes through a backup boiler if needed, and supplies hot water to household taps."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-10",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Seawater Reverse-Osmosis Desalination Plant",
+    "prompt": "The diagram below shows how seawater is converted into potable drinking water in an industrial reverse-osmosis desalination facility.",
+    "visual": {
+      "kind": "process",
+      "variant": "manufacturing",
+      "title": "Seawater Reverse-Osmosis Desalination",
+      "subtitle": "Seven-stage coastal potable water production sequence",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Seawater intake",
+          "description": "Submerged coastal pipes draw saline water from the sea.",
+          "icon": "water"
+        },
+        {
+          "step": 2,
+          "label": "Intake screening",
+          "description": "Mesh screens block seaweed, shells, and marine life.",
+          "icon": "filter"
+        },
+        {
+          "step": 3,
+          "label": "Sand filtration",
+          "description": "Multi-layer sand beds trap suspended silt and algae.",
+          "icon": "filter"
+        },
+        {
+          "step": 4,
+          "label": "High-pressure pump",
+          "description": "Booster pumps pressurize filtered seawater to 60 bar.",
+          "icon": "gear"
+        },
+        {
+          "step": 5,
+          "label": "RO membrane",
+          "description": "Semi-permeable membranes block dissolved salt ions.",
+          "icon": "recycle"
+        },
+        {
+          "step": 6,
+          "label": "Mineral dosing",
+          "description": "Calcium and fluoride are added for taste and pH balance.",
+          "icon": "factory"
+        },
+        {
+          "step": 7,
+          "label": "Storage reservoir",
+          "description": "Treated drinking water is stored for municipal supply.",
+          "icon": "water"
+        }
+      ],
+      "spec": {
+        "id": "proc-desalination",
+        "kind": "man_made",
+        "flow": "linear",
+        "numbered": false,
+        "prompt": "The diagram below shows how seawater is converted into potable drinking water in an industrial reverse-osmosis desalination facility.",
+        "stages": [
+          {
+            "id": "ocean_in",
+            "label": "Seawater intake",
+            "icon": "sea",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "mesh_scr",
+            "label": "Coarse screen",
+            "icon": "screen",
+            "col": 5,
+            "row": 2
+          },
+          {
+            "id": "sand_flt",
+            "label": "Sand filter",
+            "icon": "filter",
+            "col": 8,
+            "row": 2
+          },
+          {
+            "id": "hp_pump",
+            "label": "Booster pump",
+            "icon": "pump",
+            "col": 11,
+            "row": 2
+          },
+          {
+            "id": "ro_unit",
+            "label": "RO membrane",
+            "icon": "membrane",
+            "col": 11,
+            "row": 6
+          },
+          {
+            "id": "remineral",
+            "label": "Mineral mixer",
+            "icon": "mixer",
+            "col": 7,
+            "row": 6
+          },
+          {
+            "id": "water_tank",
+            "label": "Supply tank",
+            "icon": "tank",
+            "col": 3,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "ocean_in",
+            "to": "mesh_scr",
+            "route": "straight"
+          },
+          {
+            "from": "mesh_scr",
+            "to": "sand_flt",
+            "route": "straight"
+          },
+          {
+            "from": "sand_flt",
+            "to": "hp_pump",
+            "route": "straight"
+          },
+          {
+            "from": "hp_pump",
+            "to": "ro_unit",
+            "route": "straight"
+          },
+          {
+            "from": "ro_unit",
+            "to": "remineral",
+            "route": "straight",
+            "label": "Fresh water"
+          },
+          {
+            "from": "remineral",
+            "to": "water_tank",
+            "route": "straight"
+          }
+        ],
+        "callouts": [
+          {
+            "stageId": "hp_pump",
+            "text": "60 bar",
+            "placement": "top"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Coastal seawater intake",
+            "Debris removal at coarse screen",
+            "Particulate removal in sand filter",
+            "Pressurization to 60 bar via booster pump",
+            "Salt rejection across RO membrane producing fresh water",
+            "Post-treatment conditioning in mineral mixer",
+            "Potable storage in supply tank"
+          ],
+          "expectedOverview": "Industrial reverse-osmosis desalination is a seven-stage linear process consisting of two-stage physical pre-filtration, high-pressure (60 bar) membrane salt separation, and post-treatment remineralisation before municipal storage.",
+          "languageHints": [
+            "Explain why pre-filtration (coarse screen + sand filter) precedes the 60 bar booster pump and delicate RO membrane.",
+            "Include post-treatment mineral mixing rather than ending abruptly at the membrane."
+          ],
+          "commonMistakes": [
+            "Omitting the 60 bar operating pressure callout.",
+            "Confusing reverse-osmosis membrane filtration with thermal boiling distillation."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A seven-stage linear desalination sequence combining physical pre-filtration (coarse screen, sand filter), high-pressure (60 bar) reverse-osmosis membrane separation, and post-treatment mineral mixing.",
+      "Pre-treatment & pressurization: Seawater passes through a coarse screen and sand filter before a booster pump raises pressure to 60 bar.",
+      "Desalination & conditioning: The RO membrane separates salt to yield 'Fresh water', which is conditioned in a mineral mixer and held in a supply tank."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-11",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "The Natural Hydrological Water Cycle",
+    "prompt": "The diagram below illustrates the continuous movement of water above, on, and below the surface of the Earth in the natural hydrological cycle.",
+    "visual": {
+      "kind": "process",
+      "variant": "natural_cycle",
+      "title": "The Hydrological Water Cycle",
+      "subtitle": "Six-stage continuous atmospheric and terrestrial circulation loop",
+      "isCyclic": true,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Ocean evaporation",
+          "description": "Solar heat converts surface seawater into rising water vapour.",
+          "icon": "sun"
+        },
+        {
+          "step": 2,
+          "label": "Cloud condensation",
+          "description": "Warm vapour cools aloft and condenses into dense clouds.",
+          "icon": "cloud"
+        },
+        {
+          "step": 3,
+          "label": "Mountain rainfall",
+          "description": "Moisture falls onto high ground as rain and snow.",
+          "icon": "water"
+        },
+        {
+          "step": 4,
+          "label": "Forest transpiration",
+          "description": "Trees intercept rain and release vapour from foliage.",
+          "icon": "leaf"
+        },
+        {
+          "step": 5,
+          "label": "River runoff",
+          "description": "Surface streams and groundwater feed lowland rivers.",
+          "icon": "water"
+        },
+        {
+          "step": 6,
+          "label": "Coastal sea return",
+          "description": "Rivers discharge freshwater back into the ocean.",
+          "icon": "recycle"
+        }
+      ],
+      "spec": {
+        "id": "proc-water-cycle",
+        "kind": "natural",
+        "flow": "cycle",
+        "numbered": false,
+        "prompt": "The diagram below illustrates the continuous movement of water above, on, and below the surface of the Earth in the natural hydrological cycle.",
+        "stages": [
+          {
+            "id": "evap_sea",
+            "label": "Solar evaporation",
+            "icon": "sun",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "condense",
+            "label": "Cloud condensation",
+            "icon": "cloud",
+            "col": 6,
+            "row": 2
+          },
+          {
+            "id": "precip",
+            "label": "Heavy rainfall",
+            "icon": "rain",
+            "col": 10,
+            "row": 2
+          },
+          {
+            "id": "infiltrate",
+            "label": "Forest percolation",
+            "icon": "tree",
+            "col": 10,
+            "row": 6
+          },
+          {
+            "id": "runoff_riv",
+            "label": "River runoff",
+            "icon": "river",
+            "col": 6,
+            "row": 6
+          },
+          {
+            "id": "ocean_pool",
+            "label": "Ocean basin",
+            "icon": "sea",
+            "col": 2,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "evap_sea",
+            "to": "condense",
+            "route": "straight",
+            "label": "Water vapour"
+          },
+          {
+            "from": "condense",
+            "to": "precip",
+            "route": "straight"
+          },
+          {
+            "from": "precip",
+            "to": "infiltrate",
+            "route": "straight"
+          },
+          {
+            "from": "infiltrate",
+            "to": "runoff_riv",
+            "route": "straight",
+            "label": "Groundwater"
+          },
+          {
+            "from": "runoff_riv",
+            "to": "ocean_pool",
+            "route": "straight"
+          },
+          {
+            "from": "ocean_pool",
+            "to": "evap_sea",
+            "route": "straight"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Solar evaporation from the ocean basin producing rising water vapour",
+            "Atmospheric cloud condensation",
+            "Heavy rainfall over upland terrain",
+            "Forest percolation into soil and groundwater",
+            "Downstream river runoff",
+            "Return to the ocean basin to restart the cycle"
+          ],
+          "expectedOverview": "The hydrological cycle is a continuous, closed six-stage natural loop driven by solar energy, circulating moisture from the ocean into the atmosphere and returning it via upland precipitation, subsurface percolation, and river runoff.",
+          "languageHints": [
+            "Use active natural verbs ('evaporates', 'condenses', 'percolates', 'discharges') alongside appropriate passives.",
+            "Explicitly state that the process is cyclical with no fixed end point."
+          ],
+          "commonMistakes": [
+            "Using industrial manufacturing vocabulary for a natural meteorological cycle.",
+            "Forgetting to close the loop from Ocean basin back to Solar evaporation."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A closed six-stage natural hydrological cycle in which solar energy evaporates ocean water into atmospheric clouds before returning it overland via rainfall, forest percolation, and river runoff.",
+      "Atmospheric limb: Ocean basin water undergoes solar evaporation ('Water vapour'), forming clouds via cloud condensation and falling as heavy rainfall.",
+      "Terrestrial limb: Rainwater undergoes forest percolation ('Groundwater'), feeds river runoff, and re-enters the ocean basin continuously."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-12",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Life Cycle of the Monarch Butterfly",
+    "prompt": "The diagram below shows the biological life cycle of the monarch butterfly from egg laying through metamorphosis to adulthood.",
+    "visual": {
+      "kind": "process",
+      "variant": "natural_cycle",
+      "title": "Monarch Butterfly Life Cycle",
+      "subtitle": "Six-stage complete biological metamorphosis loop",
+      "isCyclic": true,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Milkweed eggs",
+          "description": "Adult females lay tiny eggs underneath milkweed leaves.",
+          "icon": "leaf"
+        },
+        {
+          "step": 2,
+          "label": "Hatching larva",
+          "description": "Eggs hatch after four days into striped caterpillars.",
+          "icon": "recycle"
+        },
+        {
+          "step": 3,
+          "label": "Leaf feeding",
+          "description": "Larvae feed voraciously and moult skin several times.",
+          "icon": "leaf"
+        },
+        {
+          "step": 4,
+          "label": "Chrysalis pupa",
+          "description": "Caterpillar spins a silk pad and forms a protective chrysalis.",
+          "icon": "package"
+        },
+        {
+          "step": 5,
+          "label": "Wing emergence",
+          "description": "Metamorphosed adult breaks free and dries wings.",
+          "icon": "sun"
+        },
+        {
+          "step": 6,
+          "label": "Adult migration",
+          "description": "Mature butterfly feeds on nectar and breeds.",
+          "icon": "recycle"
+        }
+      ],
+      "spec": {
+        "id": "proc-butterfly-cycle",
+        "kind": "natural",
+        "flow": "cycle",
+        "numbered": false,
+        "prompt": "The diagram below shows the biological life cycle of the monarch butterfly from egg laying through metamorphosis to adulthood.",
+        "stages": [
+          {
+            "id": "eggs",
+            "label": "Eggs on leaf",
+            "icon": "egg",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "caterpillar",
+            "label": "Growing larva",
+            "icon": "larva",
+            "col": 6,
+            "row": 2
+          },
+          {
+            "id": "host_plant",
+            "label": "Milkweed feeding",
+            "icon": "tree",
+            "col": 10,
+            "row": 2
+          },
+          {
+            "id": "pupa",
+            "label": "Chrysalis stage",
+            "icon": "chrysalis",
+            "col": 10,
+            "row": 6
+          },
+          {
+            "id": "emerge",
+            "label": "Adult emergence",
+            "icon": "butterfly",
+            "col": 6,
+            "row": 6
+          },
+          {
+            "id": "mating",
+            "label": "Breeding adult",
+            "icon": "seed",
+            "col": 2,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "eggs",
+            "to": "caterpillar",
+            "route": "straight",
+            "label": "4 days"
+          },
+          {
+            "from": "caterpillar",
+            "to": "host_plant",
+            "route": "straight"
+          },
+          {
+            "from": "host_plant",
+            "to": "pupa",
+            "route": "straight",
+            "label": "2 weeks"
+          },
+          {
+            "from": "pupa",
+            "to": "emerge",
+            "route": "straight",
+            "label": "10 days"
+          },
+          {
+            "from": "emerge",
+            "to": "mating",
+            "route": "straight"
+          },
+          {
+            "from": "mating",
+            "to": "eggs",
+            "route": "straight"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Eggs laid on leaf hatch after 4 days",
+            "Growing larva emerges",
+            "Intensive milkweed feeding for 2 weeks",
+            "Encased metamorphosis in chrysalis stage for 10 days",
+            "Winged adult emergence",
+            "Breeding adult lays new eggs to repeat cycle"
+          ],
+          "expectedOverview": "The monarch butterfly undergoes a continuous six-stage complete metamorphosis cycle progressing through four distinct biological forms—egg, feeding larva, immobile chrysalis, and breeding winged adult—over roughly one month prior to adulthood.",
+          "languageHints": [
+            "Integrate the developmental durations cleanly (4 days hatching, 2 weeks larval feeding, 10 days pupation).",
+            "Use biological lexis ('hatch', 'larva', 'moult', 'pupate', 'chrysalis', 'emerge')."
+          ],
+          "commonMistakes": [
+            "Omitting the time intervals printed along the connectors (4 days, 2 weeks, 10 days).",
+            "Failing to note that breeding adults lay eggs to restart the cycle."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A closed six-stage biological life cycle featuring complete metamorphosis across egg, larva, chrysalis, and adult butterfly phases.",
+      "Immature growth: Eggs on leaf hatch in 4 days into a growing larva that spends 2 weeks on milkweed feeding.",
+      "Metamorphosis and reproduction: The insect spends 10 days inside the chrysalis stage before adult emergence and breeding adult egg-laying."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-13",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Life Cycle and Migration of the Atlantic Salmon",
+    "prompt": "The diagram below illustrates the life cycle of the Atlantic salmon as it migrates between freshwater rivers and the open ocean.",
+    "visual": {
+      "kind": "process",
+      "variant": "natural_cycle",
+      "title": "Atlantic Salmon Life Cycle",
+      "subtitle": "Six-stage numbered freshwater-to-marine biological migration cycle",
+      "isCyclic": true,
+      "stages": [
+        {
+          "step": 1,
+          "label": "River gravel eggs",
+          "description": "Eggs incubate beneath shallow upstream river pebbles.",
+          "icon": "water"
+        },
+        {
+          "step": 2,
+          "label": "Freshwater fry",
+          "description": "Newly hatched fry move into calm lower river reaches.",
+          "icon": "water"
+        },
+        {
+          "step": 3,
+          "label": "Estuary smolt",
+          "description": "Juvenile salmon adapt physiologically to brackish water.",
+          "icon": "recycle"
+        },
+        {
+          "step": 4,
+          "label": "Open sea growth",
+          "description": "Adult salmon feed and mature at sea for 3–4 years.",
+          "icon": "water"
+        },
+        {
+          "step": 5,
+          "label": "Upstream return",
+          "description": "Mature adults swim upstream against river currents.",
+          "icon": "recycle"
+        },
+        {
+          "step": 6,
+          "label": "Spawning beds",
+          "description": "Adults spawn in gravel redds, initiating the next generation.",
+          "icon": "leaf"
+        }
+      ],
+      "spec": {
+        "id": "proc-salmon-cycle",
+        "kind": "natural",
+        "flow": "cycle",
+        "numbered": true,
+        "prompt": "The diagram below illustrates the life cycle of the Atlantic salmon as it migrates between freshwater rivers and the open ocean.",
+        "stages": [
+          {
+            "id": "redd_eggs",
+            "label": "Riverbed eggs",
+            "icon": "egg",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "young_fry",
+            "label": "Freshwater fry",
+            "icon": "fry",
+            "col": 6,
+            "row": 2
+          },
+          {
+            "id": "estuary",
+            "label": "Estuary smolt",
+            "icon": "river",
+            "col": 10,
+            "row": 2
+          },
+          {
+            "id": "ocean_feed",
+            "label": "Ocean maturation",
+            "icon": "sea",
+            "col": 10,
+            "row": 6
+          },
+          {
+            "id": "up_swim",
+            "label": "Adult salmon",
+            "icon": "fish",
+            "col": 6,
+            "row": 6
+          },
+          {
+            "id": "spawn",
+            "label": "Upstream spawning",
+            "icon": "dam",
+            "col": 2,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "redd_eggs",
+            "to": "young_fry",
+            "route": "straight",
+            "label": "5 months"
+          },
+          {
+            "from": "young_fry",
+            "to": "estuary",
+            "route": "straight"
+          },
+          {
+            "from": "estuary",
+            "to": "ocean_feed",
+            "route": "straight"
+          },
+          {
+            "from": "ocean_feed",
+            "to": "up_swim",
+            "route": "straight"
+          },
+          {
+            "from": "up_swim",
+            "to": "spawn",
+            "route": "straight"
+          },
+          {
+            "from": "spawn",
+            "to": "redd_eggs",
+            "route": "straight"
+          }
+        ],
+        "callouts": [
+          {
+            "stageId": "ocean_feed",
+            "text": "3–4 years",
+            "placement": "right"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "1. Riverbed eggs incubate for 5 months in shallow gravel",
+            "2. Hatching into freshwater fry",
+            "3. Transition to saltwater-tolerant estuary smolt",
+            "4. Rapid growth during ocean maturation (3–4 years)",
+            "5. Return migration as mature adult salmon",
+            "6. Upstream spawning to deposit new riverbed eggs"
+          ],
+          "expectedOverview": "The Atlantic salmon life cycle is a six-stage numbered biological loop spanning three distinct habitats: early incubation and juvenile development in freshwater rivers, brackish adaptation in estuaries, and a prolonged 3–4 year maturation in the open ocean before returning upstream to spawn.",
+          "languageHints": [
+            "Structure comparisons around habitat shifts (freshwater river -> brackish estuary -> marine ocean -> upstream river).",
+            "Mention both the 5-month egg incubation and the 3–4 year ocean phase."
+          ],
+          "commonMistakes": [
+            "Treating all stages as occurring in the same body of water.",
+            "Overlooking the 3–4 years callout on ocean maturation."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A six-stage numbered migratory life cycle moving from freshwater rivers through coastal estuaries into the open sea (3–4 years) and back upstream for spawning.",
+      "Early freshwater & estuary phases (Steps 1–3): Riverbed eggs hatch after 5 months into freshwater fry and develop into estuary smolt.",
+      "Marine & reproductive phases (Steps 4–6): Fish spend 3–4 years in ocean maturation before returning as adult salmon for upstream spawning."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-process-14",
+    "type": "process",
+    "questionType": "academic_report",
+    "title": "Geological Formation of Coal Ranks Over Millions of Years",
+    "prompt": "The diagram below shows the natural geological process through which ancient swamp vegetation transforms into progressively higher-grade coal seams.",
+    "visual": {
+      "kind": "process",
+      "variant": "natural_cycle",
+      "title": "Geological Coal Formation Process",
+      "subtitle": "Six-stage long-term burial, compression, and carbonisation sequence",
+      "isCyclic": false,
+      "stages": [
+        {
+          "step": 1,
+          "label": "Ancient swamp forest",
+          "description": "Dense prehistoric ferns and trees die in waterlogged marshes.",
+          "icon": "leaf"
+        },
+        {
+          "step": 2,
+          "label": "Peat accumulation",
+          "description": "Oxygen-poor water prevents decay, forming spongy peat layers.",
+          "icon": "water"
+        },
+        {
+          "step": 3,
+          "label": "Sediment burial",
+          "description": "Sand and mud deposits bury peat beneath heavy strata.",
+          "icon": "filter"
+        },
+        {
+          "step": 4,
+          "label": "Lignite brown coal",
+          "description": "Moderate compression squeezes out moisture to form lignite.",
+          "icon": "package"
+        },
+        {
+          "step": 5,
+          "label": "Bituminous coal",
+          "description": "Deeper geothermal heat and pressure increase carbon density.",
+          "icon": "heat"
+        },
+        {
+          "step": 6,
+          "label": "Anthracite seam",
+          "description": "Intense tectonic pressure creates hard, high-carbon anthracite.",
+          "icon": "factory"
+        }
+      ],
+      "spec": {
+        "id": "proc-coal-formation",
+        "kind": "natural",
+        "flow": "linear",
+        "numbered": false,
+        "prompt": "The diagram below shows the natural geological process through which ancient swamp vegetation transforms into progressively higher-grade coal seams.",
+        "stages": [
+          {
+            "id": "swamp",
+            "label": "Swamp forest",
+            "icon": "tree",
+            "col": 2,
+            "row": 2
+          },
+          {
+            "id": "peat_bed",
+            "label": "Peat layer",
+            "icon": "peat",
+            "col": 6,
+            "row": 2
+          },
+          {
+            "id": "sediment",
+            "label": "Sediment burial",
+            "icon": "screen",
+            "col": 10,
+            "row": 2
+          },
+          {
+            "id": "lignite",
+            "label": "Lignite seam",
+            "icon": "coal_seam",
+            "col": 10,
+            "row": 6
+          },
+          {
+            "id": "bituminous",
+            "label": "Bituminous coal",
+            "icon": "heater",
+            "col": 6,
+            "row": 6
+          },
+          {
+            "id": "anthracite",
+            "label": "Anthracite coal",
+            "icon": "box",
+            "col": 2,
+            "row": 6
+          }
+        ],
+        "connectors": [
+          {
+            "from": "swamp",
+            "to": "peat_bed",
+            "route": "straight",
+            "label": "Low oxygen"
+          },
+          {
+            "from": "peat_bed",
+            "to": "sediment",
+            "route": "straight"
+          },
+          {
+            "from": "sediment",
+            "to": "lignite",
+            "route": "straight",
+            "label": "Compaction"
+          },
+          {
+            "from": "lignite",
+            "to": "bituminous",
+            "route": "straight",
+            "label": "Heat & pressure"
+          },
+          {
+            "from": "bituminous",
+            "to": "anthracite",
+            "route": "straight"
+          }
+        ],
+        "hiddenExaminerNotes": {
+          "orderedStages": [
+            "Dead plant matter in ancient swamp forest",
+            "Partial decay under low oxygen forming a peat layer",
+            "Deep sediment burial beneath mud and rock",
+            "Compaction into soft lignite seam",
+            "Increasing geothermal heat & pressure forming bituminous coal",
+            "Maximum metamorphism yielding dense anthracite coal"
+          ],
+          "expectedOverview": "Coal formation is a unidirectional, six-stage natural geological progression in which buried wetland plant matter is gradually compressed and heated into peat and then three successively purer ranks of coal (lignite, bituminous, and anthracite).",
+          "languageHints": [
+            "Note that although this is a natural process, it is linear/unidirectional over geological time rather than cyclical.",
+            "Highlight progressive moisture loss and rising carbon concentration across coal ranks."
+          ],
+          "commonMistakes": [
+            "Describing coal formation as a repeating short-term cycle.",
+            "Omitting the causal drivers on the arrows ('Low oxygen', 'Compaction', 'Heat & pressure')."
+          ]
+        }
+      }
+    },
+    "hiddenExaminerNotes": [
+      "Overview: A unidirectional six-stage natural geological process transforming swamp forest vegetation under low oxygen, deep burial, heat, and pressure into peat and progressively higher-rank coals.",
+      "Organic accumulation & burial: Swamp forest debris forms a peat layer under low oxygen and undergoes deep sediment burial.",
+      "Coalification ranks: Compaction converts peat into a lignite seam, while intensifying heat & pressure produce bituminous coal and finally pure anthracite coal."
     ],
     "sourceNote": "Exam-style, original wording"
   },
@@ -800,10 +3458,22 @@
       "beforeLabel": "Westerly Docklands — 2004",
       "afterLabel": "Westerly Docklands — 2026",
       "legend": [
-        { "label": "Industrial / Commercial", "fill": "dark_grey" },
-        { "label": "Civic & Residential", "fill": "hatch" },
-        { "label": "Parks & Wetlands", "fill": "dots" },
-        { "label": "Transport Infrastructure", "fill": "black" }
+        {
+          "label": "Industrial / Commercial",
+          "fill": "dark_grey"
+        },
+        {
+          "label": "Civic & Residential",
+          "fill": "hatch"
+        },
+        {
+          "label": "Parks & Wetlands",
+          "fill": "dots"
+        },
+        {
+          "label": "Transport Infrastructure",
+          "fill": "black"
+        }
       ],
       "beforeFeatures": [
         {
@@ -998,10 +3668,22 @@
       "beforeLabel": "Campus Layout — 2012",
       "afterLabel": "Campus Layout — Present",
       "legend": [
-        { "label": "Academic & Lab Buildings", "fill": "hatch" },
-        { "label": "Parking & Vehicle Roads", "fill": "dark_grey" },
-        { "label": "Green Space & Lawns", "fill": "dots" },
-        { "label": "Student Amenities & Transit", "fill": "black" }
+        {
+          "label": "Academic & Lab Buildings",
+          "fill": "hatch"
+        },
+        {
+          "label": "Parking & Vehicle Roads",
+          "fill": "dark_grey"
+        },
+        {
+          "label": "Green Space & Lawns",
+          "fill": "dots"
+        },
+        {
+          "label": "Student Amenities & Transit",
+          "fill": "black"
+        }
       ],
       "beforeFeatures": [
         {
@@ -1167,10 +3849,22 @@
       "beforeLabel": "Town Centre — 2010",
       "afterLabel": "Approved Plan — 2028",
       "legend": [
-        { "label": "Civic & Cultural Buildings", "fill": "hatch" },
-        { "label": "Retail & Covered Market", "fill": "light_grey" },
-        { "label": "Roads & Roundabout", "fill": "dark_grey" },
-        { "label": "Pedestrian Plaza & Trees", "fill": "dots" }
+        {
+          "label": "Civic & Cultural Buildings",
+          "fill": "hatch"
+        },
+        {
+          "label": "Retail & Covered Market",
+          "fill": "light_grey"
+        },
+        {
+          "label": "Roads & Roundabout",
+          "fill": "dark_grey"
+        },
+        {
+          "label": "Pedestrian Plaza & Trees",
+          "fill": "dots"
+        }
       ],
       "beforeFeatures": [
         {
@@ -1311,6 +4005,470 @@
       "High Street, Station Road, and the central Roundabout are completely removed from the town core and replaced by a central Civic Tree Plaza, with vehicular traffic rerouted along the new east–west Northern Bypass at the top edge.",
       "In the northern quadrants, Town Hall in the northwest is retained (shifted slightly south of the new bypass), while the Open Market Stalls in the northeast are enclosed into a slightly wider Solar Covered Market.",
       "In the south, the southwest Retail Parade is expanded into Shops & Outdoor Cafes, and the southeast Bus Lay-by is replaced by a new Community Arts Centre."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-04",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "havenport Fishing Harbour Conversion (1998 vs 2025)",
+    "prompt": "The two maps below show the coastal fishing harbour of Havenport in 1998 and its layout in 2025 following conversion into a leisure and eco-tourism marina.",
+    "visual": {
+      "kind": "map",
+      "title": "Havenport Coastal Harbour Transformation",
+      "beforeLabel": "Havenport — 1998",
+      "afterLabel": "Havenport — 2025",
+      "legend": [
+        {
+          "label": "Marine & Water Basin",
+          "fill": "light_grey"
+        },
+        {
+          "label": "Fishing / Commercial",
+          "fill": "dark_grey"
+        },
+        {
+          "label": "Tourism & Civic Facilities",
+          "fill": "hatch"
+        },
+        {
+          "label": "Coastal Dunes & Walkways",
+          "fill": "dots"
+        }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "hp1-bay",
+          "label": "Harbour Bay",
+          "shape": "river",
+          "x": 0,
+          "y": 6,
+          "width": 100,
+          "height": 18,
+          "fill": "light_grey"
+        },
+        {
+          "id": "hp1-pier",
+          "label": "Trawler Pier",
+          "shape": "rect",
+          "x": 12,
+          "y": 24,
+          "width": 26,
+          "height": 14,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "hp1-ice",
+          "label": "Ice & Fish Market",
+          "shape": "rect",
+          "x": 52,
+          "y": 26,
+          "width": 34,
+          "height": 16,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "hp1-dunes",
+          "label": "Sand Dunes",
+          "shape": "park",
+          "x": 8,
+          "y": 48,
+          "width": 32,
+          "height": 20,
+          "fill": "dots"
+        },
+        {
+          "id": "hp1-nets",
+          "label": "Net Repair Yard",
+          "shape": "rect",
+          "x": 52,
+          "y": 50,
+          "width": 34,
+          "height": 18,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "hp1-rd",
+          "label": "Coast Road",
+          "shape": "road_h",
+          "x": 0,
+          "y": 78,
+          "width": 100,
+          "height": 8,
+          "fill": "white"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "hp2-bay",
+          "label": "Harbour Bay",
+          "shape": "river",
+          "x": 0,
+          "y": 6,
+          "width": 100,
+          "height": 18,
+          "fill": "light_grey"
+        },
+        {
+          "id": "hp2-marina",
+          "label": "Yacht Marina",
+          "shape": "rect",
+          "x": 8,
+          "y": 24,
+          "width": 34,
+          "height": 15,
+          "fill": "hatch"
+        },
+        {
+          "id": "hp2-cafe",
+          "label": "Seafood Hall",
+          "shape": "rect",
+          "x": 52,
+          "y": 26,
+          "width": 36,
+          "height": 16,
+          "fill": "hatch"
+        },
+        {
+          "id": "hp2-park",
+          "label": "Dune Nature Reserve",
+          "shape": "park",
+          "x": 8,
+          "y": 48,
+          "width": 36,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "hp2-hotel",
+          "label": "Boutique Eco-Hotel",
+          "shape": "rect",
+          "x": 54,
+          "y": 50,
+          "width": 34,
+          "height": 20,
+          "fill": "hatch"
+        },
+        {
+          "id": "hp2-rd",
+          "label": "Coast Road + Cycleway",
+          "shape": "road_h",
+          "x": 0,
+          "y": 78,
+          "width": 100,
+          "height": 8,
+          "fill": "black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Between 1998 and 2025, Havenport replaced all commercial trawler and fish-processing infrastructure with leisure sailing, hospitality, and protected coastal conservation amenities.",
+      "Along the northern Harbour Bay waterfront, the Trawler Pier in the northwest was expanded into a Yacht Marina, while the Ice & Fish Market in the northeast was converted into a Seafood Hall.",
+      "In the central belt, the western Sand Dunes were enlarged and protected as a Dune Nature Reserve, whereas the eastern Net Repair Yard was demolished to build a Boutique Eco-Hotel.",
+      "Along the southern edge, Coast Road was retained and upgraded to include a dedicated Cycleway."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-05",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Central Municipal Library Floorplan Refurbishment (2015 vs 2026)",
+    "prompt": "The floorplans below show the ground floor of a municipal central library in 2015 and its redesigned layout in 2026.",
+    "visual": {
+      "kind": "map",
+      "title": "Central Library Ground Floor Redesign",
+      "beforeLabel": "Ground Floor — 2015",
+      "afterLabel": "Ground Floor — 2026",
+      "legend": [
+        {
+          "label": "Book Stacks & Reading",
+          "fill": "hatch"
+        },
+        {
+          "label": "Staff & Counter Desks",
+          "fill": "dark_grey"
+        },
+        {
+          "label": "Digital & Collaborative",
+          "fill": "black"
+        },
+        {
+          "label": "Atrium & Cafe Seating",
+          "fill": "dots"
+        }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "lb1-fict",
+          "label": "Adult Fiction",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 34,
+          "height": 24,
+          "fill": "hatch"
+        },
+        {
+          "id": "lb1-ref",
+          "label": "Reference Books",
+          "shape": "rect",
+          "x": 56,
+          "y": 10,
+          "width": 34,
+          "height": 24,
+          "fill": "hatch"
+        },
+        {
+          "id": "lb1-news",
+          "label": "Newspapers",
+          "shape": "rect",
+          "x": 8,
+          "y": 44,
+          "width": 28,
+          "height": 20,
+          "fill": "light_grey"
+        },
+        {
+          "id": "lb1-cd",
+          "label": "CD & DVD Hire",
+          "shape": "rect",
+          "x": 62,
+          "y": 44,
+          "width": 28,
+          "height": 20,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "lb1-desk",
+          "label": "Loan Desk",
+          "shape": "rect",
+          "x": 8,
+          "y": 74,
+          "width": 30,
+          "height": 16,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "lb1-ent",
+          "label": "Main Entrance",
+          "shape": "park",
+          "x": 46,
+          "y": 74,
+          "width": 44,
+          "height": 16,
+          "fill": "dots"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "lb2-fict",
+          "label": "Fiction & Quiet Study",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 36,
+          "height": 24,
+          "fill": "hatch"
+        },
+        {
+          "id": "lb2-pod",
+          "label": "Podcast & Media Lab",
+          "shape": "rect",
+          "x": 56,
+          "y": 10,
+          "width": 34,
+          "height": 24,
+          "fill": "black"
+        },
+        {
+          "id": "lb2-child",
+          "label": "Children's Zone",
+          "shape": "park",
+          "x": 8,
+          "y": 44,
+          "width": 30,
+          "height": 20,
+          "fill": "dots"
+        },
+        {
+          "id": "lb2-cafe",
+          "label": "Reading Cafe",
+          "shape": "park",
+          "x": 60,
+          "y": 44,
+          "width": 30,
+          "height": 20,
+          "fill": "dots"
+        },
+        {
+          "id": "lb2-kiosk",
+          "label": "Self-Scan Kiosks",
+          "shape": "circle",
+          "x": 22,
+          "y": 82,
+          "r": 8,
+          "fill": "black"
+        },
+        {
+          "id": "lb2-ent",
+          "label": "Open Atrium Entrance",
+          "shape": "park",
+          "x": 44,
+          "y": 74,
+          "width": 46,
+          "height": 16,
+          "fill": "dots"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: The 2026 refurbishment modernised the library ground floor by replacing physical reference/media sections and staffed counters with automated kiosks, digital media labs, a cafe, and dedicated children's space.",
+      "Along the northern wall, Adult Fiction in the northwest was retained and combined with Quiet Study, whereas Reference Books in the northeast were replaced by a Podcast & Media Lab.",
+      "In the middle section, Newspapers on the west became a Children's Zone, and the eastern CD & DVD Hire room was converted into a Reading Cafe.",
+      "At the southern entrance, the staffed Loan Desk in the southwest gave way to circular Self-Scan Kiosks alongside a slightly widened Open Atrium Entrance."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-map-06",
+    "type": "map",
+    "questionType": "academic_report",
+    "title": "Oakridge Regional Hospital Precinct Reconfiguration (2014 vs 2026)",
+    "prompt": "The two site plans illustrate the layout of Oakridge Regional Hospital in 2014 and after major clinical and transport upgrades completed in 2026.",
+    "visual": {
+      "kind": "map",
+      "title": "Oakridge Regional Hospital Precinct (2014 vs 2026)",
+      "beforeLabel": "Hospital Site — 2014",
+      "afterLabel": "Hospital Site — 2026",
+      "legend": [
+        {
+          "label": "Clinical & Ward Wings",
+          "fill": "hatch"
+        },
+        {
+          "label": "Roads, Parking & Transit",
+          "fill": "dark_grey"
+        },
+        {
+          "label": "Emergency & Helipad",
+          "fill": "black"
+        },
+        {
+          "label": "Healing Gardens",
+          "fill": "dots"
+        }
+      ],
+      "beforeFeatures": [
+        {
+          "id": "oh1-ward",
+          "label": "Main Inpatient Wing",
+          "shape": "rect",
+          "x": 10,
+          "y": 10,
+          "width": 42,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "oh1-out",
+          "label": "Outpatient Clinic",
+          "shape": "rect",
+          "x": 60,
+          "y": 10,
+          "width": 30,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "oh1-car",
+          "label": "Surface Car Park",
+          "shape": "rect",
+          "x": 10,
+          "y": 42,
+          "width": 80,
+          "height": 22,
+          "fill": "dark_grey"
+        },
+        {
+          "id": "oh1-rd",
+          "label": "Ring Avenue",
+          "shape": "road_h",
+          "x": 0,
+          "y": 76,
+          "width": 100,
+          "height": 8,
+          "fill": "dark_grey"
+        }
+      ],
+      "afterFeatures": [
+        {
+          "id": "oh2-ward",
+          "label": "Main Inpatient Wing",
+          "shape": "rect",
+          "x": 8,
+          "y": 10,
+          "width": 38,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "oh2-er",
+          "label": "Trauma & Emergency",
+          "shape": "rect",
+          "x": 54,
+          "y": 10,
+          "width": 36,
+          "height": 22,
+          "fill": "black"
+        },
+        {
+          "id": "oh2-gdn",
+          "label": "Sensory Garden",
+          "shape": "park",
+          "x": 8,
+          "y": 42,
+          "width": 34,
+          "height": 22,
+          "fill": "dots"
+        },
+        {
+          "id": "oh2-out",
+          "label": "Multi-Storey Clinic",
+          "shape": "rect",
+          "x": 48,
+          "y": 42,
+          "width": 26,
+          "height": 22,
+          "fill": "hatch"
+        },
+        {
+          "id": "oh2-heli",
+          "label": "Helipad",
+          "shape": "circle",
+          "x": 85,
+          "y": 53,
+          "r": 7,
+          "fill": "black"
+        },
+        {
+          "id": "oh2-rd",
+          "label": "Ring Avenue + Ambulance Lane",
+          "shape": "road_h",
+          "x": 0,
+          "y": 76,
+          "width": 100,
+          "height": 8,
+          "fill": "black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: By 2026, Oakridge Regional Hospital eliminated its sprawling central surface car park to accommodate a Sensory Garden, a relocated Multi-Storey Clinic, and an air-ambulance Helipad, while adding dedicated emergency facilities.",
+      "In the northern zone, the Main Inpatient Wing in the northwest remained in place, while the northeast Outpatient Clinic was converted into a new Trauma & Emergency centre.",
+      "Across the central band, the large Surface Car Park was replaced by three distinct features from west to east: a Sensory Garden, a relocated Multi-Storey Clinic, and a circular Helipad.",
+      "Along the southern perimeter, Ring Avenue was upgraded to incorporate a priority Ambulance Lane."
     ],
     "sourceNote": "Exam-style, original wording"
   }

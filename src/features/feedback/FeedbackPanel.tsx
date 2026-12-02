@@ -360,7 +360,9 @@ export function FeedbackPanel({
   const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
   const [openRewrites, setOpenRewrites] = useState<Record<number, boolean>>({});
   const bandDelta =
-    typeof previousBand === 'number' ? Math.round((result.overallBand - previousBand) * 2) / 2 : null;
+    typeof previousBand === 'number'
+      ? Math.round((result.overallBand - previousBand) * 2) / 2
+      : null;
 
   const scrollToRevision = () => {
     const el = typeof document !== 'undefined' ? document.getElementById('revision-studio') : null;
@@ -481,7 +483,11 @@ export function FeedbackPanel({
         >
           <span className="font-bold">
             Revision result: Band {previousBand.toFixed(1)} → {result.overallBand.toFixed(1)}
-            {bandDelta > 0 ? ` (+${bandDelta.toFixed(1)})` : bandDelta < 0 ? ` (${bandDelta.toFixed(1)})` : ' (no change)'}
+            {bandDelta > 0
+              ? ` (+${bandDelta.toFixed(1)})`
+              : bandDelta < 0
+                ? ` (${bandDelta.toFixed(1)})`
+                : ' (no change)'}
           </span>
           <span>
             {' '}

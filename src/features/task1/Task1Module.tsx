@@ -1,64 +1,242 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { PostGradingNextBar } from '@/components/writing-workspace/PostGradingNextBar';
+import {
+  TaskNavigator,
+  type PracticeSetProgress,
+} from '@/components/writing-workspace/TaskNavigator';
 import { WritingWorkspace } from '@/components/writing-workspace/WritingWorkspace';
 import {
+  GENERATED_TASK1_STORAGE_KEY,
+  TASK1_PROMPTS,
   getTask1PromptsByType,
+  pickUnseenPrompt,
   readCompletedPromptIds,
+  readRecentShownIds,
+  recordRecentShownId,
+  resolveTaskStatusMap,
   shuffleTask1Prompt,
 } from '@/lib/prompts/catalog';
 import {
   TASK1_OFFICIAL_INSTRUCTION,
   TASK1_TYPE_LABELS,
   TASK1_TYPES,
+  Task1PromptItemSchema,
   type SavedAttempt,
   type Task1ModuleProps,
+  type Task1PromptItem,
   type Task1Type,
 } from '@/types/contracts';
+import { generateTask1Variation, isGeneratableTask1Type } from './generator/chartGenerator';
 import { Task1VisualRenderer } from './visuals/Task1VisualRenderer';
 
+function readStoredGeneratedTask1(): Task1PromptItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(GENERATED_TASK1_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((item) => Task1PromptItemSchema.safeParse(item))
+      .filter((r) => r.success)
+      .map((r) => r.data);
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredGeneratedTask1(items: Task1PromptItem[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(GENERATED_TASK1_STORAGE_KEY, JSON.stringify(items.slice(-30)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 export function Task1Module({
-  completedPromptIds = [],
+  completedPromptIds: propCompletedIds,
   onAttemptCompleted,
   renderFeedback,
 }: Task1ModuleProps) {
-  const [selectedType, setSelectedType] = useState<Task1Type>('line_graph');
-  const [selectedPromptId, setSelectedPromptId] = useState<string>(
-    () => getTask1PromptsByType('line_graph')[0]!.id,
+  const defaultType: Task1Type = 'line_graph';
+  const [generatedPrompts, setGeneratedPrompts] = useState<Task1PromptItem[]>(() =>
+    readStoredGeneratedTask1(),
   );
+  const initialPrompts = getTask1PromptsByType(defaultType, generatedPrompts);
+
+  const [selectedType, setSelectedType] = useState<Task1Type>(defaultType);
+  const [selectedPromptId, setSelectedPromptId] = useState<string>(initialPrompts[0]?.id ?? '');
   const [localCompletedIds, setLocalCompletedIds] = useState<string[]>(() =>
     readCompletedPromptIds(),
   );
+  const [recentIds, setRecentIds] = useState<string[]>(() => readRecentShownIds());
+  const [statusTick, setStatusTick] = useState(0);
+  const [variationCounter, setVariationCounter] = useState(1);
+  const [practiceSet, setPracticeSet] = useState<PracticeSetProgress | null>(null);
 
-  const promptsInType = useMemo(() => getTask1PromptsByType(selectedType), [selectedType]);
+  useEffect(() => {
+    setLocalCompletedIds(readCompletedPromptIds());
+    setGeneratedPrompts(readStoredGeneratedTask1());
+  }, []);
+
+  const mergedCompletedIds = useMemo(() => {
+    const combined = new Set<string>([...(propCompletedIds ?? []), ...localCompletedIds]);
+    return Array.from(combined);
+  }, [propCompletedIds, localCompletedIds]);
+
+  const allPrompts = useMemo(
+    () => [
+      ...TASK1_PROMPTS,
+      ...generatedPrompts.filter((g) => !TASK1_PROMPTS.some((b) => b.id === g.id)),
+    ],
+    [generatedPrompts],
+  );
+
+  const promptsInType = useMemo(
+    () => getTask1PromptsByType(selectedType, generatedPrompts),
+    [selectedType, generatedPrompts],
+  );
 
   const activePrompt = useMemo(
     () => promptsInType.find((p) => p.id === selectedPromptId) ?? promptsInType[0]!,
     [promptsInType, selectedPromptId],
   );
 
-  const mergedCompletedSet = useMemo(() => {
-    const stored = readCompletedPromptIds();
-    return new Set<string>([...completedPromptIds, ...localCompletedIds, ...stored]);
-  }, [completedPromptIds, localCompletedIds]);
+  const statusMap = useMemo(() => {
+    void mergedCompletedIds;
+    void statusTick;
+    return resolveTaskStatusMap(allPrompts.map((p) => p.id));
+  }, [allPrompts, mergedCompletedIds, statusTick]);
+
+  const activatePrompt = (item: Task1PromptItem) => {
+    if (item.type !== selectedType) {
+      setSelectedType(item.type);
+    }
+    setSelectedPromptId(item.id);
+    setRecentIds(recordRecentShownId(item.id));
+  };
 
   const handleSelectType = (type: Task1Type) => {
     setSelectedType(type);
-    const first = getTask1PromptsByType(type)[0]!;
-    setSelectedPromptId(first.id);
+    const pool = getTask1PromptsByType(type, generatedPrompts);
+    const first = pool[0];
+    if (first) {
+      setSelectedPromptId(first.id);
+      setRecentIds(recordRecentShownId(first.id));
+    }
   };
 
   const handleShuffle = () => {
-    const next = shuffleTask1Prompt(selectedType, Array.from(mergedCompletedSet), activePrompt.id);
-    setSelectedPromptId(next.id);
+    const chosen = shuffleTask1Prompt(
+      selectedType,
+      mergedCompletedIds,
+      activePrompt.id,
+      Math.random,
+      recentIds,
+      generatedPrompts,
+    );
+    activatePrompt(chosen);
+  };
+
+  const handlePrev = () => {
+    const idx = promptsInType.findIndex((p) => p.id === activePrompt.id);
+    const prevIdx = (idx - 1 + promptsInType.length) % promptsInType.length;
+    const prev = promptsInType[prevIdx];
+    if (prev) activatePrompt(prev);
+  };
+
+  const handleNext = () => {
+    if (practiceSet && practiceSet.currentIndex + 1 < practiceSet.queueIds.length) {
+      handleAdvancePracticeSet();
+      return;
+    }
+    const idx = promptsInType.findIndex((p) => p.id === activePrompt.id);
+    const nextIdx = (idx + 1) % promptsInType.length;
+    const next = promptsInType[nextIdx];
+    if (next) activatePrompt(next);
+  };
+
+  const handleDifferentType = () => {
+    const otherTypes = TASK1_TYPES.filter((t) => t !== selectedType);
+    const otherPool = allPrompts.filter((p) => otherTypes.includes(p.type));
+    const chosen = pickUnseenPrompt(
+      otherPool,
+      mergedCompletedIds,
+      activePrompt.id,
+      Math.random,
+      recentIds,
+    );
+    activatePrompt(chosen);
+  };
+
+  const handleNewVariation = () => {
+    if (!isGeneratableTask1Type(selectedType)) return;
+    const seed = `${Date.now().toString(36)}-${variationCounter}`;
+    setVariationCounter((c) => c + 1);
+    const generated = generateTask1Variation(selectedType, seed);
+    const nextGenerated = [...generatedPrompts, generated];
+    setGeneratedPrompts(nextGenerated);
+    writeStoredGeneratedTask1(nextGenerated);
+    activatePrompt(generated);
+  };
+
+  const handleStartPracticeSet = (size: 3 | 5) => {
+    const chosen: Task1PromptItem[] = [];
+    const rotatedTypes = [...TASK1_TYPES];
+    for (let i = 0; i < size; i += 1) {
+      const t = rotatedTypes[i % rotatedTypes.length]!;
+      const pool = getTask1PromptsByType(t, generatedPrompts).filter(
+        (p) => !chosen.some((c) => c.id === p.id),
+      );
+      if (pool.length > 0) {
+        chosen.push(
+          pickUnseenPrompt(pool, mergedCompletedIds, activePrompt.id, Math.random, recentIds),
+        );
+      }
+    }
+    if (chosen.length === 0) return;
+    setPracticeSet({
+      size,
+      queueIds: chosen.map((c) => c.id),
+      currentIndex: 0,
+    });
+    activatePrompt(chosen[0]!);
+  };
+
+  const handleAdvancePracticeSet = () => {
+    if (!practiceSet) return;
+    const nextIndex = practiceSet.currentIndex + 1;
+    if (nextIndex >= practiceSet.queueIds.length) {
+      setPracticeSet(null);
+      return;
+    }
+    const targetId = practiceSet.queueIds[nextIndex];
+    const target = allPrompts.find((p) => p.id === targetId);
+    setPracticeSet({ ...practiceSet, currentIndex: nextIndex });
+    if (target) activatePrompt(target);
   };
 
   const handleAttemptCompleted = (attempt: SavedAttempt) => {
     setLocalCompletedIds((prev) =>
       prev.includes(attempt.promptId) ? prev : [...prev, attempt.promptId],
     );
+    setStatusTick((t) => t + 1);
     onAttemptCompleted?.(attempt);
   };
+
+  const navItems = useMemo(
+    () =>
+      promptsInType.map((p) => ({
+        id: p.id,
+        label: p.title,
+        sublabel: p.id.startsWith('gen-') ? 'Generated variation' : TASK1_TYPE_LABELS[p.type],
+        isGenerated: p.id.startsWith('gen-'),
+      })),
+    [promptsInType],
+  );
 
   return (
     <section
@@ -66,7 +244,7 @@ export function Task1Module({
       aria-label="Academic Writing Task 1 Practice"
       className="space-y-5"
     >
-      {/* Module Header & 7 Type Filter Chips */}
+      {/* Module Header, Shuffle, New Variation & 7 Type Filter Chips */}
       <div className="rounded-[24px] border border-[#EDEDED] bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -76,15 +254,28 @@ export function Task1Module({
             <h2 className="mt-1 text-xl font-bold tracking-tight text-[#0A0A0A]">Writing Task 1</h2>
           </div>
 
-          <button
-            type="button"
-            data-testid="task1-shuffle"
-            onClick={handleShuffle}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-white px-4 py-1.5 text-xs font-bold tracking-tight text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
-          >
-            <span aria-hidden="true">⇄</span>
-            <span>Shuffle</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {isGeneratableTask1Type(selectedType) && (
+              <button
+                type="button"
+                data-testid="task1-new-variation"
+                onClick={handleNewVariation}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90"
+              >
+                <span aria-hidden="true">✦</span>
+                <span>New variation</span>
+              </button>
+            )}
+            <button
+              type="button"
+              data-testid="task1-shuffle"
+              onClick={handleShuffle}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-white px-4 py-1.5 text-xs font-bold tracking-tight text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
+            >
+              <span aria-hidden="true">⇄</span>
+              <span>Shuffle</span>
+            </button>
+          </div>
         </div>
 
         {/* 7 Task 1 Type Filter Pills */}
@@ -95,6 +286,7 @@ export function Task1Module({
         >
           {TASK1_TYPES.map((type) => {
             const isSelected = type === selectedType;
+            const countInType = getTask1PromptsByType(type, generatedPrompts).length;
             return (
               <button
                 key={type}
@@ -109,44 +301,14 @@ export function Task1Module({
                     : 'bg-[#F6F6F6] text-[#0A0A0A] hover:bg-[#EDEDED]'
                 }`}
               >
-                {TASK1_TYPE_LABELS[type]}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Prompt Switcher within Active Type */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-[#EDEDED] pt-3.5">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B6B6B]">
-            Prompt:
-          </span>
-          {promptsInType.map((item, idx) => {
-            const isCurrent = item.id === activePrompt.id;
-            const isDone = mergedCompletedSet.has(item.id);
-            return (
-              <button
-                key={item.id}
-                type="button"
-                data-testid={`task1-prompt-pill-${idx + 1}`}
-                onClick={() => setSelectedPromptId(item.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
-                  isCurrent
-                    ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white'
-                    : 'border-[#EDEDED] bg-[#F6F6F6] text-[#0A0A0A] hover:border-[#0A0A0A]'
-                }`}
-              >
-                <span className="font-bold tabular-nums">0{idx + 1}</span>
-                <span className="max-w-[200px] truncate">{item.title}</span>
-                {isDone && (
-                  <span
-                    aria-label="Completed"
-                    className={`text-[10px] font-bold ${
-                      isCurrent ? 'text-white/80' : 'text-[#6B6B6B]'
-                    }`}
-                  >
-                    ✓
-                  </span>
-                )}
+                <span>{TASK1_TYPE_LABELS[type]}</span>
+                <span
+                  className={`ml-1.5 text-[10px] tabular-nums ${
+                    isSelected ? 'text-white/70' : 'text-[#6B6B6B]'
+                  }`}
+                >
+                  {countInType}
+                </span>
               </button>
             );
           })}
@@ -155,20 +317,58 @@ export function Task1Module({
 
       {/* Shared Split Writing Workspace */}
       <WritingWorkspace
-        key={activePrompt.id}
         task="task1"
         promptId={activePrompt.id}
         subtype={activePrompt.type}
-        topicOrTypeLabel={TASK1_TYPE_LABELS[activePrompt.type]}
+        topicOrTypeLabel={`Task 1 · ${TASK1_TYPE_LABELS[activePrompt.type]}`}
         promptTitle={activePrompt.title}
         promptText={activePrompt.prompt}
         officialInstruction={TASK1_OFFICIAL_INSTRUCTION}
         sourceNote={activePrompt.sourceNote}
         minWords={150}
         defaultTimerMinutes={20}
-        visualSlot={<Task1VisualRenderer visual={activePrompt.visual} />}
         visualData={activePrompt.visual}
         hiddenExaminerNotes={activePrompt.hiddenExaminerNotes}
+        visualSlot={<Task1VisualRenderer visual={activePrompt.visual} />}
+        navigatorSlot={
+          <TaskNavigator
+            categoryLabel={TASK1_TYPE_LABELS[selectedType]}
+            items={navItems}
+            activeId={activePrompt.id}
+            statusMap={statusMap}
+            onSelect={(id) => {
+              const found = promptsInType.find((p) => p.id === id);
+              if (found) activatePrompt(found);
+            }}
+            onPrev={handlePrev}
+            onNext={handleNext}
+            onRandom={handleShuffle}
+            practiceSet={practiceSet}
+            onStartPracticeSet={handleStartPracticeSet}
+            onExitPracticeSet={() => setPracticeSet(null)}
+            onAdvancePracticeSet={handleAdvancePracticeSet}
+          />
+        }
+        postGradingSlot={
+          <PostGradingNextBar
+            sameCategoryLabel={`Same type (${TASK1_TYPE_LABELS[selectedType]})`}
+            differentCategoryLabel="Different type"
+            onNextTask={handleNext}
+            onSameType={handleShuffle}
+            onRandom={() => {
+              const chosen = pickUnseenPrompt(
+                allPrompts,
+                mergedCompletedIds,
+                activePrompt.id,
+                Math.random,
+                recentIds,
+              );
+              activatePrompt(chosen);
+            }}
+            onDifferentType={handleDifferentType}
+          />
+        }
+        onDraftChanged={() => setStatusTick((t) => t + 1)}
         onAttemptCompleted={handleAttemptCompleted}
         renderFeedback={renderFeedback}
       />

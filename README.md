@@ -1,25 +1,33 @@
 # Nguyen Xuan Hai IELTS
 
-A personal, single-user IELTS Writing Task 1 & Task 2 practice studio featuring an extruded 3D Hero, an interactive 3D-perspective Practice Book with realistic page flips, 51+ original exam-style prompts, monochrome data visualisations, local browser persistence, and strict rubric-aligned Gemini grading.
+A personal, single-user IELTS Writing studio organised across three seamless stages — **Page 1: 3D Hero**, **Page 2: Idea Lab (`#lab`)**, and **Page 3: Pinned 3D Practice Book (`#task1`, `#task2`)** — with every essay and reference paragraph powered by Gemini.
 
 ## Setup in 5 Steps
 
 1. **Install Node.js & `pnpm`** — Ensure Node.js 20+ and `pnpm` are installed (`npm install -g pnpm`).
 2. **Install dependencies** — Run `pnpm install` in the project root.
 3. **Configure Gemini API credentials** — Copy `.env.example` to `.env.local` and set your server-side `GEMINI_API_KEY` (and optional `GEMINI_MODEL`, defaulting to `gemini-2.5-pro`). Never prefix credentials with `NEXT_PUBLIC_`.
-4. **Start the studio** — Run `pnpm dev` and open [http://localhost:3000](http://localhost:3000).
-5. **Verify quality & tests** — Run `pnpm test` for unit & schema tests, `pnpm build` for the production build, and `pnpm e2e` for Playwright end-to-end checks.
+4. **Launch the studio** — Run `pnpm dev` and open [http://localhost:3000](http://localhost:3000).
+5. **Run verification & E2E tests** — Run `pnpm test` (Vitest unit + schema + Process QA checks), `pnpm build` (production build), and `pnpm e2e` (Playwright end-to-end & `1440px`/`390px` Process SVG QA suite).
 
-## Optional: Importing Your Own Prompts
+## Content & QA Scripts
 
-Add recent IELTS questions from a `.json` or `.csv` file (validated against the Zod schemas in `src/types/contracts.ts`):
-
-```bash
-pnpm import-prompts --task task2 --file ./my-prompts.json
-```
+- **Expand & audit the Idea Lab language bank (two-pass Gemini pipeline):**
+  ```bash
+  pnpm generate:lab
+  ```
+  Expands any topic in `src/data/lab/topics/*.json` to 30+ collocations and 12+ ideas (`reviewed: false`), then runs a second lexical-naturalness audit pass to remove unnatural items.
+- **Verify all ProcessSpec SVG diagrams (geometry, word counts & `>=12px` legibility):**
+  ```bash
+  pnpm verify:process
+  ```
+- **Import custom IELTS prompts (JSON or RFC-4180 CSV):**
+  ```bash
+  pnpm import-prompts --task task2 --file ./my-prompts.json
+  ```
 
 ## Architecture & Privacy
 
-- **Single-user, local-first:** Essays, drafts, and graded attempts are stored locally in your browser (`IndexedDB` with `localStorage` fallback).
-- **Server-only grading:** `POST /api/grade` invokes `@google/genai` strictly on the server with a 60-second timeout, sliding-window rate limiting, and Zod schema validation.
-- **Disclaimer:** All scores and band-up suggestions are AI estimates for self-study, not official IELTS scores.
+- **Single-user, local-first:** Drafts, saved collocations, selected ideas, and graded essay attempts stay locally in your browser (`IndexedDB` + `localStorage` fallback).
+- **Server-only Gemini routes:** `/api/grade`, `/api/lab/paragraph`, and `/api/lab/more` invoke `@google/genai` strictly on the server with shared sliding-window rate limiting, 60-second timeouts, Zod validation, and exact substring quote verification.
+- **Honest academic use:** Grading outputs are AI estimates rather than official IELTS scores, and Idea Lab reference paragraphs are strictly structural models to rewrite in your own words.

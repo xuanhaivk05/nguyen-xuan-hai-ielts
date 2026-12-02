@@ -37,10 +37,34 @@ describe('IELTS shared contracts & helpers', () => {
     const sample = {
       overallBand: 7.0,
       criteria: [
-        { key: 'TA', band: 7.0, strengths: ['Clear overview'], weaknesses: [], toReachTarget: ['Sharper figures'] },
-        { key: 'CC', band: 7.0, strengths: ['Cohesive'], weaknesses: [], toReachTarget: ['Less mechanical'] },
-        { key: 'LR', band: 7.0, strengths: ['Precise'], weaknesses: [], toReachTarget: ['Collocations'] },
-        { key: 'GRA', band: 6.5, strengths: ['Complex clauses'], weaknesses: ['Articles'], toReachTarget: ['Accuracy'] },
+        {
+          key: 'TA',
+          band: 7.0,
+          strengths: ['Clear overview'],
+          weaknesses: [],
+          toReachTarget: ['Sharper figures'],
+        },
+        {
+          key: 'CC',
+          band: 7.0,
+          strengths: ['Cohesive'],
+          weaknesses: [],
+          toReachTarget: ['Less mechanical'],
+        },
+        {
+          key: 'LR',
+          band: 7.0,
+          strengths: ['Precise'],
+          weaknesses: [],
+          toReachTarget: ['Collocations'],
+        },
+        {
+          key: 'GRA',
+          band: 6.5,
+          strengths: ['Complex clauses'],
+          weaknesses: ['Articles'],
+          toReachTarget: ['Accuracy'],
+        },
       ],
       wordCount: 182,
       issues: [
@@ -55,7 +79,11 @@ describe('IELTS shared contracts & helpers', () => {
         { original: 'big change', alternatives: ['pronounced shift'], note: 'Academic register.' },
       ],
       paragraphFeedback: [{ paragraph: 1, comment: 'Effective paraphrase.' }],
-      topPriorities: ['Refine overview comparisons', 'Polish article usage', 'Vary clause openings'],
+      topPriorities: [
+        'Refine overview comparisons',
+        'Polish article usage',
+        'Vary clause openings',
+      ],
       bandUpSample: 'Overall, urban rail ridership surged substantially over the two decades.',
     };
     expect(() => GradeResultSchema.parse(sample)).not.toThrow();

@@ -1,0 +1,186 @@
+[
+  {
+    "id": "t1-mixed-01",
+    "type": "mixed_charts",
+    "questionType": "academic_report",
+    "title": "Rooftop Solar Installations and Average System Payback Period (2016–2026)",
+    "prompt": "The chart below combines a bar graph showing the annual number of residential rooftop solar installations (in thousands) with a line graph showing the average household payback period (in years) in an Australian state between 2016 and 2026.",
+    "visual": {
+      "kind": "mixed",
+      "title": "Residential Rooftop Solar Uptake vs Payback Period (2016–2026)",
+      "subtitle": "Bars: annual installations (left axis) · Line: payback time (right axis)",
+      "unit": "thousand systems",
+      "secondaryUnit": "years to break even",
+      "labels": ["2016", "2018", "2020", "2022", "2024", "2026"],
+      "series": [
+        {
+          "label": "Annual residential installations",
+          "data": [38, 54, 82, 96, 118, 134],
+          "pattern": "diagonal_hatch",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Installations paired with home battery",
+          "data": [3, 7, 15, 29, 52, 78],
+          "pattern": "solid_black",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Average payback period",
+          "data": [8.6, 7.1, 5.8, 5.2, 4.4, 3.9],
+          "pattern": "solid_black",
+          "dashStyle": "solid",
+          "chartType": "line",
+          "yAxisID": "y1"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Annual residential solar installations and battery-paired systems both climbed markedly from 2016 to 2026 in clear inverse correlation with the average payback period, which more than halved over the same decade.",
+      "Total annual rooftop installations rose more than threefold from 38,000 in 2016 to 134,000 in 2026.",
+      "Battery-paired installations grew far faster proportionally, surging from just 3,000 (under 8% of installations) in 2016 to 78,000 (over half of all new installations) in 2026.",
+      "Meanwhile, average household break-even time fell continuously from 8.6 years in 2016 to 3.9 years in 2026, with the steepest drop occurring between 2016 and 2020 (8.6 to 5.8 years)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-mixed-02",
+    "type": "mixed_charts",
+    "questionType": "academic_report",
+    "title": "Municipal Food Waste Collected and Landfill Methane Intensity (2017–2025)",
+    "prompt": "The chart below shows the annual tonnage of municipal food waste processed via composting and anaerobic digestion (bars) alongside landfill methane emissions per resident (line) in a UK city between 2017 and 2025.",
+    "visual": {
+      "kind": "mixed",
+      "title": "Organic Waste Diversion and Landfill Methane Intensity (2017–2025)",
+      "subtitle": "Bars: diverted organic tonnage (left axis) · Line: methane per capita (right axis)",
+      "unit": "thousand tonnes",
+      "secondaryUnit": "kg CH₄ / resident",
+      "labels": ["2017", "2019", "2021", "2023", "2025"],
+      "series": [
+        {
+          "label": "Anaerobic biogas digestion",
+          "data": [14, 26, 48, 74, 92],
+          "pattern": "solid_black",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Municipal windrow composting",
+          "data": [28, 32, 35, 34, 33],
+          "pattern": "dots",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Landfill methane per resident",
+          "data": [31.5, 27.2, 20.4, 14.8, 11.2],
+          "pattern": "solid_black",
+          "dashStyle": "dashed",
+          "chartType": "line",
+          "yAxisID": "y1"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: As municipal food waste diversion expanded dramatically—driven almost entirely by anaerobic biogas digestion—per-resident landfill methane emissions declined by roughly two-thirds between 2017 and 2025.",
+      "Anaerobic biogas digestion increased more than sixfold from 14,000 tonnes in 2017 to 92,000 tonnes in 2025, overtaking windrow composting between 2019 (26k vs 32k) and 2021 (48k vs 35k).",
+      "Municipal windrow composting rose slightly from 28,000 tonnes in 2017 to 35,000 tonnes in 2021 before plateauing at 33,000–34,000 tonnes.",
+      "Landfill methane intensity fell consistently from 31.5 kg CH₄ per resident in 2017 to 11.2 kg in 2025, dropping fastest between 2019 and 2023 as biogas capacity surged."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-mixed-03",
+    "type": "mixed_charts",
+    "questionType": "academic_report",
+    "title": "Public EV Fast-Charging Hubs and Charger Utilisation Rate (2019–2025)",
+    "prompt": "The mixed chart illustrates the number of urban and highway fast-charging ports installed in a European country (bars) together with the average daily utilisation rate of public chargers (line) from 2019 to 2025.",
+    "visual": {
+      "kind": "mixed",
+      "title": "Fast-Charging Infrastructure vs Average Daily Utilisation (2019–2025)",
+      "subtitle": "Bars: active DC fast ports (left axis) · Line: daily time in use (right axis)",
+      "unit": "thousand ports",
+      "secondaryUnit": "% of day active",
+      "labels": ["2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+      "series": [
+        {
+          "label": "Urban retail & kerbside fast ports",
+          "data": [2.4, 3.8, 6.2, 9.5, 14.1, 19.8, 25.4],
+          "pattern": "solid_black",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Motorway transit corridor fast ports",
+          "data": [1.8, 2.5, 3.9, 5.8, 8.4, 11.6, 15.0],
+          "pattern": "horizontal_stripe",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Average daily charger utilisation",
+          "data": [9.5, 8.2, 11.8, 15.4, 18.6, 17.9, 17.2],
+          "pattern": "solid_black",
+          "dashStyle": "solid",
+          "chartType": "line",
+          "yAxisID": "y1"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Both urban and motorway fast-charging ports expanded rapidly every year from 2019 to 2025, while daily charger utilisation dipped briefly in 2020, climbed to a 2023 peak, and moderated slightly in 2024–2025 as port supply caught up with demand.",
+      "Urban fast ports grew more than tenfold from 2,400 to 25,400, consistently outnumbering motorway ports, which increased more than eightfold from 1,800 to 15,000.",
+      "Average daily utilisation fell from 9.5% in 2019 to a low of 8.2% in 2020 before doubling to a peak of 18.6% in 2023.",
+      "Between 2023 and 2025, despite total fast ports rising from 22,500 to 40,400 combined, utilisation eased gently from 18.6% to 17.2%."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-mixed-04",
+    "type": "mixed_charts",
+    "questionType": "academic_report",
+    "title": "Container Port Cargo Throughput and Average Vessel Turnaround Time (2015–2025)",
+    "prompt": "The chart below combines bars showing annual international and coastal container cargo handled at a Southeast Asian deep-water port (in million TEUs) with a line showing average vessel turnaround time (in hours) from 2015 to 2025.",
+    "visual": {
+      "kind": "mixed",
+      "title": "Port Container Throughput vs Vessel Turnaround Time (2015–2025)",
+      "subtitle": "Bars: cargo volume in million TEUs (left axis) · Line: hours in port (right axis)",
+      "unit": "million TEUs",
+      "secondaryUnit": "hours per vessel",
+      "labels": ["2015", "2017", "2019", "2021", "2023", "2025"],
+      "series": [
+        {
+          "label": "International transshipment cargo",
+          "data": [11.4, 13.2, 15.6, 16.8, 19.5, 22.4],
+          "pattern": "solid_black",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Domestic & regional feeder cargo",
+          "data": [4.2, 4.6, 5.1, 4.8, 5.9, 6.7],
+          "pattern": "diagonal_hatch",
+          "chartType": "bar",
+          "yAxisID": "y"
+        },
+        {
+          "label": "Average vessel turnaround time",
+          "data": [28.5, 25.0, 22.4, 29.8, 19.6, 16.8],
+          "pattern": "solid_black",
+          "dashStyle": "solid",
+          "chartType": "line",
+          "yAxisID": "y1"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Both international and regional container throughput grew substantially over the decade while average vessel turnaround time fell markedly overall, interrupted only by a sharp temporary congestion spike in 2021.",
+      "International transshipment cargo nearly doubled from 11.4 million TEUs in 2015 to 22.4 million TEUs in 2025, consistently exceeding domestic/regional cargo by roughly threefold.",
+      "Domestic & regional feeder volume rose more modestly from 4.2 to 6.7 million TEUs, experiencing a slight dip in 2021 (4.8m vs 5.1m in 2019).",
+      "Vessel turnaround time improved from 28.5 hours in 2015 to 22.4 hours in 2019, spiked to a decade high of 29.8 hours in 2021, and then dropped sharply following crane automation to 16.8 hours by 2025."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  }
+]

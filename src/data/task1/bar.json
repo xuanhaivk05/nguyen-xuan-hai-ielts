@@ -1,0 +1,237 @@
+[
+  {
+    "id": "t1-bar-01",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "University Research Funding Allocation Across Five Faculties (2018 vs 2025)",
+    "prompt": "The bar chart shows the distribution of external research grant funding (in million USD) awarded to five academic faculties across a consortium of national universities in 2018, 2021, and 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "External Research Grant Funding by Faculty",
+      "subtitle": "Consortium totals across three benchmark years",
+      "unit": "USD million",
+      "labels": [
+        "AI & Computing",
+        "Clean Energy",
+        "Biomedical Sciences",
+        "Civil Engineering",
+        "Humanities & Law"
+      ],
+      "series": [
+        {
+          "label": "2018",
+          "data": [64, 52, 118, 49, 28],
+          "pattern": "solid_light_grey"
+        },
+        {
+          "label": "2021",
+          "data": [98, 79, 136, 51, 27],
+          "pattern": "diagonal_hatch"
+        },
+        {
+          "label": "2025",
+          "data": [154, 122, 141, 54, 26],
+          "pattern": "solid_black"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Grant funding grew sharply in AI & Computing and Clean Energy between 2018 and 2025, rose moderately in Biomedical Sciences and marginally in Civil Engineering, and edged down slightly in Humanities & Law.",
+      "AI & Computing recorded the steepest surge, more than doubling from $64m in 2018 to $154m in 2025 and overtaking Biomedical Sciences ($141m) to become the top-funded faculty.",
+      "Biomedical Sciences led in both 2018 ($118m) and 2021 ($136m) before slipping to second place in 2025 ($141m), while Clean Energy more than doubled from $52m to $122m.",
+      "Humanities & Law received the lowest funding in every year and was the only discipline to decline, dipping from $28m to $26m."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-02",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Post-Consumer Packaging Recovery Rates by Material in Four Countries (2025)",
+    "prompt": "The bar chart compares the percentage of post-consumer packaging waste recovered through recycling in four industrialised countries across three material categories in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "Packaging Recycling Recovery Rates by Material (2025)",
+      "subtitle": "Percentage of collected post-consumer packaging reprocessed",
+      "unit": "% recycled",
+      "labels": ["Germany", "South Korea", "Canada", "Australia"],
+      "series": [
+        {
+          "label": "Corrugated paper & board",
+          "data": [88, 85, 76, 79],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Aluminium & steel cans",
+          "data": [84, 78, 67, 64],
+          "pattern": "diagonal_hatch"
+        },
+        {
+          "label": "Rigid & flexible plastics",
+          "data": [54, 61, 31, 27],
+          "pattern": "dots"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Across all four nations, corrugated paper/board achieved the highest recycling rate and plastics the lowest, with Germany and South Korea substantially outperforming Canada and Australia overall.",
+      "Paper & board recovery was uniformly high, ranging from 76% in Canada to a peak of 88% in Germany.",
+      "Plastic packaging showed the widest international gap: South Korea led at 61% and Germany reached 54%, roughly double the rates in Canada (31%) and Australia (27%).",
+      "Metal can recycling was second highest in every country, spanning 84% in Germany and 78% in South Korea down to 67% in Canada and 64% in Australia."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-03",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Weekly Digital Screen Time by Activity and Age Group (2025)",
+    "prompt": "The chart below shows the average number of hours per week spent on three non-work digital screen activities by four adult age brackets in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "Average Non-Work Screen Hours per Week by Age Group (2025)",
+      "subtitle": "Self-reported leisure digital consumption",
+      "unit": "hours / week",
+      "labels": ["18–24", "25–39", "40–54", "55–69"],
+      "series": [
+        {
+          "label": "Short-form video & social feeds",
+          "data": [16.5, 12.0, 7.5, 4.2],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Long-form streaming & TV apps",
+          "data": [8.4, 10.6, 11.8, 12.5],
+          "pattern": "cross_hatch"
+        },
+        {
+          "label": "Interactive gaming & virtual worlds",
+          "data": [9.2, 6.8, 3.4, 1.6],
+          "pattern": "horizontal_stripe"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Younger adults spent considerably more leisure screen time overall—dominated by short-form video and gaming—whereas long-form streaming increased steadily with age and was the primary digital pastime for adults aged 40 and over.",
+      "Adults aged 18–24 logged the highest combined hours (34.1 hours/week), led by 16.5 hours on short-form video, which dropped almost fourfold to 4.2 hours among 55–69-year-olds.",
+      "Interactive gaming followed a similar downward age gradient from 9.2 hours (18–24) to just 1.6 hours (55–69).",
+      "Conversely, long-form streaming rose consistently across older brackets from 8.4 hours (18–24) to 12.5 hours (55–69), surpassing short-form video in both the 40–54 and 55–69 groups."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-04",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Per-Capita Domestic Water Consumption by End Use in Five Cities (2025)",
+    "prompt": "The bar chart compares daily residential water consumption per person (in litres) across three household end uses in five international cities in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "Daily Residential Water Use per Person by Category (2025)",
+      "subtitle": "Litres per resident per day across metered households",
+      "unit": "litres / person / day",
+      "labels": ["Phoenix", "Sydney", "Tokyo", "Copenhagen", "Singapore"],
+      "series": [
+        {
+          "label": "Showers, baths & taps",
+          "data": [94, 78, 86, 62, 74],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Laundry, dishwashing & sanitation",
+          "data": [68, 52, 64, 41, 49],
+          "pattern": "diagonal_hatch"
+        },
+        {
+          "label": "Garden irrigation & outdoor use",
+          "data": [112, 46, 11, 8, 9],
+          "pattern": "dots"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Phoenix recorded by far the highest total daily water usage—driven overwhelmingly by outdoor garden irrigation—whereas Copenhagen, Singapore, and Tokyo used minimal outdoor water and focused consumption indoors.",
+      "Outdoor irrigation showed the starkest contrast: 112 L/day in Phoenix (exceeding indoor categories there) and 46 L/day in Sydney, compared with only 8–11 L/day in Copenhagen, Singapore, and Tokyo.",
+      "In four of the five cities (all except Phoenix), showers, baths & taps formed the largest single component, ranging from 62 L/day in Copenhagen to 86 L/day in Tokyo (and 94 L/day in Phoenix).",
+      "Copenhagen achieved the lowest usage across every single category (62, 41, and 8 L/day; 111 L/day combined vs 274 L/day in Phoenix)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-05",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Share of New Passenger Vehicles Sold by Powertrain in Four Markets (2020 vs 2025)",
+    "prompt": "The bar chart illustrates the percentage of new passenger cars sold across three powertrain types in Norway, China, the European Union, and the United States in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "New Passenger Car Sales Share by Powertrain (2025)",
+      "subtitle": "Percentage of annual light-duty registrations",
+      "unit": "% of new sales",
+      "labels": ["Norway", "China", "European Union", "United States"],
+      "series": [
+        {
+          "label": "Battery electric (BEV)",
+          "data": [89, 34, 21, 11],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Plug-in & full hybrid",
+          "data": [8, 24, 36, 20],
+          "pattern": "cross_hatch"
+        },
+        {
+          "label": "Conventional petrol / diesel",
+          "data": [3, 42, 43, 69],
+          "pattern": "solid_light_grey"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Electrified adoption varied dramatically across the four markets in 2025, with Norway almost entirely battery-electric, the United States still heavily dominated by conventional petrol/diesel cars, and China and the EU split more evenly across powertrains.",
+      "Norway was an extreme outlier where battery electric vehicles accounted for 89% of sales and conventional combustion cars just 3%.",
+      "Conversely, conventional petrol/diesel cars represented over two-thirds (69%) of US sales and remained the single largest segment in both the EU (43%) and China (42%).",
+      "Hybrids captured their highest share in the European Union (36%, exceeding BEVs at 21%), whereas China ranked second in pure BEV adoption (34% vs 24% hybrids)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-bar-06",
+    "type": "bar_chart",
+    "questionType": "academic_report",
+    "title": "Employer Skills Training Hours per Worker by Industry Sector (2019 vs 2025)",
+    "prompt": "The chart below compares the average annual hours of employer-funded training completed by full-time and part-time staff across five industry sectors in 2025.",
+    "visual": {
+      "kind": "bar",
+      "title": "Annual Employer-Sponsored Training Hours per Employee (2025)",
+      "subtitle": "Comparison by employment contract across five sectors",
+      "unit": "hours / year",
+      "labels": [
+        "Financial Services",
+        "Healthcare",
+        "Advanced Manufacturing",
+        "Logistics & Transport",
+        "Hospitality & Retail"
+      ],
+      "series": [
+        {
+          "label": "Full-time employees",
+          "data": [48, 52, 41, 26, 18],
+          "pattern": "solid_black"
+        },
+        {
+          "label": "Part-time employees",
+          "data": [22, 39, 19, 15, 12],
+          "pattern": "horizontal_stripe"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Full-time staff received substantially more employer-funded training hours than part-time staff in every sector in 2025, with Healthcare and Financial Services investing the most overall and Hospitality & Retail the least.",
+      "Healthcare led both contract categories, providing 52 hours/year to full-time employees and 39 hours/year to part-time workers—a relatively narrow gap due to mandatory clinical certification.",
+      "Financial Services (48 vs 22 hours) and Advanced Manufacturing (41 vs 19 hours) gave full-time staff more than double the training hours of part-time staff.",
+      "Hospitality & Retail recorded the lowest figures for both full-time (18 hours) and part-time workers (12 hours), alongside the smallest absolute gap (6 hours)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  }
+]

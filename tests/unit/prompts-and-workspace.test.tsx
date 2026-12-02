@@ -261,16 +261,17 @@ describe('2. Monochrome Patterns & Task 1 Visual Renderers', () => {
 
   it('switches across all 7 Task 1 types, shuffles unseen prompts, and hides examiner notes from DOM', () => {
     const linePrompts = getTask1PromptsByType('line_graph');
-    render(<Task1Module completedPromptIds={[linePrompts[0]!.id, linePrompts[1]!.id]} />);
+    const unseenTarget = linePrompts[linePrompts.length - 1]!;
+    render(<Task1Module completedPromptIds={linePrompts.slice(0, -1).map((p) => p.id)} />);
 
     // Examiner notes must never be rendered in UI before grading
     for (const note of linePrompts[0]!.hiddenExaminerNotes) {
       expect(screen.queryByText(note)).not.toBeInTheDocument();
     }
 
-    // Shuffle picks the only unseen line_graph prompt (linePrompts[2])
+    // Shuffle picks the only unseen line_graph prompt
     fireEvent.click(screen.getByTestId('task1-shuffle'));
-    expect(screen.getByTestId('active-prompt-text')).toHaveTextContent(linePrompts[2]!.prompt);
+    expect(screen.getByTestId('active-prompt-text')).toHaveTextContent(unseenTarget.prompt);
 
     // Switch through other Task 1 types and confirm each visual mounts cleanly
     fireEvent.click(screen.getByTestId('task1-type-table'));

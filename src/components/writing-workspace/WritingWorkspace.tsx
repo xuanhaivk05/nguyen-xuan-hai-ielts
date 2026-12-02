@@ -42,6 +42,11 @@ export interface WritingWorkspaceProps {
   visualSlot?: ReactNode;
   visualData?: Task1VisualData;
   hiddenExaminerNotes?: string[];
+  presetTargetBand?: TargetBand;
+  navigatorSlot?: ReactNode;
+  pinnedContextSlot?: ReactNode;
+  postGradingSlot?: ReactNode;
+  onDraftChanged?: (promptId: string, hasDraft: boolean) => void;
   onAttemptCompleted?: (attempt: SavedAttempt) => void;
   renderFeedback?: (props: FeedbackPanelProps) => ReactNode;
 }
@@ -132,6 +137,11 @@ export function WritingWorkspace({
   visualSlot,
   visualData,
   hiddenExaminerNotes,
+  presetTargetBand,
+  navigatorSlot,
+  pinnedContextSlot,
+  postGradingSlot,
+  onDraftChanged,
   onAttemptCompleted,
   renderFeedback,
 }: WritingWorkspaceProps) {
@@ -141,7 +151,7 @@ export function WritingWorkspace({
   const [activePromptId, setActivePromptId] = useState<string>(promptId);
   const [essay, setEssay] = useState<string>(() => readDraftForPrompt(promptId)?.essay ?? '');
   const [targetBand, setTargetBand] = useState<TargetBand>(
-    () => readDraftForPrompt(promptId)?.targetBand ?? DEFAULT_TARGET_BAND,
+    () => readDraftForPrompt(promptId)?.targetBand ?? presetTargetBand ?? DEFAULT_TARGET_BAND,
   );
   const [draftSavedAt, setDraftSavedAt] = useState<string | null>(
     () => readDraftForPrompt(promptId)?.updatedAt ?? null,
@@ -163,7 +173,7 @@ export function WritingWorkspace({
     const saved = readDraftForPrompt(promptId);
     setActivePromptId(promptId);
     setEssay(saved?.essay ?? '');
-    setTargetBand(saved?.targetBand ?? DEFAULT_TARGET_BAND);
+    setTargetBand(saved?.targetBand ?? presetTargetBand ?? DEFAULT_TARGET_BAND);
     setDraftSavedAt(saved?.updatedAt ?? null);
     setTimerRunning(false);
     setSecondsLeft(defaultTimerMinutes * 60);
@@ -197,8 +207,9 @@ export function WritingWorkspace({
         updatedAt,
       });
       setDraftSavedAt(saved ? updatedAt : null);
+      onDraftChanged?.(promptId, saved);
     },
-    [promptId, task],
+    [onDraftChanged, promptId, task],
   );
 
   const handleEssayChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
@@ -223,6 +234,7 @@ export function WritingWorkspace({
     setEssay('');
     setDraftSavedAt(null);
     setGradeError(null);
+    onDraftChanged?.(promptId, false);
   };
 
   const handleToggleTimer = () => {
@@ -359,12 +371,18 @@ export function WritingWorkspace({
 
   const activeFeedback =
     gradedSnapshot && gradedSnapshot.promptId === promptId ? gradedSnapshot : null;
+  const isWideProcessFigure = visualData?.kind === 'process';
 
   return (
-    <div data-testid={`writing-workspace-${task}`} className="space-y-6">
+    <div data-testid={`writing-workspace-${task}`} className="space-y-5">
+      {navigatorSlot && <div>{navigatorSlot}</div>}
+
+      {/* Full-width booklet figure showcase for 1200x800 ProcessSpec diagrams (>=12px legibility at 1440px) */}
+      {isWideProcessFigure && visualSlot && <div className="w-full">{visualSlot}</div>}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* LEFT PANE: Prompt Brief + Task 1 Visual */}
-        <div className="space-y-4 lg:col-span-6">
+        {/* LEFT PANE: Prompt Brief + Task 1 Visual (or Pinned Idea Lab Brief) */}
+        <div className={`space-y-4 ${isWideProcessFigure ? 'lg:col-span-5' : 'lg:col-span-6'}`}>
           <div className="rounded-2xl border border-[#EDEDED] bg-[#F6F6F6]/75 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-semibold tracking-tight text-white">
@@ -397,11 +415,16 @@ export function WritingWorkspace({
             </div>
           </div>
 
-          {visualSlot && <div className="w-full">{visualSlot}</div>}
+          {!isWideProcessFigure && visualSlot && <div className="w-full">{visualSlot}</div>}
+          {pinnedContextSlot && <div>{pinnedContextSlot}</div>}
         </div>
 
         {/* RIGHT PANE: Writing Studio Editor */}
-        <div className="flex flex-col rounded-2xl border border-[#EDEDED] bg-white p-5 lg:col-span-6">
+        <div
+          className={`flex flex-col rounded-2xl border border-[#EDEDED] bg-white p-5 ${
+            isWideProcessFigure ? 'lg:col-span-7' : 'lg:col-span-6'
+          }`}
+        >
           {/* Top Utility Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDEDED] pb-3.5">
             {/* Target Band Selector */}
@@ -596,10 +619,11 @@ export function WritingWorkspace({
         </div>
       </div>
 
-      {/* Examiner Feedback Panel Slot */}
-      {activeFeedback && renderFeedback && (
-        <div data-testid="workspace-feedback-slot" className="pt-2">
-          {renderFeedback({
+      {/* Examiner Feedback Panel Slot + Post-Grading Task Switcher */}
+      {activeFeedback && (
+        <div data-testid="workspace-feedback-slot" className="space-y-5 pt-2">
+          {postGradingSlot}
+          {renderFeedback?.({
             task,
             essay: activeFeedback.essay,
             targetBand: activeFeedback.targetBand,

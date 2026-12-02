@@ -394,9 +394,9 @@ describe('Attempts Persistence Store & ProgressHistory Panel', () => {
 
     const completedIds = await getCompletedPromptIds();
     expect(completedIds).toEqual(['task2-prompt-a2', 'task1-prompt-a1']);
-    expect(
-      JSON.parse(window.localStorage.getItem(COMPLETED_PROMPTS_STORAGE_NAME) ?? '[]'),
-    ).toEqual(['task2-prompt-a2', 'task1-prompt-a1']);
+    expect(JSON.parse(window.localStorage.getItem(COMPLETED_PROMPTS_STORAGE_NAME) ?? '[]')).toEqual(
+      ['task2-prompt-a2', 'task1-prompt-a1'],
+    );
     expect(events.length).toBeGreaterThanOrEqual(2);
 
     await deleteAttempt('a2');

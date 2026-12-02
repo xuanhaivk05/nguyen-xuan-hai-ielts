@@ -350,10 +350,7 @@ export type TargetBand = (typeof TARGET_BANDS)[number];
 export const CRITERION_KEYS = ['TA', 'CC', 'LR', 'GRA'] as const;
 export type CriterionKey = (typeof CRITERION_KEYS)[number];
 
-export const CRITERION_LABELS: Record<
-  CriterionKey,
-  { task1: string; task2: string }
-> = {
+export const CRITERION_LABELS: Record<CriterionKey, { task1: string; task2: string }> = {
   TA: { task1: 'Task Achievement', task2: 'Task Response' },
   CC: { task1: 'Coherence & Cohesion', task2: 'Coherence & Cohesion' },
   LR: { task1: 'Lexical Resource', task2: 'Lexical Resource' },
@@ -663,12 +660,7 @@ export const PARAGRAPH_ROLES = [
 
 export type ParagraphRole = (typeof PARAGRAPH_ROLES)[number];
 
-export const OUTPUT_PARAGRAPH_ROLES = [
-  'introduction',
-  'body_1',
-  'body_2',
-  'conclusion',
-] as const;
+export const OUTPUT_PARAGRAPH_ROLES = ['introduction', 'body_1', 'body_2', 'conclusion'] as const;
 
 export type OutputParagraphRole = (typeof OUTPUT_PARAGRAPH_ROLES)[number];
 

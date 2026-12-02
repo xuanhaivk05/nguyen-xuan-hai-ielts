@@ -1,0 +1,146 @@
+[
+  {
+    "id": "t1-pie-01",
+    "type": "pie_chart",
+    "questionType": "academic_report",
+    "title": "Household Monthly Expenditure Breakdown in an East Asian City (2014 vs 2025)",
+    "prompt": "The two pie charts compare the proportion of average monthly household expenditure allocated to five budget categories in an East Asian metropolis in 2014 and 2025.",
+    "visual": {
+      "kind": "pie",
+      "title": "Share of Monthly Household Expenditure (2014 vs 2025)",
+      "subtitle": "Percentage of disposable household budget",
+      "unit": "%",
+      "labels": [
+        "Housing & utilities",
+        "Food & dining",
+        "Transport & mobility",
+        "Healthcare & wellness",
+        "Digital services & leisure"
+      ],
+      "series": [
+        {
+          "label": "2014",
+          "data": [29, 27, 18, 11, 15]
+        },
+        {
+          "label": "2025",
+          "data": [37, 22, 12, 16, 13]
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Between 2014 and 2025, housing & utilities consolidated its position as the largest household expense and healthcare also expanded, while the shares spent on food, transport, and digital/leisure contracted.",
+      "Housing & utilities rose by 8 percentage points from 29% to 37%, accounting for well over a third of total spending by 2025.",
+      "Healthcare & wellness grew from the smallest category in 2014 (11%) to 16% in 2025, overtaking both transport (12%) and digital services & leisure (13%).",
+      "Food & dining remained the second-largest item despite falling from 27% to 22%, while transport recorded the sharpest proportional drop from 18% to 12%."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-pie-02",
+    "type": "pie_chart",
+    "questionType": "academic_report",
+    "title": "Industrial Electricity Generation Mix in an Island Grid (2015 vs 2025)",
+    "prompt": "The pie charts illustrate the percentage of electricity generated from five energy sources on a mid-sized island power grid in 2015 and 2025.",
+    "visual": {
+      "kind": "pie",
+      "title": "Island Grid Electricity Generation by Source (2015 vs 2025)",
+      "subtitle": "Share of annual megawatt-hours generated",
+      "unit": "%",
+      "labels": [
+        "Imported diesel & fuel oil",
+        "Offshore & coastal wind",
+        "Utility & rooftop solar",
+        "Geothermal steam",
+        "Biomass & waste-to-energy"
+      ],
+      "series": [
+        {
+          "label": "2015",
+          "data": [62, 14, 6, 11, 7]
+        },
+        {
+          "label": "2025",
+          "data": [19, 34, 25, 14, 8]
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Over the decade, the island transitioned decisively from heavy dependence on imported diesel/fuel oil (nearly two-thirds in 2015) to a predominantly renewable grid led by wind and solar (combined 59% in 2025).",
+      "Imported diesel & fuel oil plummeted from 62% in 2015 to 19% in 2025, dropping from first to third place.",
+      "Offshore & coastal wind more than doubled from 14% to 34% to become the single largest power source, while solar surged more than fourfold from 6% to 25%.",
+      "Geothermal (11% to 14%) and biomass/waste-to-energy (7% to 8%) remained comparatively stable baseload contributors."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-pie-03",
+    "type": "pie_chart",
+    "questionType": "academic_report",
+    "title": "Causes of Commercial Microplastic Release in a River Basin (2025)",
+    "prompt": "The pie chart below shows the estimated contribution of five sources to microplastic particle emissions entering a major European river basin in 2025.",
+    "visual": {
+      "kind": "pie",
+      "title": "Sources of Microplastic Emissions in River Basin (2025)",
+      "subtitle": "Share of total annual mass (1,850 metric tonnes)",
+      "unit": "%",
+      "labels": [
+        "Road tyre abrasion",
+        "Synthetic textile laundry",
+        "Industrial polymer pellets",
+        "Exterior architectural coatings",
+        "Agricultural mulch film"
+      ],
+      "series": [
+        {
+          "label": "2025 Share of Emissions",
+          "data": [41, 24, 15, 12, 8]
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Road tyre abrasion and synthetic textile laundry together accounted for nearly two-thirds (65%) of all microplastic release into the basin, dwarfing industrial, architectural, and agricultural sources.",
+      "Road tyre abrasion was by far the dominant contributor at 41%, exceeding the combined share of industrial polymer pellets (15%), architectural coatings (12%), and agricultural mulch film (8%).",
+      "Synthetic textile laundry ranked second at roughly a quarter (24%) of total mass.",
+      "Agricultural mulch film represented the smallest share at 8%, half the level of industrial polymer pellets (15%)."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-pie-04",
+    "type": "pie_chart",
+    "questionType": "academic_report",
+    "title": "Operating Revenue Sources of Public Museums in Two Regions (2025)",
+    "prompt": "The two pie charts compare the percentage breakdown of annual operating income for public museums in Western Europe and North America in 2025.",
+    "visual": {
+      "kind": "pie",
+      "title": "Public Museum Operating Income by Revenue Stream (2025)",
+      "subtitle": "Percentage of total annual institutional budget",
+      "unit": "%",
+      "labels": [
+        "Government & municipal grants",
+        "Private philanthropy & endowments",
+        "Ticket sales & memberships",
+        "Corporate sponsorship",
+        "Retail, licensing & venue hire"
+      ],
+      "series": [
+        {
+          "label": "Western Europe",
+          "data": [54, 9, 21, 7, 9]
+        },
+        {
+          "label": "North America",
+          "data": [18, 38, 24, 11, 9]
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Western European museums relied primarily on government grants for over half their income, whereas North American museums depended chiefly on private philanthropy and endowments, while earned ticket and retail shares were closely comparable across both regions.",
+      "Government & municipal grants provided 54% of museum revenue in Western Europe—exactly triple North America's 18% share.",
+      "Conversely, private philanthropy & endowments generated 38% of North American museum budgets, more than four times Western Europe's 9%.",
+      "Self-generated commercial streams showed minimal regional divergence: ticket sales & memberships stood at 21% in Western Europe versus 24% in North America, corporate sponsorship was 7% vs 11%, and retail/venue hire was identical at 9%."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  }
+]

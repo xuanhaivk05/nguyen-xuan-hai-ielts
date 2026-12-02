@@ -1,0 +1,273 @@
+[
+  {
+    "id": "t1-line-01",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Grid-Scale Energy Storage Capacity by Technology (2016–2026)",
+    "prompt": "The line graph below shows the installed utility-scale energy storage capacity (in gigawatt-hours) across four storage technologies in a European power network between 2016 and 2026.",
+    "visual": {
+      "kind": "line",
+      "title": "Installed Utility-Scale Energy Storage Capacity (2016–2026)",
+      "subtitle": "Measured at year-end across four grid-balancing technologies",
+      "unit": "GWh",
+      "labels": ["2016", "2018", "2020", "2022", "2024", "2026"],
+      "series": [
+        {
+          "label": "Lithium-iron battery banks",
+          "data": [1.4, 3.2, 7.8, 16.5, 29.0, 42.6],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Pumped hydro reservoirs",
+          "data": [24.0, 24.5, 25.1, 25.8, 26.4, 27.0],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Compressed air caverns",
+          "data": [1.1, 1.5, 2.3, 4.0, 6.8, 10.4],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        },
+        {
+          "label": "Thermal molten-salt tanks",
+          "data": [3.6, 4.4, 5.2, 5.9, 6.1, 6.3],
+          "pattern": "dots",
+          "dashStyle": "dash_dot"
+        }
+      ],
+      "footnote": "Figures for 2026 reflect commissioned grid assets as of Q4."
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Lithium-iron battery storage grew exponentially from a minor contributor in 2016 to overtake pumped hydro around 2023–2024 and become the dominant technology by 2026, while the other three technologies rose modestly.",
+      "Lithium-iron battery banks surged thirtyfold from 1.4 GWh in 2016 to 42.6 GWh in 2026, crossing above pumped hydro between 2022 (16.5 GWh) and 2024 (29.0 GWh vs 26.4 GWh).",
+      "Pumped hydro started overwhelmingly highest at 24.0 GWh in 2016 but experienced slow, steady growth of only 3.0 GWh over the decade to reach 27.0 GWh.",
+      "Compressed air caverns overtook thermal molten-salt tanks in 2024 (6.8 GWh vs 6.1 GWh), finishing at 10.4 GWh compared with 6.3 GWh for thermal storage."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-02",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Weekday Commuter Mode Share in a Nordic Metropolitan Area (2015–2025)",
+    "prompt": "The graph below illustrates the percentage of employed adults using four primary weekday commuting arrangements in a Nordic metropolitan region from 2015 to 2025.",
+    "visual": {
+      "kind": "line",
+      "title": "Primary Weekday Commuting Arrangements (2015–2025)",
+      "subtitle": "Share of employed residents aged 20–64",
+      "unit": "% of workers",
+      "labels": ["2015", "2017", "2019", "2021", "2023", "2025"],
+      "series": [
+        {
+          "label": "Private petrol/diesel car",
+          "data": [46, 43, 39, 28, 25, 21],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Metro and suburban rail",
+          "data": [31, 33, 35, 22, 34, 38],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Remote or home-based work",
+          "data": [8, 9, 11, 36, 24, 23],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        },
+        {
+          "label": "Cycle and e-bike network",
+          "data": [15, 15, 15, 14, 17, 18],
+          "pattern": "dots",
+          "dashStyle": "dash_dot"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Private internal-combustion car commuting declined steadily across the entire period, whereas metro/rail recovered from a sharp 2021 dip to become the leading mode by 2025 and remote working settled well above pre-2021 levels.",
+      "In 2021, remote work spiked dramatically from 11% (2019) to 36%, temporarily surpassing both car (28%) and rail (22%), before stabilising at 23–24% in 2023–2025.",
+      "Private petrol/diesel car usage more than halved from 46% in 2015 to 21% in 2025, falling below remote work in 2025 (21% vs 23%).",
+      "Cycling and e-bikes remained the most stable mode throughout, hovering at 14–15% until 2021 before edging up to 18% in 2025."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-03",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Freshwater Supply Sources in an Arid Coastal City (2014–2024)",
+    "prompt": "The line graph compares the annual volume of municipal water supplied from three different sources in an arid coastal city between 2014 and 2024.",
+    "visual": {
+      "kind": "line",
+      "title": "Municipal Freshwater Supply by Source (2014–2024)",
+      "subtitle": "Annual delivered volume in million cubic metres",
+      "unit": "million m³",
+      "labels": ["2014", "2016", "2018", "2020", "2022", "2024"],
+      "series": [
+        {
+          "label": "Groundwater aquifers",
+          "data": [142, 134, 118, 96, 78, 62],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Reverse-osmosis desalination",
+          "data": [48, 64, 88, 115, 139, 158],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Purified recycled wastewater",
+          "data": [19, 25, 34, 49, 66, 81],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Reliance on natural groundwater aquifers fell markedly over the decade, whereas reverse-osmosis desalination and purified recycled wastewater both expanded substantially, increasing total municipal supply overall.",
+      "Groundwater extraction dropped by more than half from 142 million m³ in 2014 to 62 million m³ in 2024.",
+      "Desalination more than tripled from 48 million m³ to 158 million m³, overtaking groundwater between 2018 (88 vs 118) and 2020 (115 vs 96).",
+      "Purified recycled wastewater quadrupled from 19 million m³ in 2014 to 81 million m³ in 2024, surpassing groundwater between 2022 and 2024."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-04",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "International Postgraduate Enrolment by Field in Canada (2010–2025)",
+    "prompt": "The line graph below shows the number of international postgraduate students enrolled in four academic disciplines in Canadian universities between 2010 and 2025.",
+    "visual": {
+      "kind": "line",
+      "title": "International Postgraduate Enrolment by Discipline (2010–2025)",
+      "subtitle": "Full-time master's and doctoral candidates across public universities",
+      "unit": "thousand students",
+      "labels": ["2010", "2013", "2016", "2019", "2022", "2025"],
+      "series": [
+        {
+          "label": "Data Science & Computing",
+          "data": [11.2, 15.8, 24.5, 38.0, 51.4, 64.2],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Business & Finance",
+          "data": [28.4, 31.0, 34.6, 39.2, 41.0, 39.8],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Public Health & Nursing",
+          "data": [7.5, 8.9, 10.4, 12.6, 19.8, 24.5],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        },
+        {
+          "label": "Mechanical Engineering",
+          "data": [18.0, 19.6, 21.2, 22.0, 21.4, 21.8],
+          "pattern": "dots",
+          "dashStyle": "dash_dot"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Enrolment climbed substantially in Data Science & Computing and Public Health & Nursing over the 15-year period, whereas Business & Finance plateaued after 2019 and Mechanical Engineering remained largely flat.",
+      "Data Science & Computing expanded nearly sixfold from 11.2 thousand in 2010 to 64.2 thousand in 2025, overtaking Mechanical Engineering by 2016 (24.5k vs 21.2k) and surpassing Business & Finance between 2019 (38.0k vs 39.2k) and 2022 (51.4k vs 41.0k).",
+      "Business & Finance led from 2010 (28.4k) to 2019 (39.2k), peaked at 41.0k in 2022, and edged down slightly to 39.8k in 2025.",
+      "Public Health & Nursing more than tripled from 7.5k to 24.5k, overtaking Mechanical Engineering (21.8k) between 2022 and 2025."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-05",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Industrial Steel Production Intensity by Furnace Route (2005–2025)",
+    "prompt": "The line graph illustrates the average carbon dioxide emissions per tonne of crude steel produced via three industrial furnace technologies between 2005 and 2025.",
+    "visual": {
+      "kind": "line",
+      "title": "CO₂ Emission Intensity of Steelmaking Routes (2005–2025)",
+      "subtitle": "Tonnes of CO₂ emitted per tonne of crude steel cast",
+      "unit": "t CO₂ / tonne steel",
+      "labels": ["2005", "2010", "2015", "2020", "2025"],
+      "series": [
+        {
+          "label": "Coal blast furnace",
+          "data": [2.28, 2.21, 2.14, 2.06, 1.98],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Natural-gas direct reduction",
+          "data": [1.38, 1.31, 1.22, 1.11, 0.96],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Scrap electric-arc furnace",
+          "data": [0.74, 0.65, 0.52, 0.39, 0.28],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Carbon emission intensity declined steadily across all three steelmaking methods from 2005 to 2025, while their relative ranking remained unchanged throughout, with coal blast furnaces far exceeding gas reduction and electric-arc recycling.",
+      "Coal blast furnaces remained the most carbon-intensive route by a wide margin, edging down by only 0.30 tonnes from 2.28 to 1.98 t CO₂ per tonne of steel.",
+      "Scrap electric-arc furnaces achieved the steepest proportional reduction (over 60%), dropping from 0.74 to 0.28 t CO₂/tonne.",
+      "Natural-gas direct reduction occupied the middle tier throughout, falling gradually from 1.38 t CO₂ in 2005 to just below 1.0 (0.96 t CO₂) in 2025."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  },
+  {
+    "id": "t1-line-06",
+    "type": "line_graph",
+    "questionType": "academic_report",
+    "title": "Public Library Borrowing Formats in New Zealand (2012–2026)",
+    "prompt": "The graph below shows the annual number of items borrowed per registered library member across four media formats in New Zealand from 2012 to 2026.",
+    "visual": {
+      "kind": "line",
+      "title": "Annual Public Library Loans per Member by Format (2012–2026)",
+      "subtitle": "National municipal library consortium statistics",
+      "unit": "loans / member",
+      "labels": ["2012", "2014", "2016", "2018", "2020", "2022", "2024", "2026"],
+      "series": [
+        {
+          "label": "Printed adult & children's books",
+          "data": [18.4, 17.6, 16.8, 16.2, 11.5, 14.8, 15.1, 15.0],
+          "pattern": "solid_black",
+          "dashStyle": "solid"
+        },
+        {
+          "label": "Digital e-books",
+          "data": [1.8, 3.1, 4.7, 6.5, 12.2, 11.4, 12.6, 13.8],
+          "pattern": "solid_mid_grey",
+          "dashStyle": "dashed"
+        },
+        {
+          "label": "Downloadable audiobooks",
+          "data": [0.6, 1.1, 2.0, 3.4, 5.8, 7.9, 9.6, 11.2],
+          "pattern": "diagonal_hatch",
+          "dashStyle": "dotted"
+        },
+        {
+          "label": "CDs, DVDs & physical media",
+          "data": [6.4, 5.3, 4.1, 3.0, 1.4, 1.1, 0.8, 0.5],
+          "pattern": "dots",
+          "dashStyle": "dash_dot"
+        }
+      ]
+    },
+    "hiddenExaminerNotes": [
+      "Overview: Printed books remained the most borrowed library format overall despite a temporary 2020 dip, while e-books and downloadable audiobooks expanded dramatically and physical CDs/DVDs almost vanished.",
+      "In 2020, printed book loans dropped sharply from 16.2 (2018) to 11.5 per member, allowing digital e-books (surging to 12.2) to briefly overtake print before print rebounded to ~15.0 in 2022–2026.",
+      "Downloadable audiobooks grew continuously every period—nearly twentyfold from 0.6 in 2012 to 11.2 in 2026—overtaking physical CDs/DVDs between 2016 and 2018.",
+      "Physical CDs and DVDs fell uninterruptedly from 6.4 loans per member in 2012 to a negligible 0.5 in 2026."
+    ],
+    "sourceNote": "Exam-style, original wording"
+  }
+]
