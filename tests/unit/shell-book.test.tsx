@@ -184,4 +184,38 @@ describe('Stream A — Studio Shell, 3D Hero & Spine-Hinged Practice Book', () =
     expect(window.location.hash).toBe('#task2');
     expect(screen.queryByTestId('book-turning-leaf')).not.toBeInTheDocument();
   });
+
+  it('renders symmetric 2-box BilingualTranslator on PracticeBook left leaf and translates active prompt', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          translatedText: 'Biểu đồ đường dưới đây minh họa sản lượng điện tái tạo.',
+          engine: 'offline',
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+
+    render(<PracticeBook />);
+
+    expect(screen.getAllByTestId('bilingual-translator').length).toBeGreaterThan(0);
+
+    // Swap direction toggle works
+    const swapBtns = screen.getAllByTestId('translator-swap-btn');
+    fireEvent.click(swapBtns[0]!);
+    expect(screen.getAllByTestId('translator-source-lang')[0]).toHaveTextContent('English');
+
+    // Clicking "Dịch đề sang Tiếng Việt" populates the active prompt and translates it
+    fireEvent.click(screen.getByTestId('workspace-translate-prompt-btn'));
+
+    expect(fetchSpy).toHaveBeenCalledWith(
+      '/api/translate',
+      expect.objectContaining({ method: 'POST' }),
+    );
+    expect(
+      await screen.findAllByText('Biểu đồ đường dưới đây minh họa sản lượng điện tái tạo.'),
+    ).not.toHaveLength(0);
+
+    fetchSpy.mockRestore();
+  });
 });

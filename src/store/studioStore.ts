@@ -10,12 +10,16 @@ export interface StudioState {
   refreshToken: number;
   inspectedAttempt: SavedAttempt | null;
   pinnedLabBrief: PinnedLabBrief | null;
+  activePromptText: string;
+  translatePromptNonce: number;
   setActiveModule: (module: ActiveModuleId) => void;
   requestModuleFlip: (target: ActiveModuleId) => void;
   setCompletedPromptIds: (ids: string[]) => void;
   recordCompletedAttempt: (attempt: SavedAttempt) => void;
   setInspectedAttempt: (attempt: SavedAttempt | null) => void;
   setPinnedLabBrief: (brief: PinnedLabBrief | null) => void;
+  setActivePromptText: (text: string) => void;
+  requestPromptTranslation: (text?: string) => void;
   openTask2FromLab: (brief: PinnedLabBrief, reducedMotion?: boolean) => void;
   resetStudioStore: () => void;
 }
@@ -70,6 +74,8 @@ export const useStudioStore = create<StudioState>((set) => ({
   refreshToken: 0,
   inspectedAttempt: null,
   pinnedLabBrief: null,
+  activePromptText: '',
+  translatePromptNonce: 0,
 
   setActiveModule: (module) =>
     set({
@@ -107,6 +113,17 @@ export const useStudioStore = create<StudioState>((set) => ({
       pinnedLabBrief: brief,
     }),
 
+  setActivePromptText: (text) =>
+    set({
+      activePromptText: text,
+    }),
+
+  requestPromptTranslation: (text) =>
+    set((state) => ({
+      activePromptText: text ?? state.activePromptText,
+      translatePromptNonce: state.translatePromptNonce + 1,
+    })),
+
   openTask2FromLab: (brief, reducedMotion = false) => {
     set((state) => ({
       pinnedLabBrief: brief,
@@ -128,5 +145,7 @@ export const useStudioStore = create<StudioState>((set) => ({
       refreshToken: 0,
       inspectedAttempt: null,
       pinnedLabBrief: null,
+      activePromptText: '',
+      translatePromptNonce: 0,
     }),
 }));

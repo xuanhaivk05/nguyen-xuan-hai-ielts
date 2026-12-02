@@ -16,6 +16,7 @@ import { FeedbackPanel } from '@/features/feedback/FeedbackPanel';
 import { getCompletedPromptIds, saveAttempt } from '@/lib/storage/attempts-store';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
 import { parseModuleFromHash, syncUrlModuleHash, useStudioStore } from '@/store/studioStore';
+import { BilingualTranslator } from './BilingualTranslator';
 import { BOOK_BRIEFINGS } from './bookBriefingData';
 
 const FLIP_EASE: [number, number, number, number] = [0.65, 0, 0.35, 1];
@@ -412,76 +413,81 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
             {/* Desktop Center Spine Crease & Hairline (>= 768px) */}
             <div
               aria-hidden="true"
-              className="book-spine-crease pointer-events-none absolute inset-y-0 left-[38%] z-20 hidden w-12 -translate-x-1/2 md:block"
+              className="book-spine-crease pointer-events-none absolute inset-y-0 left-[36%] z-20 hidden w-12 -translate-x-1/2 md:block"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-[38%] z-20 hidden w-px bg-[#E8E8E8] md:block"
+              className="pointer-events-none absolute inset-y-0 left-[36%] z-20 hidden w-px bg-[#E8E8E8] md:block"
             />
 
             {/* Two-Leaf Open Spread on Desktop (>= 768px) / Single-Page Card on Mobile (< 768px) */}
             <div
               key={prefersReducedMotion ? `fade-${activeModule}-${fadePulseKey}` : 'spread'}
-              className={`relative grid grid-cols-1 md:grid-cols-[38%_62%] ${
+              className={`relative grid grid-cols-1 md:grid-cols-[36%_64%] ${
                 prefersReducedMotion
                   ? 'animate-[fadeIn_200ms_ease-out] transition-opacity duration-200'
                   : ''
               }`}
             >
-              {/* LEFT LEAF: Editorial Module Overview & Briefing (Desktop >= 768px) */}
+              {/* LEFT LEAF: Module Header + Symmetric Parallel Translator + Compact Rubric Reminders */}
               <aside
-                aria-label={`${briefing.title} briefing`}
-                className="hidden flex-col justify-between bg-[#FCFCFC] p-7 md:flex lg:p-10"
+                aria-label={`${briefing.title} briefing and bilingual translator`}
+                className="hidden flex-col justify-between bg-[#FCFCFC] p-6 md:flex lg:p-8"
               >
-                <div className="md:sticky md:top-8 space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="eyebrow-label">{briefing.moduleCode}</span>
-                    <span className="rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-3 py-1 text-[11px] font-semibold text-[#0A0A0A]">
-                      {briefing.timingAndWordsPill}
-                    </span>
-                  </div>
+                <div className="md:sticky md:top-6 space-y-5">
+                  {/* Compact Module Briefing Header */}
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="eyebrow-label">{briefing.moduleCode}</span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-full border border-[#EEEEEE] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium text-[#6B6B6B]">
+                          {briefing.weightPill}
+                        </span>
+                        <span className="rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A0A0A]">
+                          {briefing.timingAndWordsPill}
+                        </span>
+                      </div>
+                    </div>
 
-                  <div className="space-y-3">
-                    <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] lg:text-[40px] lg:leading-[1.04]">
+                    <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] lg:text-[32px] lg:leading-[1.06]">
                       {briefing.title}
                     </h2>
-                    <p className="text-[15px] leading-relaxed text-[#0A0A0A]/70">
+                    <p className="text-[13.5px] leading-relaxed text-[#0A0A0A]/70">
                       {briefing.summary}
                     </p>
-                    <div className="pt-1">
-                      <span className="inline-flex items-center rounded-full border border-[#EEEEEE] bg-[#FFFFFF] px-3 py-1 text-[11px] font-medium text-[#6B6B6B]">
-                        {briefing.weightPill}
-                      </span>
-                    </div>
                   </div>
 
-                  {/* 3 Staggered Monochrome Editorial Guidance Cards */}
-                  <div className="space-y-3 pt-2">
-                    {briefing.guidanceCards.map((card, idx) => (
-                      <div
-                        key={`${briefing.id}-${card.index}`}
-                        style={{
-                          transitionDelay: prefersReducedMotion ? '0ms' : `${idx * 55}ms`,
-                        }}
-                        className="rounded-[24px] border border-[#EEEEEE] bg-[#FFFFFF] p-4 transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] lg:p-5"
+                  {/* Balanced 2-Box Top/Bottom Parallel Translator (VI <-> EN) */}
+                  <BilingualTranslator />
+
+                  {/* Collapsible Examiner Rubric Reminders so Left Leaf stays clean & balanced */}
+                  <details className="group rounded-[20px] border border-[#EEEEEE] bg-[#FFFFFF] px-4 py-3">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold tracking-tight text-[#0A0A0A]">
+                      <span>Examiner Rubric Reminders ({briefing.guidanceCards.length})</span>
+                      <span
+                        aria-hidden="true"
+                        className="text-[11px] font-semibold text-[#6B6B6B] transition-transform duration-300 group-open:rotate-180"
                       >
-                        <div className="flex items-baseline justify-between gap-2">
-                          <h3 className="text-sm font-bold tracking-tight text-[#0A0A0A]">
-                            {card.title}
-                          </h3>
-                          <span className="text-[11px] font-semibold tracking-[0.12em] text-[#6B6B6B]">
-                            {card.index}
-                          </span>
+                        ▾
+                      </span>
+                    </summary>
+                    <div className="mt-3 space-y-2.5 border-t border-[#F1F1F1] pt-3">
+                      {briefing.guidanceCards.map((card) => (
+                        <div key={`${briefing.id}-${card.index}`} className="text-xs">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="font-bold text-[#0A0A0A]">{card.title}</span>
+                            <span className="text-[10px] font-semibold tracking-[0.1em] text-[#6B6B6B]">
+                              {card.index}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 leading-relaxed text-[#0A0A0A]/70">{card.body}</p>
                         </div>
-                        <p className="mt-1.5 text-[13px] leading-relaxed text-[#0A0A0A]/70">
-                          {card.body}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  </details>
 
                   {/* Quick-Switch Hint */}
-                  <div className="flex items-center justify-between border-t border-[#EEEEEE] pt-4 text-xs text-[#6B6B6B]">
+                  <div className="flex items-center justify-between border-t border-[#EEEEEE] pt-3.5 text-xs text-[#6B6B6B]">
                     <span>Press ← / → or drag page corner to flip</span>
                     <span className="font-semibold text-[#0A0A0A]">
                       {activeModule === 'task1' ? '01 / 02' : '02 / 02'}
@@ -490,20 +496,25 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
                 </div>
               </aside>
 
-              {/* MOBILE COMPACT BRIEFING HEADER (< 768px) */}
-              <div className="border-b border-[#EEEEEE] bg-[#FCFCFC] p-5 md:hidden">
+              {/* MOBILE COMPACT BRIEFING + COLLAPSIBLE TRANSLATOR (< 768px) */}
+              <div className="space-y-3 border-b border-[#EEEEEE] bg-[#FCFCFC] p-5 md:hidden">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="eyebrow-label">{briefing.moduleCode}</span>
                   <span className="rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A0A0A]">
                     {briefing.timingAndWordsPill}
                   </span>
                 </div>
-                <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">
+                <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">
                   {briefing.title}
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#0A0A0A]/70">
-                  {briefing.summary}
-                </p>
+                <details className="rounded-2xl border border-[#E6E6E6] bg-white p-3">
+                  <summary className="cursor-pointer list-none text-xs font-bold text-[#0A0A0A]">
+                    ⇅ Mở trợ lý dịch song song Việt ↔ Anh
+                  </summary>
+                  <div className="mt-3">
+                    <BilingualTranslator />
+                  </div>
+                </details>
               </div>
 
               {/* RIGHT LEAF (or Full Mobile Sheet): Active Practice Workspace */}
@@ -562,7 +573,7 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
                       setTurnState((prev) => (prev?.key === turnState.key ? null : prev));
                     }}
                     style={{ transformOrigin: 'left center' }}
-                    className="preserve-3d absolute inset-y-0 left-0 w-full md:left-[38%] md:w-[62%]"
+                    className="preserve-3d absolute inset-y-0 left-0 w-full md:left-[36%] md:w-[64%]"
                   >
                     {/* Front Face of Turning Sheet */}
                     <div className="backface-hidden absolute inset-0 flex flex-col justify-between border-l border-[#E5E5E5] bg-[#FFFFFF] p-8 shadow-[-18px_0_38px_rgba(10,10,10,0.08)]">
@@ -615,7 +626,7 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
                   transformOrigin: 'left center',
                   transform: `rotateY(${dragPreviewDeg}deg)`,
                 }}
-                className="preserve-3d pointer-events-none absolute inset-y-0 left-0 z-30 w-full border-l border-[#E0E0E0] bg-[linear-gradient(110deg,#FFFFFF_40%,#F3F3F3_78%,#E6E6E6_100%)] opacity-90 shadow-[-12px_0_28px_rgba(10,10,10,0.1)] md:left-[38%] md:w-[62%]"
+                className="preserve-3d pointer-events-none absolute inset-y-0 left-0 z-30 w-full border-l border-[#E0E0E0] bg-[linear-gradient(110deg,#FFFFFF_40%,#F3F3F3_78%,#E6E6E6_100%)] opacity-90 shadow-[-12px_0_28px_rgba(10,10,10,0.1)] md:left-[36%] md:w-[64%]"
               />
             )}
 

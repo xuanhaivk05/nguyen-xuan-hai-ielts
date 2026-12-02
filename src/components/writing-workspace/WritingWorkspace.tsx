@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { DRAFT_STORAGE_PREFIX, markPromptCompleted } from '@/lib/prompts/catalog';
+import { useStudioStore } from '@/store/studioStore';
 import {
   countParagraphs,
   countWords,
@@ -147,6 +148,12 @@ export function WritingWorkspace({
 }: WritingWorkspaceProps) {
   const selectId = useId();
   const textareaId = useId();
+  const setActivePromptText = useStudioStore((s) => s.setActivePromptText);
+  const requestPromptTranslation = useStudioStore((s) => s.requestPromptTranslation);
+
+  useEffect(() => {
+    setActivePromptText(promptText);
+  }, [promptText, setActivePromptText]);
 
   const [activePromptId, setActivePromptId] = useState<string>(promptId);
   const [essay, setEssay] = useState<string>(() => readDraftForPrompt(promptId)?.essay ?? '');
@@ -371,23 +378,28 @@ export function WritingWorkspace({
 
   const activeFeedback =
     gradedSnapshot && gradedSnapshot.promptId === promptId ? gradedSnapshot : null;
-  const isWideProcessFigure = visualData?.kind === 'process';
 
   return (
     <div data-testid={`writing-workspace-${task}`} className="space-y-5">
       {navigatorSlot && <div>{navigatorSlot}</div>}
 
-      {/* Full-width booklet figure showcase for 1200x800 ProcessSpec diagrams (>=12px legibility at 1440px) */}
-      {isWideProcessFigure && visualSlot && <div className="w-full">{visualSlot}</div>}
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* LEFT PANE: Prompt Brief + Task 1 Visual (or Pinned Idea Lab Brief) */}
-        <div className={`space-y-4 ${isWideProcessFigure ? 'lg:col-span-5' : 'lg:col-span-6'}`}>
-          <div className="rounded-2xl border border-[#EDEDED] bg-[#F6F6F6]/75 p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-semibold tracking-tight text-white">
-                {topicOrTypeLabel}
-              </span>
+      {/* TOP SECTION: Full-Width Prompt Brief + Visual + Pinned Idea Lab Brief */}
+      <div className="space-y-4">
+        <div className="rounded-[24px] border border-[#EDEDED] bg-[#F6F6F6]/75 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-semibold tracking-tight text-white">
+              {topicOrTypeLabel}
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-testid="workspace-translate-prompt-btn"
+                onClick={() => requestPromptTranslation(promptText)}
+                className="inline-flex items-center gap-1 rounded-full border border-[#E2E2E2] bg-white px-3 py-1 text-[11px] font-semibold text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+              >
+                <span aria-hidden="true">⇅</span>
+                <span>Dịch đề sang Tiếng Việt</span>
+              </button>
               <span
                 data-testid="prompt-source-note"
                 className="inline-flex items-center rounded-full border border-[#EDEDED] bg-white px-3 py-1 text-[11px] font-medium text-[#6B6B6B]"
@@ -395,227 +407,225 @@ export function WritingWorkspace({
                 {sourceNote}
               </span>
             </div>
-
-            {promptTitle && (
-              <h3 className="mt-3 text-base font-bold tracking-tight text-[#0A0A0A]">
-                {promptTitle}
-              </h3>
-            )}
-
-            <p
-              data-testid="active-prompt-text"
-              className="mt-3 text-sm leading-relaxed text-[#0A0A0A]"
-            >
-              {promptText}
-            </p>
-
-            <div className="mt-4 border-t border-[#EDEDED] pt-3 text-xs leading-relaxed text-[#6B6B6B]">
-              <p className="font-semibold text-[#0A0A0A]">{officialInstruction}</p>
-              <p className="mt-1">Write at least {minWords} words.</p>
-            </div>
           </div>
 
-          {!isWideProcessFigure && visualSlot && <div className="w-full">{visualSlot}</div>}
-          {pinnedContextSlot && <div>{pinnedContextSlot}</div>}
+          {promptTitle && (
+            <h3 className="mt-3 text-lg font-bold tracking-tight text-[#0A0A0A]">{promptTitle}</h3>
+          )}
+
+          <p
+            data-testid="active-prompt-text"
+            className="mt-2.5 text-[15px] leading-relaxed text-[#0A0A0A]"
+          >
+            {promptText}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6E6E6] pt-3 text-xs leading-relaxed text-[#6B6B6B]">
+            <p className="font-semibold text-[#0A0A0A]">{officialInstruction}</p>
+            <p className="font-medium text-[#6B6B6B]">Minimum {minWords} words</p>
+          </div>
         </div>
 
-        {/* RIGHT PANE: Writing Studio Editor */}
-        <div
-          className={`flex flex-col rounded-2xl border border-[#EDEDED] bg-white p-5 ${
-            isWideProcessFigure ? 'lg:col-span-7' : 'lg:col-span-6'
-          }`}
-        >
-          {/* Top Utility Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDEDED] pb-3.5">
-            {/* Target Band Selector */}
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor={selectId}
-                className="text-xs font-semibold tracking-tight text-[#6B6B6B]"
-              >
-                Target Band
-              </label>
-              <select
-                id={selectId}
-                data-testid="target-band-select"
-                value={targetBand.toFixed(1)}
-                onChange={handleTargetBandChange}
-                disabled={isGrading}
-                className="rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1.5 text-xs font-bold tabular-nums text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none disabled:opacity-50"
-              >
-                {TARGET_BANDS.map((band) => (
-                  <option key={band} value={band.toFixed(1)}>
-                    Band {band.toFixed(1)}
-                  </option>
-                ))}
-              </select>
-            </div>
+        {visualSlot && <div className="w-full">{visualSlot}</div>}
+        {pinnedContextSlot && <div className="w-full">{pinnedContextSlot}</div>}
+      </div>
 
-            {/* Optional Exam Countdown Timer */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {!timerEnabled ? (
+      {/* BOTTOM SECTION: Spacious Full-Width Writing Studio Editor */}
+      <div className="flex flex-col rounded-[24px] border border-[#EDEDED] bg-white p-5 sm:p-6">
+        {/* Top Utility Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDEDED] pb-3.5">
+          {/* Target Band Selector */}
+          <div className="flex items-center gap-2.5">
+            <span className="text-xs font-extrabold tracking-tight text-[#0A0A0A]">
+              Your Response
+            </span>
+            <span className="text-[#E0E0E0]">|</span>
+            <label
+              htmlFor={selectId}
+              className="text-xs font-semibold tracking-tight text-[#6B6B6B]"
+            >
+              Target Band
+            </label>
+            <select
+              id={selectId}
+              data-testid="target-band-select"
+              value={targetBand.toFixed(1)}
+              onChange={handleTargetBandChange}
+              disabled={isGrading}
+              className="rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1.5 text-xs font-bold tabular-nums text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none disabled:opacity-50"
+            >
+              {TARGET_BANDS.map((band) => (
+                <option key={band} value={band.toFixed(1)}>
+                  Band {band.toFixed(1)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Optional Exam Countdown Timer */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {!timerEnabled ? (
+              <button
+                type="button"
+                data-testid="timer-toggle-button"
+                onClick={handleToggleTimer}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+              >
+                <span>⏱</span>
+                <span>{defaultTimerMinutes}m Timer</span>
+              </button>
+            ) : (
+              <div
+                data-testid="timer-active-bar"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-[#F6F6F6] px-2.5 py-1 text-xs tabular-nums text-[#0A0A0A]"
+              >
+                <span
+                  data-testid="timer-readout"
+                  className={`px-1 font-bold ${secondsLeft === 0 ? 'underline' : ''}`}
+                >
+                  {formatSeconds(secondsLeft)}
+                </span>
                 <button
                   type="button"
-                  data-testid="timer-toggle-button"
-                  onClick={handleToggleTimer}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+                  onClick={() => setTimerRunning((r) => !r)}
+                  className="rounded-full bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-semibold text-white"
                 >
-                  <span>⏱</span>
-                  <span>{defaultTimerMinutes}m Timer</span>
+                  {timerRunning ? 'Pause' : 'Resume'}
                 </button>
-              ) : (
-                <div
-                  data-testid="timer-active-bar"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-[#F6F6F6] px-2.5 py-1 text-xs tabular-nums text-[#0A0A0A]"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTimerRunning(false);
+                    setSecondsLeft(initialSeconds);
+                  }}
+                  className="rounded-full px-1.5 py-0.5 text-[11px] font-medium text-[#6B6B6B] hover:text-[#0A0A0A]"
                 >
-                  <span
-                    data-testid="timer-readout"
-                    className={`px-1 font-bold ${secondsLeft === 0 ? 'underline' : ''}`}
-                  >
-                    {formatSeconds(secondsLeft)}
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  aria-label="Hide timer"
+                  onClick={handleToggleTimer}
+                  className="px-1 text-[11px] font-bold text-[#6B6B6B] hover:text-[#0A0A0A]"
+                >
+                  ✕
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Full-Width Large Essay Textarea */}
+        <div className="mt-4 flex-1">
+          <label htmlFor={textareaId} className="sr-only">
+            {task === 'task1' ? 'IELTS Writing Task 1 response' : 'IELTS Writing Task 2 essay'}
+          </label>
+          <textarea
+            id={textareaId}
+            data-testid="essay-textarea"
+            value={essay}
+            onChange={handleEssayChange}
+            disabled={isGrading}
+            rows={task === 'task1' ? 16 : 18}
+            placeholder={
+              task === 'task1'
+                ? 'Begin with a concise paraphrase of the prompt and a clear overview of the main trends or stages, followed by well-grouped detail paragraphs with accurate comparisons...'
+                : 'Introduce the topic and state a clear position, develop coherent body paragraphs with well-supported reasoning and relevant examples, and conclude decisively...'
+            }
+            className="min-h-[340px] w-full resize-y rounded-2xl border border-[#EDEDED] bg-[#FAFAFA] p-5 text-[15px] leading-7 text-[#0A0A0A] placeholder:text-[#6B6B6B]/70 focus:border-[#0A0A0A] focus:bg-white focus:outline-none disabled:opacity-60 sm:min-h-[400px]"
+          />
+        </div>
+
+        {/* Word & Paragraph Metrics + Progress Bar */}
+        <div className="mt-4 space-y-2.5 border-t border-[#EDEDED] pt-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-3 tabular-nums">
+              <span data-testid="word-count" className="font-bold text-[#0A0A0A]">
+                {wordCount} {wordCount === 1 ? 'word' : 'words'}
+              </span>
+              <span className="text-[#EDEDED]">|</span>
+              <span data-testid="paragraph-count" className="font-medium text-[#6B6B6B]">
+                {paragraphCount} {paragraphCount === 1 ? 'paragraph' : 'paragraphs'}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                  meetsMinimum ? 'bg-[#0A0A0A] text-white' : 'bg-[#F6F6F6] text-[#6B6B6B]'
+                }`}
+              >
+                {meetsMinimum
+                  ? `Meets ${minWords}-word minimum`
+                  : `${minWords - wordCount} more to ${minWords} min`}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 text-[11px] text-[#6B6B6B]">
+              {draftSavedAt && essay.trim().length > 0 && (
+                <>
+                  <span data-testid="draft-status" className="font-medium">
+                    Draft saved
                   </span>
                   <button
                     type="button"
-                    onClick={() => setTimerRunning((r) => !r)}
-                    className="rounded-full bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-semibold text-white"
+                    data-testid="clear-draft-button"
+                    onClick={handleClearDraft}
+                    disabled={isGrading}
+                    className="font-semibold text-[#0A0A0A] underline underline-offset-2 hover:opacity-75 disabled:opacity-40"
                   >
-                    {timerRunning ? 'Pause' : 'Resume'}
+                    Clear draft
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTimerRunning(false);
-                      setSecondsLeft(initialSeconds);
-                    }}
-                    className="rounded-full px-1.5 py-0.5 text-[11px] font-medium text-[#6B6B6B] hover:text-[#0A0A0A]"
-                  >
-                    Reset
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Hide timer"
-                    onClick={handleToggleTimer}
-                    className="px-1 text-[11px] font-bold text-[#6B6B6B] hover:text-[#0A0A0A]"
-                  >
-                    ✕
-                  </button>
-                </div>
+                </>
               )}
             </div>
           </div>
 
-          {/* Essay Textarea */}
-          <div className="mt-4 flex-1">
-            <label htmlFor={textareaId} className="sr-only">
-              {task === 'task1' ? 'IELTS Writing Task 1 response' : 'IELTS Writing Task 2 essay'}
-            </label>
-            <textarea
-              id={textareaId}
-              data-testid="essay-textarea"
-              value={essay}
-              onChange={handleEssayChange}
-              disabled={isGrading}
-              rows={task === 'task1' ? 14 : 16}
-              placeholder={
-                task === 'task1'
-                  ? 'Begin with a concise paraphrase of the prompt and a clear overview of the main trends or stages, followed by well-grouped detail paragraphs with accurate comparisons...'
-                  : 'Introduce the topic and state a clear position, develop coherent body paragraphs with well-supported reasoning and relevant examples, and conclude decisively...'
-              }
-              className="w-full resize-y rounded-xl border border-[#EDEDED] bg-[#FAFAFA] p-4 text-sm leading-relaxed text-[#0A0A0A] placeholder:text-[#6B6B6B]/70 focus:border-[#0A0A0A] focus:bg-white focus:outline-none disabled:opacity-60"
+          {/* Monochrome Word Minimum Progress Bar */}
+          <div
+            aria-hidden="true"
+            className="h-1.5 w-full overflow-hidden rounded-full bg-[#F6F6F6]"
+          >
+            <div
+              style={{ width: `${progressPct}%` }}
+              className="h-full rounded-full bg-[#0A0A0A] transition-all duration-200"
             />
           </div>
+        </div>
 
-          {/* Word & Paragraph Metrics + Progress Bar */}
-          <div className="mt-4 space-y-2.5 border-t border-[#EDEDED] pt-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex flex-wrap items-center gap-3 tabular-nums">
-                <span data-testid="word-count" className="font-bold text-[#0A0A0A]">
-                  {wordCount} {wordCount === 1 ? 'word' : 'words'}
-                </span>
-                <span className="text-[#EDEDED]">|</span>
-                <span data-testid="paragraph-count" className="font-medium text-[#6B6B6B]">
-                  {paragraphCount} {paragraphCount === 1 ? 'paragraph' : 'paragraphs'}
-                </span>
+        {/* Inline Error Alert */}
+        {gradeError && (
+          <div
+            role="alert"
+            data-testid="grade-error"
+            className="mt-4 rounded-xl border border-[#0A0A0A] bg-[#F6F6F6] px-4 py-3 text-xs font-medium text-[#0A0A0A]"
+          >
+            <span className="font-bold">Evaluation unavailable: </span>
+            <span>{gradeError}</span>
+          </div>
+        )}
+
+        {/* Primary Black Pill Submit CTA */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[11px] text-[#6B6B6B]">
+            Scored against official IELTS TA/TR, CC, LR &amp; GRA descriptors.
+          </p>
+          <button
+            type="button"
+            data-testid="grade-button"
+            onClick={handleGradeSubmit}
+            disabled={isGrading || essay.trim().length === 0}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-2.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {isGrading ? (
+              <>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                    meetsMinimum ? 'bg-[#0A0A0A] text-white' : 'bg-[#F6F6F6] text-[#6B6B6B]'
-                  }`}
-                >
-                  {meetsMinimum
-                    ? `Meets ${minWords}-word minimum`
-                    : `${minWords - wordCount} more to ${minWords} min`}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2.5 text-[11px] text-[#6B6B6B]">
-                {draftSavedAt && essay.trim().length > 0 && (
-                  <>
-                    <span data-testid="draft-status" className="font-medium">
-                      Draft saved
-                    </span>
-                    <button
-                      type="button"
-                      data-testid="clear-draft-button"
-                      onClick={handleClearDraft}
-                      disabled={isGrading}
-                      className="font-semibold text-[#0A0A0A] underline underline-offset-2 hover:opacity-75 disabled:opacity-40"
-                    >
-                      Clear draft
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* Monochrome Word Minimum Progress Bar */}
-            <div
-              aria-hidden="true"
-              className="h-1.5 w-full overflow-hidden rounded-full bg-[#F6F6F6]"
-            >
-              <div
-                style={{ width: `${progressPct}%` }}
-                className="h-full rounded-full bg-[#0A0A0A] transition-all duration-200"
-              />
-            </div>
-          </div>
-
-          {/* Inline Error Alert */}
-          {gradeError && (
-            <div
-              role="alert"
-              data-testid="grade-error"
-              className="mt-4 rounded-xl border border-[#0A0A0A] bg-[#F6F6F6] px-4 py-3 text-xs font-medium text-[#0A0A0A]"
-            >
-              <span className="font-bold">Evaluation unavailable: </span>
-              <span>{gradeError}</span>
-            </div>
-          )}
-
-          {/* Primary Black Pill Submit CTA */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[11px] text-[#6B6B6B]">
-              Scored against official IELTS TA/TR, CC, LR &amp; GRA descriptors.
-            </p>
-            <button
-              type="button"
-              data-testid="grade-button"
-              onClick={handleGradeSubmit}
-              disabled={isGrading || essay.trim().length === 0}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-2.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {isGrading ? (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/35 border-t-white"
-                  />
-                  <span>Examiner is evaluating your essay...</span>
-                </>
-              ) : (
-                <span>Grade with Gemini</span>
-              )}
-            </button>
-          </div>
+                  aria-hidden="true"
+                  className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/35 border-t-white"
+                />
+                <span>Examiner is evaluating your essay...</span>
+              </>
+            ) : (
+              <span>Grade with Gemini</span>
+            )}
+          </button>
         </div>
       </div>
 
