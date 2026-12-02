@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
+import { useStudioStore } from '@/store/studioStore';
 import {
   LAB_REFERENCE_DISCLAIMER,
   LAB_TARGET_BANDS,
@@ -117,6 +119,9 @@ export function ParagraphBuilder({
   onSaveResult,
   onWriteOwnVersion,
 }: ParagraphBuilderProps) {
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const t = UI_COPY[uiLocale];
+
   const [role, setRole] = useState<ParagraphRole>('body_1');
   const [position, setPosition] = useState<ParagraphPosition>('agree');
   const [targetBand, setTargetBand] = useState<number>(7.5);
@@ -237,11 +242,9 @@ export function ParagraphBuilder({
       <div>
         <p className="eyebrow-label">Step 03 · Reference Structure</p>
         <h3 className="mt-1 text-xl font-extrabold tracking-[-0.02em] text-[#0A0A0A]">
-          Paragraph Builder
+          {t.lab.paragraphBuilderTitle}
         </h3>
-        <p className="mt-0.5 text-xs text-[#6B6B6B]">
-          See how your chosen ideas translate into structured IELTS prose before writing your own.
-        </p>
+        <p className="mt-0.5 text-xs text-[#6B6B6B]">{t.lab.paragraphBuilderHint}</p>
       </div>
 
       {/* Role Pills */}
@@ -396,7 +399,7 @@ export function ParagraphBuilder({
           onClick={() => void runGenerate()}
           className="w-full rounded-full bg-[#0A0A0A] px-5 py-3 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {isLoading ? 'Creating reference paragraph...' : 'Create reference paragraph'}
+          {isLoading ? t.lab.creatingParagraph : t.lab.createParagraph}
         </button>
 
         <button
@@ -405,7 +408,7 @@ export function ParagraphBuilder({
           onClick={() => onWriteOwnVersion(position, targetBand)}
           className="w-full rounded-full border border-[#0A0A0A] bg-white px-5 py-2.5 text-xs font-bold tracking-tight text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
         >
-          Write my own version in Practice Book →
+          {t.lab.writeOwnVersion}
         </button>
       </div>
 

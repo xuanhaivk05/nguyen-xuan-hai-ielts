@@ -1,8 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
+import { useStudioStore } from '@/store/studioStore';
 import type { CollocationItem, IdeaItem, Task2QuestionType } from '@/types/contracts';
-import { TASK2_QUESTION_TYPE_LABELS } from '@/types/contracts';
 
 export interface IdeaDeckProps {
   ideas: readonly IdeaItem[];
@@ -18,41 +19,33 @@ export interface IdeaDeckProps {
 export function IdeaDeck({
   ideas,
   collocationsById,
-  questionType,
+  questionType: _questionType,
   selectedIdeaIds,
   onToggleIdea,
   onJumpToCollocation,
   onGenerateMore,
   isGeneratingMore,
 }: IdeaDeckProps) {
-  const [showAll, setShowAll] = useState(false);
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const t = UI_COPY[uiLocale];
+  const [showAll, setShowAll] = useState(true);
 
   const selectedSet = useMemo(() => new Set(selectedIdeaIds), [selectedIdeaIds]);
-
-  const visibleIdeas = useMemo(() => {
-    if (showAll) return ideas;
-    const filtered = ideas.filter((idea) => idea.questionTypes.includes(questionType));
-    return filtered.length > 0 ? filtered : ideas;
-  }, [ideas, questionType, showAll]);
-
+  const visibleIdeas = ideas;
   const atLimit = selectedIdeaIds.length >= 4;
 
   return (
-    <div data-testid="idea-deck" className="space-y-4">
+    <div data-testid="idea-deck" data-tour="lab-ideas" className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow-label">Step 02 · Argument Selection</p>
           <h3 className="mt-1 text-xl font-extrabold tracking-[-0.02em] text-[#0A0A0A]">
-            Idea Cards ({visibleIdeas.length}) ·{' '}
+            {t.lab.ideaCardsTitle} ({visibleIdeas.length}) ·{' '}
             <span className="font-semibold text-[#6B6B6B]">
-              {selectedIdeaIds.length}/4 selected
+              {selectedIdeaIds.length}/4 {t.lab.selectedSuffix}
             </span>
           </h3>
-          <p className="mt-0.5 text-xs text-[#6B6B6B]">
-            Showing ideas tailored for{' '}
-            <strong className="text-[#0A0A0A]">{TASK2_QUESTION_TYPE_LABELS[questionType]}</strong>.
-            Select up to 4 defensible arguments.
-          </p>
+          <p className="mt-0.5 text-xs text-[#6B6B6B]">{t.lab.ideaCardsHint}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -61,13 +54,9 @@ export function IdeaDeck({
             data-testid="lab-ideas-show-all"
             aria-pressed={showAll}
             onClick={() => setShowAll((s) => !s)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-              showAll
-                ? 'bg-[#0A0A0A] text-white'
-                : 'border border-[#EDEDED] bg-[#F6F6F6] text-[#0A0A0A] hover:border-[#0A0A0A]'
-            }`}
+            className="rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-xs font-semibold text-white"
           >
-            {showAll ? 'Showing all sides' : 'Show all'}
+            All sides ({visibleIdeas.length})
           </button>
 
           <button
@@ -75,9 +64,9 @@ export function IdeaDeck({
             data-testid="lab-more-ideas-btn"
             disabled={isGeneratingMore}
             onClick={onGenerateMore}
-            className="rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50"
+            className="rounded-full border border-[#0A0A0A] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white disabled:opacity-50"
           >
-            {isGeneratingMore ? 'Generating...' : '+ More ideas'}
+            {isGeneratingMore ? t.lab.generating : t.lab.moreIdeas}
           </button>
         </div>
       </div>
@@ -132,7 +121,7 @@ export function IdeaDeck({
                           : 'bg-[#0A0A0A] text-white hover:opacity-90'
                       }`}
                     >
-                      {isSelected ? 'Selected ✓' : 'Select idea'}
+                      {isSelected ? t.lab.selectedIdea : t.lab.selectIdea}
                     </button>
                   </div>
                 </div>
@@ -173,7 +162,7 @@ export function IdeaDeck({
                       isSelected ? 'text-white/60' : 'text-[#6B6B6B]'
                     }`}
                   >
-                    Linked collocations (click to inspect)
+                    {t.lab.linkedCollocationsLabel}
                   </p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {idea.linkedCollocationIds.map((colId) => {

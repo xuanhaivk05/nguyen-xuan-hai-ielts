@@ -7,6 +7,7 @@ import {
   type PracticeSetProgress,
 } from '@/components/writing-workspace/TaskNavigator';
 import { WritingWorkspace } from '@/components/writing-workspace/WritingWorkspace';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
 import {
   TASK2_PROMPTS,
   getTask2PromptsByTopic,
@@ -19,6 +20,7 @@ import {
   resolveTaskStatusMap,
   slugifyTopic,
 } from '@/lib/prompts/catalog';
+import { useStudioStore } from '@/store/studioStore';
 import {
   SOURCE_NOTE_LITERAL,
   TASK2_QUESTION_TYPE_LABELS,
@@ -104,6 +106,8 @@ export function Task2Module({
   onAttemptCompleted,
   renderFeedback,
 }: Task2ModuleProps) {
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const bookCopy = UI_COPY[uiLocale].book;
   const defaultTopic: Task2Topic = TASK2_TOPICS[0];
   const initialTopicPrompts = getTask2PromptsByTopic(defaultTopic);
 
@@ -318,7 +322,7 @@ export function Task2Module({
               className="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
             >
               <span aria-hidden="true">⇄</span>
-              <span>Random prompt in this topic</span>
+              <span>{bookCopy.randomInTopic}</span>
             </button>
 
             <button
@@ -328,7 +332,7 @@ export function Task2Module({
               className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90"
             >
               <span aria-hidden="true">✦</span>
-              <span>Surprise me</span>
+              <span>{bookCopy.surpriseMe}</span>
             </button>
           </div>
         </div>

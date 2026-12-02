@@ -1,4 +1,5 @@
 import { TopNav } from '@/components/nav/TopNav';
+import { GuidedTour } from '@/components/onboarding/GuidedTour';
 import { StudioHistorySection } from '@/components/ui/StudioHistorySection';
 import { PracticeBook } from '@/features/book/PracticeBook';
 import { HeroSection } from '@/features/hero/HeroSection';
@@ -7,6 +8,9 @@ import { IdeaLabSection } from '@/features/lab/IdeaLabSection';
 export default function HomePage() {
   return (
     <main className="mx-auto max-w-[1600px] overflow-x-clip rounded-[var(--shell-radius)] border border-[#E6E6E6] bg-[#FFFFFF] shadow-[0_12px_48px_-24px_rgba(10,10,10,0.08)]">
+      {/* Interactive Step-by-Step Onboarding Tour (Auto-shows on first visit + via Guide button) */}
+      <GuidedTour />
+
       {/* Minimal Framed Studio Navigation */}
       <TopNav />
 

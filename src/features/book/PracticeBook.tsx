@@ -14,6 +14,7 @@ import { Task1Module } from '@/features/task1/Task1Module';
 import { Task2Module } from '@/features/task2/Task2Module';
 import { FeedbackPanel } from '@/features/feedback/FeedbackPanel';
 import { getCompletedPromptIds, saveAttempt } from '@/lib/storage/attempts-store';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
 import { parseModuleFromHash, syncUrlModuleHash, useStudioStore } from '@/store/studioStore';
 import { BilingualTranslator } from './BilingualTranslator';
@@ -46,6 +47,8 @@ export interface PracticeBookProps {
 
 export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
   const activeModule = useStudioStore((s) => s.activeModule);
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const bookCopy = UI_COPY[uiLocale].book;
   const flipRequest = useStudioStore((s) => s.flipRequest);
   const completedPromptIds = useStudioStore((s) => s.completedPromptIds);
   const pinnedLabBrief = useStudioStore((s) => s.pinnedLabBrief);
@@ -356,18 +359,17 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
         {/* Book Top Header + Tactile Edge Bookmark Tabs */}
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4 px-1 sm:px-2">
           <div>
-            <p className="eyebrow-label">Practice Book · Open Spread</p>
+            <p className="eyebrow-label">{bookCopy.eyebrow}</p>
             <p className="mt-1 text-xs text-[#6B6B6B]">
-              Switch modules via bookmark tabs,{' '}
-              <kbd className="font-semibold text-[#0A0A0A]">←</kbd> /{' '}
-              <kbd className="font-semibold text-[#0A0A0A]">→</kbd> keys, or the bottom-right page
-              corner.
+              {bookCopy.switchHintPrefix} <kbd className="font-semibold text-[#0A0A0A]">←</kbd> /{' '}
+              <kbd className="font-semibold text-[#0A0A0A]">→</kbd> {bookCopy.switchHintSuffix}
             </p>
           </div>
 
           {/* Accessible Bookmark Tabs */}
           <div
             role="tablist"
+            data-tour="book-tabs"
             aria-label="Practice book modules"
             onKeyDown={handleTablistKeyDown}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E6] bg-[#EDEDED] p-1"
@@ -458,12 +460,16 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
                   </div>
 
                   {/* Balanced 2-Box Top/Bottom Parallel Translator (VI <-> EN) */}
-                  <BilingualTranslator />
+                  <div data-tour="bilingual-translator">
+                    <BilingualTranslator />
+                  </div>
 
                   {/* Collapsible Examiner Rubric Reminders so Left Leaf stays clean & balanced */}
                   <details className="group rounded-[20px] border border-[#EEEEEE] bg-[#FFFFFF] px-4 py-3">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold tracking-tight text-[#0A0A0A]">
-                      <span>Examiner Rubric Reminders ({briefing.guidanceCards.length})</span>
+                      <span>
+                        {bookCopy.rubricReminders} ({briefing.guidanceCards.length})
+                      </span>
                       <span
                         aria-hidden="true"
                         className="text-[11px] font-semibold text-[#6B6B6B] transition-transform duration-300 group-open:rotate-180"
@@ -488,7 +494,7 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
 
                   {/* Quick-Switch Hint */}
                   <div className="flex items-center justify-between border-t border-[#EEEEEE] pt-3.5 text-xs text-[#6B6B6B]">
-                    <span>Press ← / → or drag page corner to flip</span>
+                    <span>{bookCopy.flipHint}</span>
                     <span className="font-semibold text-[#0A0A0A]">
                       {activeModule === 'task1' ? '01 / 02' : '02 / 02'}
                     </span>
@@ -509,7 +515,7 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
                 </h2>
                 <details className="rounded-2xl border border-[#E6E6E6] bg-white p-3">
                   <summary className="cursor-pointer list-none text-xs font-bold text-[#0A0A0A]">
-                    ⇅ Mở trợ lý dịch song song Việt ↔ Anh
+                    {bookCopy.mobileTranslatorToggle}
                   </summary>
                   <div className="mt-3">
                     <BilingualTranslator />
@@ -644,7 +650,7 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
               className="group absolute right-3 bottom-3 z-40 inline-flex cursor-grab items-center gap-2 rounded-full border border-[#E5E5E5] bg-[#F6F6F6]/95 px-3.5 py-2 text-[11px] font-semibold text-[#0A0A0A] touch-none select-none transition-all duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] hover:border-[#0A0A0A] hover:bg-[#FFFFFF] active:cursor-grabbing sm:right-5 sm:bottom-4"
             >
               <span className="text-[#6B6B6B] transition-colors group-hover:text-[#0A0A0A]">
-                Flip to {nextModuleLabel}
+                {bookCopy.flipTo} {nextModuleLabel}
               </span>
               {/* Curled Paper Corner SVG Mark */}
               <span

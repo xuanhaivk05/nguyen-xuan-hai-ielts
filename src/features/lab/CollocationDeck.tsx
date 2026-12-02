@@ -1,6 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
+import { useStudioStore } from '@/store/studioStore';
 import {
   COLLOCATION_FUNCTIONS,
   COLLOCATION_LEVELS,
@@ -41,6 +43,9 @@ export function CollocationDeck({
   onGenerateMore,
   isGeneratingMore,
 }: CollocationDeckProps) {
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const t = UI_COPY[uiLocale];
+
   const [selectedLevel, setSelectedLevel] = useState<CollocationLevel | 'all'>('all');
   const [selectedFunction, setSelectedFunction] = useState<CollocationFunction | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -48,6 +53,12 @@ export function CollocationDeck({
   const [showVietnamese, setShowVietnamese] = useState(false);
   const [flashcardsOpen, setFlashcardsOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (uiLocale === 'vi') {
+      setShowVietnamese(true);
+    }
+  }, [uiLocale]);
 
   const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
   const pinnedSet = useMemo(() => new Set(pinnedIds), [pinnedIds]);
@@ -99,7 +110,7 @@ export function CollocationDeck({
         <div>
           <p className="eyebrow-label">Step 01 · Topic Lexicon</p>
           <h3 className="mt-1 text-xl font-extrabold tracking-[-0.02em] text-[#0A0A0A]">
-            Collocation Deck ({visibleCollocations.length})
+            {t.lab.collocationDeckTitle} ({visibleCollocations.length})
           </h3>
         </div>
 
@@ -115,7 +126,7 @@ export function CollocationDeck({
                 : 'border border-[#EDEDED] bg-[#F6F6F6] text-[#0A0A0A] hover:border-[#0A0A0A]'
             }`}
           >
-            Vietnamese gloss
+            {t.lab.viGlossToggle}
           </button>
 
           <button
@@ -129,7 +140,7 @@ export function CollocationDeck({
                 : 'border border-[#EDEDED] bg-[#F6F6F6] text-[#0A0A0A] hover:border-[#0A0A0A]'
             }`}
           >
-            My list ({savedIds.length})
+            {t.lab.myList} ({savedIds.length})
           </button>
 
           <button
@@ -139,7 +150,7 @@ export function CollocationDeck({
             onClick={() => setFlashcardsOpen(true)}
             className="rounded-full border border-[#0A0A0A] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white disabled:opacity-40"
           >
-            Flashcard review
+            {t.lab.flashcardReview}
           </button>
 
           <button
@@ -149,7 +160,7 @@ export function CollocationDeck({
             onClick={() => onGenerateMore(activeSubTheme === 'all' ? undefined : activeSubTheme)}
             className="rounded-full bg-[#0A0A0A] px-3.5 py-1.5 text-xs font-bold text-white hover:opacity-90 disabled:opacity-50"
           >
-            {isGeneratingMore ? 'Generating...' : '+ More collocations'}
+            {isGeneratingMore ? t.lab.generating : t.lab.moreCollocations}
           </button>
         </div>
       </div>
@@ -307,7 +318,7 @@ export function CollocationDeck({
                           : 'border border-[#E6E6E6] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                       }`}
                     >
-                      {isSaved ? 'Saved ✓' : 'Save to my list'}
+                      {isSaved ? t.lab.saved : t.lab.saveToList}
                     </button>
 
                     <button
@@ -320,7 +331,7 @@ export function CollocationDeck({
                           : 'border border-[#E6E6E6] bg-[#F6F6F6] text-[#0A0A0A] hover:border-[#0A0A0A]'
                       }`}
                     >
-                      {isPinned ? 'Pinned ✓' : 'Pin'}
+                      {isPinned ? t.lab.pinned : t.lab.pin}
                     </button>
 
                     <button
@@ -328,7 +339,7 @@ export function CollocationDeck({
                       onClick={() => void handleCopy(item)}
                       className="rounded-full border border-[#E6E6E6] bg-white px-2.5 py-1 text-[11px] font-medium text-[#6B6B6B] hover:text-[#0A0A0A]"
                     >
-                      {copiedId === item.id ? 'Copied' : 'Copy'}
+                      {copiedId === item.id ? t.lab.copied : t.lab.copy}
                     </button>
                   </div>
 
@@ -339,7 +350,7 @@ export function CollocationDeck({
                       onClick={() => onReportUnnatural(item.id)}
                       className="text-[11px] font-medium text-[#6B6B6B] underline underline-offset-2 hover:text-[#0A0A0A]"
                     >
-                      Report unnatural
+                      {t.lab.reportUnnatural}
                     </button>
                   )}
                 </div>

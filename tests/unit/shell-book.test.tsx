@@ -218,4 +218,50 @@ describe('Stream A — Studio Shell, 3D Hero & Spine-Hinged Practice Book', () =
 
     fetchSpy.mockRestore();
   });
+
+  it('simplifies Idea Lab to prominent CHOOSE TOPIC, switches VIE/ENG selectively, and runs GuidedTour Next/Back/Skip', () => {
+    window.localStorage.clear();
+    render(<HomePage />);
+
+    // 1. Idea Lab displays prominent CHOOSE TOPIC without Target Question & Essay Structure
+    expect(screen.getByTestId('lab-choose-topic')).toHaveTextContent('CHOOSE TOPIC');
+    expect(screen.queryByText(/TARGET QUESTION & ESSAY STRUCTURE/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Paste custom question/i)).not.toBeInTheDocument();
+
+    // 2. VIE / ENG switcher translates helper UI while keeping IELTS topics in English
+    expect(screen.getByTestId('nav-start-writing')).toHaveTextContent('Start writing');
+    fireEvent.click(screen.getByTestId('locale-btn-vi'));
+    expect(screen.getByTestId('nav-start-writing')).toHaveTextContent('Bắt đầu viết');
+    expect(screen.getByTestId('grade-button')).toHaveTextContent('Chấm bài với Gemini');
+    expect(screen.getByTestId('lab-topic-education')).toHaveTextContent('Education');
+
+    // Switch back to ENG
+    fireEvent.click(screen.getByTestId('locale-btn-en'));
+    expect(screen.getByTestId('nav-start-writing')).toHaveTextContent('Start writing');
+
+    // 3. Open interactive GuidedTour -> verify pointer arrow, Next, Back, VIE switch, and Skip
+    fireEvent.click(screen.getByTestId('open-tour-btn'));
+    const tour = screen.getByTestId('guided-tour');
+    expect(tour).toBeInTheDocument();
+    expect(tour).toHaveAttribute('data-tour-step', '1');
+    expect(screen.getByTestId('tour-pointer-arrow')).toBeInTheDocument();
+    expect(screen.getByTestId('tour-back-btn')).toBeDisabled();
+
+    // Advance to step 2 -> Back becomes enabled
+    fireEvent.click(screen.getByTestId('tour-next-btn'));
+    expect(screen.getByTestId('guided-tour')).toHaveAttribute('data-tour-step', '2');
+    expect(screen.getByTestId('tour-back-btn')).not.toBeDisabled();
+
+    // Step back to step 1
+    fireEvent.click(screen.getByTestId('tour-back-btn'));
+    expect(screen.getByTestId('guided-tour')).toHaveAttribute('data-tour-step', '1');
+
+    // Switch tour language to Vietnamese inline
+    fireEvent.click(screen.getByTestId('tour-locale-vi'));
+    expect(screen.getByTestId('tour-step-badge')).toHaveTextContent('Bước 1 / 6');
+
+    // Skip closes the tour cleanly
+    fireEvent.click(screen.getByTestId('tour-skip-btn'));
+    expect(screen.queryByTestId('guided-tour')).not.toBeInTheDocument();
+  });
 });

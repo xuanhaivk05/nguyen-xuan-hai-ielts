@@ -7,6 +7,7 @@ import {
   type PracticeSetProgress,
 } from '@/components/writing-workspace/TaskNavigator';
 import { WritingWorkspace } from '@/components/writing-workspace/WritingWorkspace';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
 import {
   GENERATED_TASK1_STORAGE_KEY,
   TASK1_PROMPTS,
@@ -18,6 +19,7 @@ import {
   resolveTaskStatusMap,
   shuffleTask1Prompt,
 } from '@/lib/prompts/catalog';
+import { useStudioStore } from '@/store/studioStore';
 import {
   TASK1_OFFICIAL_INSTRUCTION,
   TASK1_TYPE_LABELS,
@@ -61,6 +63,8 @@ export function Task1Module({
   onAttemptCompleted,
   renderFeedback,
 }: Task1ModuleProps) {
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const bookCopy = UI_COPY[uiLocale].book;
   const defaultType: Task1Type = 'line_graph';
   const [generatedPrompts, setGeneratedPrompts] = useState<Task1PromptItem[]>(() =>
     readStoredGeneratedTask1(),
@@ -263,7 +267,7 @@ export function Task1Module({
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90"
               >
                 <span aria-hidden="true">✦</span>
-                <span>New variation</span>
+                <span>{bookCopy.newVariation}</span>
               </button>
             )}
             <button
@@ -273,7 +277,7 @@ export function Task1Module({
               className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-white px-4 py-1.5 text-xs font-bold tracking-tight text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
             >
               <span aria-hidden="true">⇄</span>
-              <span>Shuffle</span>
+              <span>{bookCopy.shuffle}</span>
             </button>
           </div>
         </div>

@@ -197,4 +197,35 @@ test.describe('Nguyen Xuan Hai IELTS — End-to-End & CR-001 Acceptance Suite', 
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('process-lightbox')).toBeHidden();
   });
+
+  test('4. Prominent CHOOSE TOPIC, VIE/ENG selective switcher, and GuidedTour step-by-step arrow + Next/Back/Skip', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+
+    // Prominent CHOOSE TOPIC in Idea Lab without Target Question block
+    await expect(page.getByTestId('lab-choose-topic')).toContainText('CHOOSE TOPIC');
+    await expect(page.getByText('TARGET QUESTION & ESSAY STRUCTURE')).toHaveCount(0);
+
+    // Toggle VIE in TopNav -> UI helper buttons switch to Vietnamese while IELTS content stays English
+    await page.getByTestId('locale-btn-vi').click();
+    await expect(page.getByTestId('nav-start-writing')).toContainText('Bắt đầu viết');
+    await expect(page.getByTestId('lab-topic-education')).toContainText('Education');
+
+    // Open GuidedTour and verify directional pointer arrow + Next / Back / Skip
+    await page.getByTestId('open-tour-btn').click();
+    await expect(page.getByTestId('guided-tour')).toBeVisible();
+    await expect(page.getByTestId('tour-pointer-arrow')).toBeVisible();
+    await expect(page.getByTestId('tour-step-badge')).toContainText('Bước 1 / 6');
+
+    await page.getByTestId('tour-next-btn').click();
+    await expect(page.getByTestId('tour-step-badge')).toContainText('Bước 2 / 6');
+
+    await page.getByTestId('tour-back-btn').click();
+    await expect(page.getByTestId('tour-step-badge')).toContainText('Bước 1 / 6');
+
+    await page.getByTestId('tour-skip-btn').click();
+    await expect(page.getByTestId('guided-tour')).toBeHidden();
+  });
 });

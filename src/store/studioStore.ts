@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { UI_LOCALE_STORAGE_KEY, type UiLocale } from '@/lib/i18n/uiCopy';
 import type { ActiveModuleId, PinnedLabBrief, SavedAttempt } from '@/types/contracts';
 
 export type StudioHashTarget = 'lab' | 'task1' | 'task2';
@@ -12,6 +13,8 @@ export interface StudioState {
   pinnedLabBrief: PinnedLabBrief | null;
   activePromptText: string;
   translatePromptNonce: number;
+  uiLocale: UiLocale;
+  tourOpen: boolean;
   setActiveModule: (module: ActiveModuleId) => void;
   requestModuleFlip: (target: ActiveModuleId) => void;
   setCompletedPromptIds: (ids: string[]) => void;
@@ -20,6 +23,8 @@ export interface StudioState {
   setPinnedLabBrief: (brief: PinnedLabBrief | null) => void;
   setActivePromptText: (text: string) => void;
   requestPromptTranslation: (text?: string) => void;
+  setUiLocale: (locale: UiLocale) => void;
+  setTourOpen: (open: boolean) => void;
   openTask2FromLab: (brief: PinnedLabBrief, reducedMotion?: boolean) => void;
   resetStudioStore: () => void;
 }
@@ -76,6 +81,8 @@ export const useStudioStore = create<StudioState>((set) => ({
   pinnedLabBrief: null,
   activePromptText: '',
   translatePromptNonce: 0,
+  uiLocale: 'en',
+  tourOpen: false,
 
   setActiveModule: (module) =>
     set({
@@ -124,6 +131,19 @@ export const useStudioStore = create<StudioState>((set) => ({
       translatePromptNonce: state.translatePromptNonce + 1,
     })),
 
+  setUiLocale: (locale) => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(UI_LOCALE_STORAGE_KEY, locale);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    set({ uiLocale: locale });
+  },
+
+  setTourOpen: (open) => set({ tourOpen: open }),
+
   openTask2FromLab: (brief, reducedMotion = false) => {
     set((state) => ({
       pinnedLabBrief: brief,
@@ -147,5 +167,7 @@ export const useStudioStore = create<StudioState>((set) => ({
       pinnedLabBrief: null,
       activePromptText: '',
       translatePromptNonce: 0,
+      uiLocale: 'en',
+      tourOpen: false,
     }),
 }));

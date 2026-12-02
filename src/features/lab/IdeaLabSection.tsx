@@ -3,20 +3,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
 import { getTopicLanguageBank, getTopicSlug } from '@/data/lab';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
 import { getTask2PromptsByTopic } from '@/lib/prompts/catalog';
 import { useStudioStore } from '@/store/studioStore';
 import {
   LabMoreResultSchema,
   TARGET_BANDS,
-  TASK2_QUESTION_TYPE_LABELS,
-  TASK2_QUESTION_TYPES,
   TASK2_TOPICS,
   type CollocationItem,
   type IdeaItem,
   type LabParagraphResult,
   type ParagraphPosition,
   type TargetBand,
-  type Task2QuestionType,
   type Task2Topic,
 } from '@/types/contracts';
 import { CollocationDeck } from './CollocationDeck';
@@ -39,16 +37,12 @@ import {
 export function IdeaLabSection() {
   const prefersReducedMotion = useReducedMotionPreference();
   const openTask2FromLab = useStudioStore((s) => s.openTask2FromLab);
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const t = UI_COPY[uiLocale];
 
   const [selectedTopic, setSelectedTopic] = useState<Task2Topic>(TASK2_TOPICS[0]);
   const topicPrompts = useMemo(() => getTask2PromptsByTopic(selectedTopic), [selectedTopic]);
-
-  const [useCustomQuestion, setUseCustomQuestion] = useState(false);
-  const [selectedPromptId, setSelectedPromptId] = useState<string>(topicPrompts[0]?.id ?? '');
-  const [customQuestionText, setCustomQuestionText] = useState('');
-  const [questionType, setQuestionType] = useState<Task2QuestionType>(
-    topicPrompts[0]?.questionType ?? 'opinion',
-  );
+  const defaultPrompt = topicPrompts[0]!;
 
   const [activeSubTheme, setActiveSubTheme] = useState<string>('all');
   const [savedCollocationIds, setSavedCollocationIds] = useState<string[]>([]);
@@ -98,15 +92,6 @@ export function IdeaLabSection() {
     return map;
   }, [mergedCollocations]);
 
-  const activePresetPrompt = useMemo(
-    () => topicPrompts.find((p) => p.id === selectedPromptId) ?? topicPrompts[0]!,
-    [selectedPromptId, topicPrompts],
-  );
-
-  const effectiveQuestionText = useCustomQuestion
-    ? customQuestionText.trim() || activePresetPrompt.prompt
-    : activePresetPrompt.prompt;
-
   const selectedIdeaIds = selectedIdeasByTopic[selectedTopic] ?? [];
   const selectedIdeas = useMemo(
     () =>
@@ -127,23 +112,6 @@ export function IdeaLabSection() {
   const handleSelectTopic = (topic: Task2Topic) => {
     setSelectedTopic(topic);
     setActiveSubTheme('all');
-    const prompts = getTask2PromptsByTopic(topic);
-    const first = prompts[0];
-    if (first) {
-      setSelectedPromptId(first.id);
-      if (!useCustomQuestion) {
-        setQuestionType(first.questionType);
-      }
-    }
-  };
-
-  const handleSelectPresetPrompt = (id: string) => {
-    setUseCustomQuestion(false);
-    setSelectedPromptId(id);
-    const found = topicPrompts.find((p) => p.id === id);
-    if (found) {
-      setQuestionType(found.questionType);
-    }
   };
 
   const handleToggleSaveCollocation = (id: string) => {
@@ -243,7 +211,7 @@ export function IdeaLabSection() {
       id: `lab-para-${Date.now()}`,
       createdAt: new Date().toISOString(),
       topic: selectedTopic,
-      questionText: effectiveQuestionText,
+      questionText: defaultPrompt.prompt,
       targetBand,
       result,
     });
@@ -257,9 +225,9 @@ export function IdeaLabSection() {
     openTask2FromLab(
       {
         topic: selectedTopic,
-        questionText: effectiveQuestionText,
-        questionType,
-        matchedPromptId: useCustomQuestion ? undefined : activePresetPrompt.id,
+        questionText: defaultPrompt.prompt,
+        questionType: defaultPrompt.questionType,
+        matchedPromptId: defaultPrompt.id,
         position,
         targetBand: safeBand,
         ideas: selectedIdeas.map((i) => ({
@@ -291,124 +259,52 @@ export function IdeaLabSection() {
         {/* Section Header */}
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow-label">Page 02 · Pre-Writing Studio</p>
+            <p className="eyebrow-label">{t.lab.eyebrow}</p>
             <h2 className="mt-1.5 text-3xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl lg:text-[46px] lg:leading-[1.04]">
               Idea Lab
             </h2>
           </div>
           <p className="max-w-lg text-sm leading-relaxed text-[#0A0A0A]/70 md:text-[15px]">
-            Master natural topic collocations, select defensible arguments, inspect IELTS paragraph
-            architecture, then write your own essay in the Practice Book.
+            {t.lab.subtitle}
           </p>
         </div>
 
-        {/* Topic & Question Selector Card */}
-        <div className="space-y-5 rounded-[28px] border border-[#EEEEEE] bg-[#FAFAFA] p-5 sm:p-7">
-          {/* 10 Topic Chips */}
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6B6B6B]">
-              1 · Choose Topic
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {TASK2_TOPICS.map((topic) => {
-                const isSelected = topic === selectedTopic;
-                const slug = getTopicSlug(topic);
-                return (
-                  <button
-                    key={topic}
-                    type="button"
-                    data-testid={`lab-topic-${slug}`}
-                    aria-pressed={isSelected}
-                    onClick={() => handleSelectTopic(topic)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-tight transition-colors ${
-                      isSelected
-                        ? 'bg-[#0A0A0A] text-white'
-                        : 'border border-[#E6E6E6] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
-                    }`}
-                  >
-                    {topic}
-                  </button>
-                );
-              })}
-            </div>
+        {/* Prominent CHOOSE TOPIC Showcase Card (Simplified & Bold) */}
+        <div
+          data-testid="lab-choose-topic"
+          data-tour="lab-choose-topic"
+          className="rounded-[28px] border border-[#E5E5E5] bg-[#FAFAFA] p-6 sm:p-8"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-xl font-extrabold tracking-[-0.02em] text-[#0A0A0A] uppercase sm:text-2xl lg:text-[28px]">
+              {t.lab.chooseTopic}
+            </h3>
+            <span className="text-xs font-medium text-[#6B6B6B] sm:text-sm">
+              {t.lab.chooseTopicHint}
+            </span>
           </div>
 
-          {/* Prompt Picker or Custom Question + Question Type Selector */}
-          <div className="space-y-3 border-t border-[#E8E8E8] pt-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6B6B6B]">
-                2 · Target Question &amp; Essay Structure
-              </p>
-              <button
-                type="button"
-                data-testid="lab-custom-question-toggle"
-                onClick={() => setUseCustomQuestion((c) => !c)}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                  useCustomQuestion
-                    ? 'bg-[#0A0A0A] text-white'
-                    : 'border border-[#E6E6E6] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
-                }`}
-              >
-                {useCustomQuestion ? 'Using custom question' : 'Paste custom question'}
-              </button>
-            </div>
-
-            {!useCustomQuestion ? (
-              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
-                {topicPrompts.map((p, idx) => {
-                  const active = p.id === activePresetPrompt.id;
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      data-testid={`lab-prompt-${idx + 1}`}
-                      onClick={() => handleSelectPresetPrompt(p.id)}
-                      className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-colors ${
-                        active
-                          ? 'border-[#0A0A0A] bg-white'
-                          : 'border-[#E6E6E6] bg-white/70 hover:border-[#0A0A0A]'
-                      }`}
-                    >
-                      <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6B6B6B]">
-                        Prompt {idx + 1} · {TASK2_QUESTION_TYPE_LABELS[p.questionType]}
-                      </span>
-                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#0A0A0A]">
-                        {p.prompt}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              <textarea
-                data-testid="lab-custom-question-input"
-                value={customQuestionText}
-                onChange={(e) => setCustomQuestionText(e.target.value)}
-                rows={3}
-                placeholder="Paste or type any IELTS Writing Task 2 prompt here..."
-                className="w-full rounded-2xl border border-[#E6E6E6] bg-white p-3.5 text-sm text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none"
-              />
-            )}
-
-            {/* Editable Question Type */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-xs font-semibold text-[#6B6B6B]">Question type:</span>
-              {TASK2_QUESTION_TYPES.map((qt) => (
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {TASK2_TOPICS.map((topic) => {
+              const isSelected = topic === selectedTopic;
+              const slug = getTopicSlug(topic);
+              return (
                 <button
-                  key={qt}
+                  key={topic}
                   type="button"
-                  data-testid={`lab-qtype-${qt}`}
-                  onClick={() => setQuestionType(qt)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                    questionType === qt
-                      ? 'bg-[#0A0A0A] text-white'
-                      : 'border border-[#E6E6E6] bg-white text-[#6B6B6B] hover:text-[#0A0A0A]'
+                  data-testid={`lab-topic-${slug}`}
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectTopic(topic)}
+                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold tracking-tight transition-all sm:px-5 sm:py-2.5 sm:text-sm ${
+                    isSelected
+                      ? 'bg-[#0A0A0A] text-white shadow-[0_4px_14px_rgba(10,10,10,0.16)]'
+                      : 'border border-[#E2E2E2] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]'
                   }`}
                 >
-                  {TASK2_QUESTION_TYPE_LABELS[qt]}
+                  {topic}
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
 
@@ -434,7 +330,7 @@ export function IdeaLabSection() {
             <IdeaDeck
               ideas={mergedIdeas}
               collocationsById={collocationsById}
-              questionType={questionType}
+              questionType={defaultPrompt.questionType}
               selectedIdeaIds={selectedIdeaIds}
               onToggleIdea={handleToggleIdea}
               onJumpToCollocation={handleJumpToCollocation}
@@ -445,8 +341,8 @@ export function IdeaLabSection() {
 
           <ParagraphBuilder
             topic={selectedTopic}
-            questionText={effectiveQuestionText}
-            questionType={questionType}
+            questionText={defaultPrompt.prompt}
+            questionType={defaultPrompt.questionType}
             selectedIdeas={selectedIdeas}
             pinnedCollocations={pinnedCollocations}
             allTopicCollocationPhrases={mergedCollocations.map((c) => c.phrase)}

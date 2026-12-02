@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { PillButton } from '@/components/ui/PillButton';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
 import { scrollToSection, syncUrlHash, useStudioStore } from '@/store/studioStore';
 
 const HeroCanvas = dynamic(() => import('./HeroCanvas'), {
@@ -36,6 +37,8 @@ export function HeroSection() {
   const prefersReducedMotion = useReducedMotionPreference();
   const [sceneHydrated, setSceneHydrated] = useState(false);
   const requestModuleFlip = useStudioStore((s) => s.requestModuleFlip);
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const t = UI_COPY[uiLocale];
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -93,7 +96,7 @@ export function HeroSection() {
 
       {/* Top Editorial Eyebrow Row */}
       <div className="relative z-10 flex items-center justify-between gap-4">
-        <p className="eyebrow-label">Academic Writing Studio · Task 1 &amp; Task 2</p>
+        <p className="eyebrow-label">{t.hero.eyebrow}</p>
         <span className="hidden rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-3 py-1 text-[11px] font-semibold tracking-[0.1em] text-[#6B6B6B] uppercase sm:inline-flex">
           Band 6.0 – 8.5 Rubric
         </span>
@@ -118,15 +121,14 @@ export function HeroSection() {
       <div className="relative z-10 mt-auto flex flex-col gap-6 pt-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-lg space-y-4">
           <p className="text-base leading-relaxed text-[#0A0A0A]/70 md:text-[17px]">
-            Practise Academic Writing Task 1 charts, processes, and maps alongside Task 2 essays
-            with strict criterion-by-criterion examiner feedback.
+            {t.hero.subtitle}
           </p>
           <div className="flex flex-wrap items-center gap-2.5">
             <PillButton variant="primary" size="lg" onClick={handleStartWriting}>
-              Start writing
+              {t.hero.startWriting}
             </PillButton>
             <PillButton variant="secondary" size="lg" onClick={handleExploreIdeaLab}>
-              Explore Idea Lab
+              {t.hero.exploreLab}
             </PillButton>
           </div>
         </div>
@@ -141,7 +143,7 @@ export function HeroSection() {
           aria-label="Scroll to Idea Lab"
           className="group inline-flex items-center gap-2.5 self-start rounded-full border border-[#EEEEEE] bg-[#FFFFFF]/90 px-4 py-2 text-[11px] font-semibold tracking-[0.12em] text-[#6B6B6B] uppercase transition-colors duration-300 hover:border-[#0A0A0A] hover:text-[#0A0A0A] md:self-end"
         >
-          <span>Scroll</span>
+          <span>{t.hero.scroll}</span>
           <span
             aria-hidden="true"
             className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#F6F6F6] text-[#0A0A0A] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:translate-y-0.5"

@@ -1,5 +1,8 @@
 'use client';
 
+import { UI_COPY } from '@/lib/i18n/uiCopy';
+import { useStudioStore } from '@/store/studioStore';
+
 export interface PostGradingNextBarProps {
   sameCategoryLabel: string;
   differentCategoryLabel: string;
@@ -17,6 +20,9 @@ export function PostGradingNextBar({
   onRandom,
   onDifferentType,
 }: PostGradingNextBarProps) {
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const copy = UI_COPY[uiLocale].book;
+
   return (
     <div
       data-testid="post-grading-next-bar"
@@ -24,11 +30,9 @@ export function PostGradingNextBar({
     >
       <div>
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/65">
-          Keep Practising · Draft &amp; Score Saved
+          {copy.keepPractisingEyebrow}
         </p>
-        <p className="mt-0.5 text-sm font-bold tracking-tight">
-          Ready to move on to another prompt?
-        </p>
+        <p className="mt-0.5 text-sm font-bold tracking-tight">{copy.keepPractisingTitle}</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -38,7 +42,7 @@ export function PostGradingNextBar({
           onClick={onNextTask}
           className="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0A0A0A] transition-opacity hover:opacity-90"
         >
-          Next task →
+          {copy.nextTask}
         </button>
         <button
           type="button"
@@ -54,7 +58,7 @@ export function PostGradingNextBar({
           onClick={onRandom}
           className="rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
         >
-          Random
+          {copy.random}
         </button>
         <button
           type="button"

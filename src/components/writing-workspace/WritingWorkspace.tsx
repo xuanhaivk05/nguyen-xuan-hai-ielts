@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { DRAFT_STORAGE_PREFIX, markPromptCompleted } from '@/lib/prompts/catalog';
+import { UI_COPY } from '@/lib/i18n/uiCopy';
 import { useStudioStore } from '@/store/studioStore';
 import {
   countParagraphs,
@@ -148,6 +149,8 @@ export function WritingWorkspace({
 }: WritingWorkspaceProps) {
   const selectId = useId();
   const textareaId = useId();
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const bookCopy = UI_COPY[uiLocale].book;
   const setActivePromptText = useStudioStore((s) => s.setActivePromptText);
   const requestPromptTranslation = useStudioStore((s) => s.requestPromptTranslation);
 
@@ -398,7 +401,7 @@ export function WritingWorkspace({
                 className="inline-flex items-center gap-1 rounded-full border border-[#E2E2E2] bg-white px-3 py-1 text-[11px] font-semibold text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
               >
                 <span aria-hidden="true">⇅</span>
-                <span>Dịch đề sang Tiếng Việt</span>
+                <span>{bookCopy.translatePromptBtn}</span>
               </button>
               <span
                 data-testid="prompt-source-note"
@@ -422,7 +425,9 @@ export function WritingWorkspace({
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6E6E6] pt-3 text-xs leading-relaxed text-[#6B6B6B]">
             <p className="font-semibold text-[#0A0A0A]">{officialInstruction}</p>
-            <p className="font-medium text-[#6B6B6B]">Minimum {minWords} words</p>
+            <p className="font-medium text-[#6B6B6B]">
+              {bookCopy.minimumWords} {minWords} {bookCopy.wordsUnit}
+            </p>
           </div>
         </div>
 
@@ -431,20 +436,23 @@ export function WritingWorkspace({
       </div>
 
       {/* BOTTOM SECTION: Spacious Full-Width Writing Studio Editor */}
-      <div className="flex flex-col rounded-[24px] border border-[#EDEDED] bg-white p-5 sm:p-6">
+      <div
+        data-tour="workspace-editor"
+        className="flex flex-col rounded-[24px] border border-[#EDEDED] bg-white p-5 sm:p-6"
+      >
         {/* Top Utility Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDEDED] pb-3.5">
           {/* Target Band Selector */}
           <div className="flex items-center gap-2.5">
             <span className="text-xs font-extrabold tracking-tight text-[#0A0A0A]">
-              Your Response
+              {bookCopy.yourResponse}
             </span>
             <span className="text-[#E0E0E0]">|</span>
             <label
               htmlFor={selectId}
               className="text-xs font-semibold tracking-tight text-[#6B6B6B]"
             >
-              Target Band
+              {bookCopy.targetBand}
             </label>
             <select
               id={selectId}
@@ -472,7 +480,10 @@ export function WritingWorkspace({
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
               >
                 <span>⏱</span>
-                <span>{defaultTimerMinutes}m Timer</span>
+                <span>
+                  {defaultTimerMinutes}
+                  {bookCopy.timerSuffix}
+                </span>
               </button>
             ) : (
               <div
@@ -562,7 +573,7 @@ export function WritingWorkspace({
               {draftSavedAt && essay.trim().length > 0 && (
                 <>
                   <span data-testid="draft-status" className="font-medium">
-                    Draft saved
+                    {bookCopy.draftSaved}
                   </span>
                   <button
                     type="button"
@@ -571,7 +582,7 @@ export function WritingWorkspace({
                     disabled={isGrading}
                     className="font-semibold text-[#0A0A0A] underline underline-offset-2 hover:opacity-75 disabled:opacity-40"
                   >
-                    Clear draft
+                    {bookCopy.clearDraft}
                   </button>
                 </>
               )}
@@ -604,9 +615,7 @@ export function WritingWorkspace({
 
         {/* Primary Black Pill Submit CTA */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[11px] text-[#6B6B6B]">
-            Scored against official IELTS TA/TR, CC, LR &amp; GRA descriptors.
-          </p>
+          <p className="text-[11px] text-[#6B6B6B]">{bookCopy.scoredNote}</p>
           <button
             type="button"
             data-testid="grade-button"
@@ -620,10 +629,10 @@ export function WritingWorkspace({
                   aria-hidden="true"
                   className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/35 border-t-white"
                 />
-                <span>Examiner is evaluating your essay...</span>
+                <span>{bookCopy.evaluating}</span>
               </>
             ) : (
-              <span>Grade with Gemini</span>
+              <span>{bookCopy.gradeWithGemini}</span>
             )}
           </button>
         </div>

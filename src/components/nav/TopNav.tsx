@@ -1,7 +1,9 @@
 'use client';
 
+import { useEffect } from 'react';
 import { PillButton } from '@/components/ui/PillButton';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
+import { UI_COPY, UI_LOCALE_STORAGE_KEY } from '@/lib/i18n/uiCopy';
 import { scrollToSection, syncUrlHash, useStudioStore } from '@/store/studioStore';
 
 function MonogramMark() {
@@ -29,7 +31,23 @@ function MonogramMark() {
 export function TopNav() {
   const activeModule = useStudioStore((s) => s.activeModule);
   const requestModuleFlip = useStudioStore((s) => s.requestModuleFlip);
+  const uiLocale = useStudioStore((s) => s.uiLocale);
+  const setUiLocale = useStudioStore((s) => s.setUiLocale);
+  const setTourOpen = useStudioStore((s) => s.setTourOpen);
   const prefersReducedMotion = useReducedMotionPreference();
+
+  const t = UI_COPY[uiLocale];
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(UI_LOCALE_STORAGE_KEY);
+      if (saved === 'vi' || saved === 'en') {
+        setUiLocale(saved);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [setUiLocale]);
 
   const handleIdeaLabNav = () => {
     syncUrlHash('lab');
@@ -71,8 +89,8 @@ export function TopNav() {
           </span>
         </a>
 
-        {/* Links: "Idea Lab" & "Practice" + Black Pill CTA "Start writing" (-> #task2) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 md:gap-4">
+        {/* Links + Guide Trigger + VIE/ENG Switcher + Primary CTA */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3.5">
           <nav aria-label="Primary studio navigation" className="hidden items-center gap-1 md:flex">
             <a
               href="#lab"
@@ -81,9 +99,9 @@ export function TopNav() {
                 event.preventDefault();
                 handleIdeaLabNav();
               }}
-              className="rounded-full px-4 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
+              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
             >
-              Idea Lab
+              {t.nav.ideaLab}
             </a>
             <a
               href="#practice-book"
@@ -92,9 +110,9 @@ export function TopNav() {
                 event.preventDefault();
                 handlePracticeNav();
               }}
-              className="rounded-full px-4 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
+              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
             >
-              Practice
+              {t.nav.practice}
             </a>
             <a
               href="#history"
@@ -102,11 +120,60 @@ export function TopNav() {
                 event.preventDefault();
                 scrollToSection('history', prefersReducedMotion);
               }}
-              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
+              className="rounded-full px-3 py-1.5 text-sm font-medium text-[#6B6B6B] transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
             >
-              History
+              {t.nav.history}
             </a>
           </nav>
+
+          {/* Re-open Guided Tour Button */}
+          <button
+            type="button"
+            data-testid="open-tour-btn"
+            onClick={() => setTourOpen(true)}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#E5E5E5] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-semibold text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+          >
+            <span aria-hidden="true" className="font-bold">
+              ?
+            </span>
+            <span className="hidden sm:inline">{t.nav.guide}</span>
+          </button>
+
+          {/* Segmented VIE / ENG Toggle */}
+          <div
+            role="group"
+            aria-label="Interface language"
+            data-testid="locale-toggle"
+            data-tour="nav-locale"
+            className="inline-flex items-center rounded-full border border-[#E5E5E5] bg-[#F6F6F6] p-0.5"
+          >
+            <button
+              type="button"
+              data-testid="locale-btn-vi"
+              aria-pressed={uiLocale === 'vi'}
+              onClick={() => setUiLocale('vi')}
+              className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors ${
+                uiLocale === 'vi'
+                  ? 'bg-[#0A0A0A] text-[#FFFFFF]'
+                  : 'text-[#6B6B6B] hover:text-[#0A0A0A]'
+              }`}
+            >
+              VIE
+            </button>
+            <button
+              type="button"
+              data-testid="locale-btn-en"
+              aria-pressed={uiLocale === 'en'}
+              onClick={() => setUiLocale('en')}
+              className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors ${
+                uiLocale === 'en'
+                  ? 'bg-[#0A0A0A] text-[#FFFFFF]'
+                  : 'text-[#6B6B6B] hover:text-[#0A0A0A]'
+              }`}
+            >
+              ENG
+            </button>
+          </div>
 
           <PillButton
             variant="primary"
@@ -115,7 +182,7 @@ export function TopNav() {
             onClick={handleStartWriting}
             className="sm:h-10 sm:px-5 sm:text-[13px]"
           >
-            Start writing
+            {t.nav.startWriting}
           </PillButton>
         </div>
       </div>
@@ -133,7 +200,7 @@ export function TopNav() {
           }}
           className="shrink-0 rounded-full bg-[#F6F6F6] px-3 py-1 text-xs font-semibold text-[#0A0A0A]"
         >
-          Idea Lab
+          {t.nav.ideaLab}
         </a>
         <a
           href="#practice-book"
@@ -143,7 +210,7 @@ export function TopNav() {
           }}
           className="shrink-0 rounded-full bg-[#F6F6F6] px-3 py-1 text-xs font-semibold text-[#0A0A0A]"
         >
-          Practice
+          {t.nav.practice}
         </a>
         <a
           href="#history"
@@ -153,7 +220,7 @@ export function TopNav() {
           }}
           className="shrink-0 rounded-full bg-[#F6F6F6] px-3 py-1 text-xs font-medium text-[#6B6B6B]"
         >
-          History
+          {t.nav.history}
         </a>
       </nav>
     </header>
