@@ -9,6 +9,7 @@ import { checkRateLimit, extractClientKey } from '@/lib/grading/rate-limiter';
 import { generateLabMore } from '@/lib/lab/more-generator';
 
 export const runtime = 'nodejs';
+export const maxDuration = 60;
 
 export async function POST(request: Request) {
   const clientKey = extractClientKey(request);

@@ -479,6 +479,9 @@ export async function generateLabMore(
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === UNCONFIGURED_CREDENTIAL_MARKER) {
+    if (process.env.VERCEL === '1') {
+      return generateDeterministicLabMore(req);
+    }
     throw new GradeConfigError('GEMINI_API_KEY is not configured in .env.local.');
   }
 

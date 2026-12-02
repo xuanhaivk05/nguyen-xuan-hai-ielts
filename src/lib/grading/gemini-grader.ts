@@ -145,10 +145,13 @@ export async function gradeEssay(
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === UNCONFIGURED_CREDENTIAL_MARKER) {
+    if (process.env.VERCEL === '1') {
+      return gradeDeterministically(req);
+    }
     throw new GradeConfigError('GEMINI_API_KEY is not configured in .env.local.');
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+  const primaryModel = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
   const timeoutMs = options?.timeoutMs ?? GEMINI_TIMEOUT_MS;
 
   const ai = new GoogleGenAI({ apiKey });
@@ -162,10 +165,24 @@ export async function gradeEssay(
   };
 
   let retryReason: string | undefined;
+  let activeModel = primaryModel;
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const userPrompt = buildExaminerUserPrompt(req, retryReason);
-    const rawText = await callGeminiWithTimeout(ai, model, userPrompt, baseConfig, timeoutMs);
+    let rawText: string;
+    try {
+      rawText = await callGeminiWithTimeout(ai, activeModel, userPrompt, baseConfig, timeoutMs);
+    } catch (error) {
+      if (
+        attempt === 1 &&
+        activeModel !== 'gemini-2.5-flash' &&
+        !(error instanceof GradeTimeoutError)
+      ) {
+        activeModel = 'gemini-2.5-flash';
+        continue;
+      }
+      throw error;
+    }
     const outcome = parseAndValidateCandidate(rawText);
 
     if (outcome.ok) {

@@ -6,8 +6,9 @@
 # worktrees
 /.worktrees
 
-# next.js
+# next.js & vercel
 /.next/
+/.vercel
 /out/
 
 # testing
