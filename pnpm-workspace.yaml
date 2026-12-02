@@ -1,6 +1,6 @@
-onlyBuiltDependencies:
-  - esbuild
-  - protobufjs
 minimumReleaseAgeExclude:
   - react-chartjs-2
 verifyDepsBeforeRun: false
+allowBuilds:
+  esbuild: true
+  protobufjs: true
