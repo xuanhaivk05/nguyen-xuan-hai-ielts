@@ -19,6 +19,7 @@ import {
   SOURCE_NOTE_LITERAL,
   TARGET_BANDS,
   type ActiveModuleId,
+  type CustomPromptImage,
   type DraftRecord,
   type FeedbackPanelProps,
   type GradeRequest,
@@ -43,6 +44,7 @@ export interface WritingWorkspaceProps {
   defaultTimerMinutes: 20 | 40;
   visualSlot?: ReactNode;
   visualData?: Task1VisualData;
+  promptImage?: CustomPromptImage;
   hiddenExaminerNotes?: string[];
   presetTargetBand?: TargetBand;
   navigatorSlot?: ReactNode;
@@ -138,6 +140,7 @@ export function WritingWorkspace({
   defaultTimerMinutes,
   visualSlot,
   visualData,
+  promptImage,
   hiddenExaminerNotes,
   presetTargetBand,
   navigatorSlot,
@@ -297,6 +300,7 @@ export function WritingWorkspace({
       subtype,
       prompt: promptText,
       ...(visualData ? { visualData } : {}),
+      ...(promptImage ? { promptImage } : {}),
       ...(hiddenExaminerNotes && hiddenExaminerNotes.length > 0 ? { hiddenExaminerNotes } : {}),
       essay: trimmedEssay,
       targetBand: band,

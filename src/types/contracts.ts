@@ -449,12 +449,20 @@ export type GradeResult = {
   bandUpSample: string;
 };
 
+export const CustomPromptImageSchema = z.object({
+  base64: z.string().min(10).max(8_000_000),
+  mimeType: z.enum(['image/png', 'image/jpeg', 'image/webp', 'image/gif']),
+});
+
+export type CustomPromptImage = z.infer<typeof CustomPromptImageSchema>;
+
 export const GradeRequestSchema = z.object({
   task: z.enum(['task1', 'task2']),
   promptId: z.string().optional(),
   subtype: z.string().min(1),
-  prompt: z.string().min(10),
+  prompt: z.string().min(5),
   visualData: Task1VisualDataSchema.optional(),
+  promptImage: CustomPromptImageSchema.optional(),
   hiddenExaminerNotes: z.array(z.string()).optional(),
   essay: z.string().min(1, 'Please write an essay before grading.'),
   targetBand: z

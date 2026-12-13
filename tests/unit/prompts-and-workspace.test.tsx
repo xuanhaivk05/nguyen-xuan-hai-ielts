@@ -299,6 +299,33 @@ describe('3. Task 2 Module Topic Filters & Unseen Randomizers', () => {
     fireEvent.click(screen.getByTestId('task2-random-topic'));
     expect(screen.getByTestId('active-prompt-text')).toHaveTextContent(envPrompts[2]!.prompt);
   });
+
+  it('supports custom Task 1 image upload panel and custom Task 2 prompt input', () => {
+    const { unmount } = render(<Task1Module />);
+    fireEvent.click(screen.getByTestId('task1-custom-upload-toggle'));
+    expect(screen.getByTestId('task1-upload-panel')).toBeInTheDocument();
+    expect(screen.getByTestId('task1-dropzone')).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId('task1-custom-prompt-input'), {
+      target: { value: 'The bar chart compares renewable energy production in 2020 and 2025.' },
+    });
+    expect(screen.getByTestId('active-prompt-text')).toHaveTextContent(
+      'The bar chart compares renewable energy production in 2020 and 2025.',
+    );
+    unmount();
+
+    render(<Task2Module />);
+    fireEvent.click(screen.getByTestId('task2-custom-prompt-toggle'));
+    expect(screen.getByTestId('task2-custom-prompt-panel')).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId('task2-custom-prompt-textarea'), {
+      target: {
+        value:
+          'Some people believe that unpaid community service should be compulsory in high schools. To what extent do you agree or disagree?',
+      },
+    });
+    expect(screen.getByTestId('active-prompt-text')).toHaveTextContent(
+      'unpaid community service should be compulsory in high schools',
+    );
+  });
 });
 
 describe('4. Shared WritingWorkspace Metrics, Draft Autosave & Grading Flow', () => {

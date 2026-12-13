@@ -63,9 +63,26 @@ export function buildExaminerSystemInstruction(req: GradeRequest): string {
   const taLabel = CRITERION_LABELS.TA[req.task];
   const targetStr = req.targetBand.toFixed(1);
 
+  const hasUploadedImage = req.task === 'task1' && Boolean(req.promptImage);
+  const isCustomTask2 = req.task === 'task2' && req.subtype === 'custom';
+
   return [
     'You are an experienced, fair, and supportive IELTS Writing Examiner.',
     `Evaluate the user's ${req.task === 'task1' ? 'IELTS Academic Writing Task 1 report' : 'IELTS Writing Task 2 essay'} naturally and realistically using the official IELTS Writing Band Descriptors (TA/TR, CC, LR, GRA).`,
+    ...(hasUploadedImage
+      ? [
+          '',
+          'UPLOADED TASK 1 IMAGE AUDIT:',
+          '- The candidate uploaded their own Task 1 prompt/chart/diagram image. Inspect the attached image carefully (title, axes, units, numbers, trends, stages, or map changes, plus any prompt text inside the image) and verify the accuracy of the essay against what is actually shown in the image.',
+        ]
+      : []),
+    ...(isCustomTask2
+      ? [
+          '',
+          'CUSTOM TASK 2 PROMPT ANALYSIS:',
+          '- The candidate wrote/pasted their own custom Task 2 prompt. First briefly analyse the prompt requirements (question type, key parts to answer, and expected stance), then evaluate and correct the essay against those exact requirements.',
+        ]
+      : []),
     '',
     'SCORING PRINCIPLES (NATURAL & REALISTIC — DO NOT BE OVERLY HARSH):',
     '1. Use the FULL 0.0–9.0 IELTS scale in 0.5 increments. Do NOT artificially hold back Band 7.5, 8.0, 8.5, or 9.0 when an essay is genuinely well-written, clear, coherent, and natural.',

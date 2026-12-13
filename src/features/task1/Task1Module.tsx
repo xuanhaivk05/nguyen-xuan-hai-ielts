@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import { PostGradingNextBar } from '@/components/writing-workspace/PostGradingNextBar';
 import {
   TaskNavigator,
@@ -19,6 +19,7 @@ import {
   resolveTaskStatusMap,
   shuffleTask1Prompt,
 } from '@/lib/prompts/catalog';
+import { processUploadedPromptImage, type ProcessedUploadImage } from '@/lib/prompts/image-upload';
 import { useStudioStore } from '@/store/studioStore';
 import {
   TASK1_OFFICIAL_INSTRUCTION,
@@ -82,6 +83,12 @@ export function Task1Module({
   const [practiceSet, setPracticeSet] = useState<PracticeSetProgress | null>(null);
   const [isGeneratingGemini, setIsGeneratingGemini] = useState(false);
   const [geminiError, setGeminiError] = useState<string | null>(null);
+  const [customUploadMode, setCustomUploadMode] = useState(false);
+  const [uploadedImage, setUploadedImage] = useState<ProcessedUploadImage | null>(null);
+  const [customPromptNote, setCustomPromptNote] = useState('');
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setLocalCompletedIds(readCompletedPromptIds());
@@ -118,6 +125,7 @@ export function Task1Module({
   }, [allPrompts, mergedCompletedIds, statusTick]);
 
   const activatePrompt = (item: Task1PromptItem) => {
+    setCustomUploadMode(false);
     if (item.type !== selectedType) {
       setSelectedType(item.type);
     }
@@ -126,6 +134,7 @@ export function Task1Module({
   };
 
   const handleSelectType = (type: Task1Type) => {
+    setCustomUploadMode(false);
     setSelectedType(type);
     const pool = getTask1PromptsByType(type, generatedPrompts);
     const first = pool[0];
@@ -133,6 +142,33 @@ export function Task1Module({
       setSelectedPromptId(first.id);
       setRecentIds(recordRecentShownId(first.id));
     }
+  };
+
+  const handleImageFile = async (file: File | undefined | null) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setUploadError(
+        uiLocale === 'vi'
+          ? 'Vui lòng chọn tệp hình ảnh (PNG, JPG, WebP hoặc GIF).'
+          : 'Please select an image file (PNG, JPG, WebP, or GIF).',
+      );
+      return;
+    }
+    setUploadError(null);
+    try {
+      const processed = await processUploadedPromptImage(file);
+      setUploadedImage(processed);
+      setCustomUploadMode(true);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : 'Unable to read image file.');
+    }
+  };
+
+  const handleDropImage = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDraggingOver(false);
+    const file = event.dataTransfer.files?.[0];
+    void handleImageFile(file);
   };
 
   const handleShuffle = () => {
@@ -316,6 +352,20 @@ export function Task1Module({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              data-testid="task1-custom-upload-toggle"
+              aria-pressed={customUploadMode}
+              onClick={() => setCustomUploadMode((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-tight transition-colors ${
+                customUploadMode
+                  ? 'bg-[#0A0A0A] text-white'
+                  : 'border border-[#EDEDED] bg-[#F6F6F6] text-[#0A0A0A] hover:border-[#0A0A0A]'
+              }`}
+            >
+              <span aria-hidden="true">⇪</span>
+              <span>{bookCopy.uploadCustomTask1}</span>
+            </button>
+            <button
+              type="button"
               data-testid="task1-gemini-random"
               onClick={() => void handleGenerateGeminiPrompt('current_type')}
               disabled={isGeneratingGemini}
@@ -384,11 +434,11 @@ export function Task1Module({
                 key={type}
                 type="button"
                 role="tab"
-                aria-selected={isSelected}
+                aria-selected={!customUploadMode && isSelected}
                 data-testid={`task1-type-${type}`}
                 onClick={() => handleSelectType(type)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-tight transition-colors ${
-                  isSelected
+                  !customUploadMode && isSelected
                     ? 'bg-[#0A0A0A] text-white'
                     : 'bg-[#F6F6F6] text-[#0A0A0A] hover:bg-[#EDEDED]'
                 }`}
@@ -396,7 +446,7 @@ export function Task1Module({
                 <span>{TASK1_TYPE_LABELS[type]}</span>
                 <span
                   className={`ml-1.5 text-[10px] tabular-nums ${
-                    isSelected ? 'text-white/70' : 'text-[#6B6B6B]'
+                    !customUploadMode && isSelected ? 'text-white/70' : 'text-[#6B6B6B]'
                   }`}
                 >
                   {countInType}
@@ -405,65 +455,218 @@ export function Task1Module({
             );
           })}
         </div>
+
+        {/* Custom Image Upload & Drag-and-Drop Zone */}
+        {customUploadMode && (
+          <div
+            data-testid="task1-upload-panel"
+            className="mt-4 space-y-3 rounded-[20px] border border-[#E5E5E5] bg-[#FAFAFA] p-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-bold text-[#0A0A0A]">
+                  {uiLocale === 'vi'
+                    ? 'Tải ảnh đề Task 1 từ máy (biểu đồ, bảng, bản đồ, quy trình)'
+                    : 'Upload your Task 1 prompt image (chart, table, map, or process)'}
+                </p>
+                <p className="text-[11px] text-[#6B6B6B]">
+                  {uiLocale === 'vi'
+                    ? 'Kéo thả ảnh vào khung bên dưới hoặc bấm để chọn tệp. Khi nộp bài, Gemini sẽ trực tiếp đọc ảnh và chấm bài.'
+                    : 'Drag & drop an image below or click to browse. Gemini will inspect the image directly when grading.'}
+                </p>
+              </div>
+              {uploadedImage && (
+                <button
+                  type="button"
+                  data-testid="task1-clear-upload"
+                  onClick={() => setUploadedImage(null)}
+                  className="rounded-full border border-[#EDEDED] bg-white px-3 py-1 text-[11px] font-semibold text-[#0A0A0A] hover:border-[#0A0A0A]"
+                >
+                  {uiLocale === 'vi' ? 'Đổi ảnh khác' : 'Change image'}
+                </button>
+              )}
+            </div>
+
+            <div
+              data-testid="task1-dropzone"
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDraggingOver(true);
+              }}
+              onDragLeave={() => setIsDraggingOver(false)}
+              onDrop={handleDropImage}
+              onClick={() => fileInputRef.current?.click()}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  fileInputRef.current?.click();
+                }
+              }}
+              className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-6 text-center transition-colors ${
+                isDraggingOver
+                  ? 'border-[#0A0A0A] bg-white'
+                  : 'border-[#D5D5D5] bg-white/80 hover:border-[#0A0A0A]'
+              }`}
+            >
+              <input
+                ref={fileInputRef}
+                type="file"
+                data-testid="task1-file-input"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                onChange={(e) => void handleImageFile(e.target.files?.[0])}
+                className="hidden"
+              />
+              <p className="text-xs font-bold text-[#0A0A0A]">
+                {uploadedImage
+                  ? `✓ ${uploadedImage.fileName}`
+                  : uiLocale === 'vi'
+                    ? 'Kéo thả ảnh vào đây hoặc bấm để chọn từ máy (PNG, JPG, WebP)'
+                    : 'Drag & drop image here or click to select from device (PNG, JPG, WebP)'}
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold text-[#6B6B6B]">
+                {uiLocale === 'vi'
+                  ? 'Câu đề bài kèm theo (không bắt buộc nếu trong ảnh đã có chữ đề)'
+                  : 'Prompt text (optional if the image already includes the question)'}
+                <input
+                  type="text"
+                  data-testid="task1-custom-prompt-input"
+                  value={customPromptNote}
+                  onChange={(e) => setCustomPromptNote(e.target.value)}
+                  placeholder={
+                    uiLocale === 'vi'
+                      ? 'VD: The chart below shows the percentage of households...'
+                      : 'e.g. The chart below shows the percentage of households...'
+                  }
+                  className="mt-1 w-full rounded-full border border-[#E6E6E6] bg-white px-4 py-2 text-xs text-[#0A0A0A] placeholder:text-[#6B6B6B]/70 focus:border-[#0A0A0A] focus:outline-none"
+                />
+              </label>
+            </div>
+
+            {uploadError && (
+              <p role="alert" className="text-xs font-medium text-[#7D2727]">
+                {uploadError}
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Shared Split Writing Workspace */}
-      <WritingWorkspace
-        task="task1"
-        promptId={activePrompt.id}
-        subtype={activePrompt.type}
-        topicOrTypeLabel={`Task 1 · ${TASK1_TYPE_LABELS[activePrompt.type]}`}
-        promptTitle={activePrompt.title}
-        promptText={activePrompt.prompt}
-        officialInstruction={TASK1_OFFICIAL_INSTRUCTION}
-        sourceNote={activePrompt.sourceNote}
-        minWords={150}
-        defaultTimerMinutes={20}
-        visualData={activePrompt.visual}
-        hiddenExaminerNotes={activePrompt.hiddenExaminerNotes}
-        visualSlot={<Task1VisualRenderer visual={activePrompt.visual} />}
-        navigatorSlot={
-          <TaskNavigator
-            categoryLabel={TASK1_TYPE_LABELS[selectedType]}
-            items={navItems}
-            activeId={activePrompt.id}
-            statusMap={statusMap}
-            onSelect={(id) => {
-              const found = promptsInType.find((p) => p.id === id);
-              if (found) activatePrompt(found);
-            }}
-            onPrev={handlePrev}
-            onNext={handleNext}
-            onRandom={handleShuffle}
-            practiceSet={practiceSet}
-            onStartPracticeSet={handleStartPracticeSet}
-            onExitPracticeSet={() => setPracticeSet(null)}
-            onAdvancePracticeSet={handleAdvancePracticeSet}
-          />
-        }
-        postGradingSlot={
-          <PostGradingNextBar
-            sameCategoryLabel={`Same type (${TASK1_TYPE_LABELS[selectedType]})`}
-            differentCategoryLabel="Different type"
-            onNextTask={handleNext}
-            onSameType={handleShuffle}
-            onRandom={() => {
-              const chosen = pickUnseenPrompt(
-                allPrompts,
-                mergedCompletedIds,
-                activePrompt.id,
-                Math.random,
-                recentIds,
-              );
-              activatePrompt(chosen);
-            }}
-            onDifferentType={handleDifferentType}
-          />
-        }
-        onDraftChanged={() => setStatusTick((t) => t + 1)}
-        onAttemptCompleted={handleAttemptCompleted}
-        renderFeedback={renderFeedback}
-      />
+      {customUploadMode ? (
+        <WritingWorkspace
+          task="task1"
+          promptId={`custom-t1-upload-${uploadedImage?.fileName ?? 'pending'}`}
+          subtype="custom_image"
+          topicOrTypeLabel={
+            uiLocale === 'vi' ? 'Task 1 · Đề ảnh tự tải lên' : 'Task 1 · Custom Uploaded Image'
+          }
+          promptTitle={
+            uploadedImage
+              ? uploadedImage.fileName
+              : uiLocale === 'vi'
+                ? 'Chưa tải ảnh đề'
+                : 'No image uploaded yet'
+          }
+          promptText={
+            customPromptNote.trim() ||
+            'Custom IELTS Academic Writing Task 1 prompt provided via the uploaded image below.'
+          }
+          officialInstruction={TASK1_OFFICIAL_INSTRUCTION}
+          sourceNote="Exam-style, original wording"
+          minWords={150}
+          defaultTimerMinutes={20}
+          promptImage={
+            uploadedImage
+              ? { base64: uploadedImage.base64, mimeType: uploadedImage.mimeType }
+              : undefined
+          }
+          visualSlot={
+            uploadedImage ? (
+              <div
+                data-testid="task1-uploaded-preview"
+                className="overflow-hidden rounded-[24px] border border-[#EEEEEE] bg-white p-4"
+              >
+                <img
+                  src={uploadedImage.previewDataUrl}
+                  alt={uploadedImage.fileName}
+                  className="mx-auto max-h-[460px] w-auto rounded-xl object-contain"
+                />
+              </div>
+            ) : (
+              <div className="rounded-[24px] border border-dashed border-[#E2E2E2] bg-[#FAFAFA] p-8 text-center text-xs text-[#6B6B6B]">
+                {uiLocale === 'vi'
+                  ? 'Hãy tải ảnh biểu đồ/bản đồ/quy trình ở khung phía trên để xem ảnh và viết bài.'
+                  : 'Upload your chart, map, or process image above to preview it here while writing.'}
+              </div>
+            )
+          }
+          onDraftChanged={() => setStatusTick((t) => t + 1)}
+          onAttemptCompleted={handleAttemptCompleted}
+          renderFeedback={renderFeedback}
+        />
+      ) : (
+        <WritingWorkspace
+          task="task1"
+          promptId={activePrompt.id}
+          subtype={activePrompt.type}
+          topicOrTypeLabel={`Task 1 · ${TASK1_TYPE_LABELS[activePrompt.type]}`}
+          promptTitle={activePrompt.title}
+          promptText={activePrompt.prompt}
+          officialInstruction={TASK1_OFFICIAL_INSTRUCTION}
+          sourceNote={activePrompt.sourceNote}
+          minWords={150}
+          defaultTimerMinutes={20}
+          visualData={activePrompt.visual}
+          hiddenExaminerNotes={activePrompt.hiddenExaminerNotes}
+          visualSlot={<Task1VisualRenderer visual={activePrompt.visual} />}
+          navigatorSlot={
+            <TaskNavigator
+              categoryLabel={TASK1_TYPE_LABELS[selectedType]}
+              items={navItems}
+              activeId={activePrompt.id}
+              statusMap={statusMap}
+              onSelect={(id) => {
+                const found = promptsInType.find((p) => p.id === id);
+                if (found) activatePrompt(found);
+              }}
+              onPrev={handlePrev}
+              onNext={handleNext}
+              onRandom={handleShuffle}
+              practiceSet={practiceSet}
+              onStartPracticeSet={handleStartPracticeSet}
+              onExitPracticeSet={() => setPracticeSet(null)}
+              onAdvancePracticeSet={handleAdvancePracticeSet}
+            />
+          }
+          postGradingSlot={
+            <PostGradingNextBar
+              sameCategoryLabel={`Same type (${TASK1_TYPE_LABELS[selectedType]})`}
+              differentCategoryLabel="Different type"
+              onNextTask={handleNext}
+              onSameType={handleShuffle}
+              onRandom={() => {
+                const chosen = pickUnseenPrompt(
+                  allPrompts,
+                  mergedCompletedIds,
+                  activePrompt.id,
+                  Math.random,
+                  recentIds,
+                );
+                activatePrompt(chosen);
+              }}
+              onDifferentType={handleDifferentType}
+            />
+          }
+          onDraftChanged={() => setStatusTick((t) => t + 1)}
+          onAttemptCompleted={handleAttemptCompleted}
+          renderFeedback={renderFeedback}
+        />
+      )}
     </section>
   );
 }

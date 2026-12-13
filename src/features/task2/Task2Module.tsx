@@ -154,6 +154,8 @@ export function Task2Module({
   const [practiceSet, setPracticeSet] = useState<PracticeSetProgress | null>(null);
   const [isGeneratingGemini, setIsGeneratingGemini] = useState(false);
   const [geminiError, setGeminiError] = useState<string | null>(null);
+  const [customPromptMode, setCustomPromptMode] = useState(false);
+  const [customPromptDraft, setCustomPromptDraft] = useState('');
   const lastAppliedBriefKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -230,6 +232,7 @@ export function Task2Module({
   }, [allPromptIds, mergedCompletedIds, statusTick]);
 
   const activatePrompt = (item: Task2PromptItem) => {
+    setCustomPromptMode(false);
     if (item.topic !== selectedTopic) {
       setSelectedTopic(item.topic);
     }
@@ -238,6 +241,7 @@ export function Task2Module({
   };
 
   const handleSelectTopic = (topic: Task2Topic) => {
+    setCustomPromptMode(false);
     setSelectedTopic(topic);
     const pool = getTask2PromptsByTopic(topic, generatedPrompts);
     const first = pool[0];
@@ -409,6 +413,21 @@ export function Task2Module({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              data-testid="task2-custom-prompt-toggle"
+              aria-pressed={customPromptMode}
+              onClick={() => setCustomPromptMode((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-tight transition-colors ${
+                customPromptMode
+                  ? 'bg-[#0A0A0A] text-white'
+                  : 'border border-[#EDEDED] bg-[#F6F6F6] text-[#0A0A0A] hover:border-[#0A0A0A]'
+              }`}
+            >
+              <span aria-hidden="true">✎</span>
+              <span>{bookCopy.customTask2Prompt}</span>
+            </button>
+
+            <button
+              type="button"
               data-testid="task2-gemini-random"
               onClick={() => void handleGenerateGeminiPrompt('current_topic')}
               disabled={isGeneratingGemini}
@@ -473,11 +492,11 @@ export function Task2Module({
                 key={topic}
                 type="button"
                 role="tab"
-                aria-selected={isSelected}
+                aria-selected={!customPromptMode && isSelected}
                 data-testid={`task2-topic-${slug}`}
                 onClick={() => handleSelectTopic(topic)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-tight transition-colors ${
-                  isSelected
+                  !customPromptMode && isSelected
                     ? 'bg-[#0A0A0A] text-white'
                     : 'bg-[#F6F6F6] text-[#0A0A0A] hover:bg-[#EDEDED]'
                 }`}
@@ -487,59 +506,126 @@ export function Task2Module({
             );
           })}
         </div>
+
+        {/* Custom User-Written Task 2 Prompt Input */}
+        {customPromptMode && (
+          <div
+            data-testid="task2-custom-prompt-panel"
+            className="mt-4 space-y-2.5 rounded-[20px] border border-[#E5E5E5] bg-[#FAFAFA] p-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-bold text-[#0A0A0A]">
+                  {uiLocale === 'vi'
+                    ? 'Tự viết hoặc dán đề IELTS Writing Task 2 của bạn'
+                    : 'Write or paste your own IELTS Writing Task 2 prompt'}
+                </p>
+                <p className="text-[11px] text-[#6B6B6B]">
+                  {uiLocale === 'vi'
+                    ? 'Gemini sẽ tự động phân tích dạng câu hỏi và yêu cầu của đề bạn nhập để chấm và chữa bài sát nhất.'
+                    : 'Gemini will automatically analyse your custom prompt requirements before grading your essay.'}
+                </p>
+              </div>
+              {customPromptDraft.trim().length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setCustomPromptDraft('')}
+                  className="rounded-full border border-[#EDEDED] bg-white px-3 py-1 text-[11px] font-semibold text-[#0A0A0A] hover:border-[#0A0A0A]"
+                >
+                  {uiLocale === 'vi' ? 'Xóa đề' : 'Clear prompt'}
+                </button>
+              )}
+            </div>
+            <textarea
+              data-testid="task2-custom-prompt-textarea"
+              value={customPromptDraft}
+              onChange={(e) => setCustomPromptDraft(e.target.value)}
+              rows={3}
+              placeholder={
+                uiLocale === 'vi'
+                  ? 'VD: Some people believe that unpaid community service should be a compulsory part of high school programmes. To what extent do you agree or disagree?'
+                  : 'e.g. Some people believe that unpaid community service should be a compulsory part of high school programmes. To what extent do you agree or disagree?'
+              }
+              className="w-full rounded-2xl border border-[#E2E2E2] bg-white p-3.5 text-sm leading-relaxed text-[#0A0A0A] placeholder:text-[#6B6B6B]/70 focus:border-[#0A0A0A] focus:outline-none"
+            />
+          </div>
+        )}
       </div>
 
       {/* Shared Split Writing Workspace */}
-      <WritingWorkspace
-        task="task2"
-        promptId={activePrompt.id}
-        subtype={activePrompt.questionType}
-        topicOrTypeLabel={`${activePrompt.topic} · ${questionTypeLabel}`}
-        promptTitle={questionTypeLabel}
-        promptText={activePrompt.prompt}
-        officialInstruction={TASK2_OFFICIAL_INSTRUCTION}
-        sourceNote={activePrompt.sourceNote}
-        minWords={250}
-        defaultTimerMinutes={40}
-        presetTargetBand={pinnedLabBrief?.targetBand}
-        navigatorSlot={
-          <TaskNavigator
-            categoryLabel={selectedTopic}
-            items={navItems}
-            activeId={activePrompt.id}
-            statusMap={statusMap}
-            onSelect={(id) => {
-              const found = promptsInTopic.find((p) => p.id === id);
-              if (found) activatePrompt(found);
-            }}
-            onPrev={handlePrev}
-            onNext={handleNext}
-            onRandom={handleRandomInTopic}
-            practiceSet={practiceSet}
-            onStartPracticeSet={handleStartPracticeSet}
-            onExitPracticeSet={() => setPracticeSet(null)}
-            onAdvancePracticeSet={handleNext}
-          />
-        }
-        pinnedContextSlot={
-          pinnedLabBrief && pinnedLabBrief.topic === selectedTopic ? (
-            <PinnedLabBriefCard brief={pinnedLabBrief} onClear={onClearPinnedLabBrief} />
-          ) : undefined
-        }
-        postGradingSlot={
-          <PostGradingNextBar
-            sameCategoryLabel="Same topic"
-            differentCategoryLabel="Different topic"
-            onNextTask={handleNext}
-            onSameType={handleRandomInTopic}
-            onRandom={handleSurpriseMe}
-            onDifferentType={handleDifferentTopic}
-          />
-        }
-        onDraftChanged={() => setStatusTick((t) => t + 1)}
-        onAttemptCompleted={handleAttemptCompleted}
-        renderFeedback={renderFeedback}
-      />
+      {customPromptMode ? (
+        <WritingWorkspace
+          task="task2"
+          promptId="custom-t2-prompt"
+          subtype="custom"
+          topicOrTypeLabel={uiLocale === 'vi' ? 'Task 2 · Đề tự nhập' : 'Task 2 · Custom Prompt'}
+          promptTitle={uiLocale === 'vi' ? 'Đề bài của bạn' : 'Your Custom Task 2 Prompt'}
+          promptText={
+            customPromptDraft.trim() ||
+            (uiLocale === 'vi'
+              ? 'Hãy nhập đề bài IELTS Writing Task 2 vào khung phía trên trước khi nộp bài.'
+              : 'Enter your IELTS Writing Task 2 prompt in the box above before submitting.')
+          }
+          officialInstruction={TASK2_OFFICIAL_INSTRUCTION}
+          sourceNote="Exam-style, original wording"
+          minWords={250}
+          defaultTimerMinutes={40}
+          onDraftChanged={() => setStatusTick((t) => t + 1)}
+          onAttemptCompleted={handleAttemptCompleted}
+          renderFeedback={renderFeedback}
+        />
+      ) : (
+        <WritingWorkspace
+          task="task2"
+          promptId={activePrompt.id}
+          subtype={activePrompt.questionType}
+          topicOrTypeLabel={`${activePrompt.topic} · ${questionTypeLabel}`}
+          promptTitle={questionTypeLabel}
+          promptText={activePrompt.prompt}
+          officialInstruction={TASK2_OFFICIAL_INSTRUCTION}
+          sourceNote={activePrompt.sourceNote}
+          minWords={250}
+          defaultTimerMinutes={40}
+          presetTargetBand={pinnedLabBrief?.targetBand}
+          navigatorSlot={
+            <TaskNavigator
+              categoryLabel={selectedTopic}
+              items={navItems}
+              activeId={activePrompt.id}
+              statusMap={statusMap}
+              onSelect={(id) => {
+                const found = promptsInTopic.find((p) => p.id === id);
+                if (found) activatePrompt(found);
+              }}
+              onPrev={handlePrev}
+              onNext={handleNext}
+              onRandom={handleRandomInTopic}
+              practiceSet={practiceSet}
+              onStartPracticeSet={handleStartPracticeSet}
+              onExitPracticeSet={() => setPracticeSet(null)}
+              onAdvancePracticeSet={handleNext}
+            />
+          }
+          pinnedContextSlot={
+            pinnedLabBrief && pinnedLabBrief.topic === selectedTopic ? (
+              <PinnedLabBriefCard brief={pinnedLabBrief} onClear={onClearPinnedLabBrief} />
+            ) : undefined
+          }
+          postGradingSlot={
+            <PostGradingNextBar
+              sameCategoryLabel="Same topic"
+              differentCategoryLabel="Different topic"
+              onNextTask={handleNext}
+              onSameType={handleRandomInTopic}
+              onRandom={handleSurpriseMe}
+              onDifferentType={handleDifferentTopic}
+            />
+          }
+          onDraftChanged={() => setStatusTick((t) => t + 1)}
+          onAttemptCompleted={handleAttemptCompleted}
+          renderFeedback={renderFeedback}
+        />
+      )}
     </section>
   );
 }

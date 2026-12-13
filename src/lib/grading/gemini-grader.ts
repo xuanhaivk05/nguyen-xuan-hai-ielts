@@ -87,6 +87,7 @@ async function callGeminiModelOnce(
   systemInstruction: string,
   contents: string,
   timeoutMs: number,
+  promptImage?: GradeRequest['promptImage'],
 ): Promise<string> {
   const abortSignal = AbortSignal.timeout(timeoutMs);
   let timerId: ReturnType<typeof setTimeout> | undefined;
@@ -98,13 +99,13 @@ async function callGeminiModelOnce(
   });
 
   // In @google/genai >= 3.0.0, default apiVersion is 'v1' (for Interactions API),
-  // whereas models.generateContent with systemInstruction requires 'v1beta'.
+  // whereas models.generateContent with systemInstruction or inlineData requires 'v1beta'.
   const v1Client = new GoogleGenAI({ apiKey });
   const v1BetaClient = new GoogleGenAI({ apiKey, apiVersion: 'v1beta' });
   const interactionsCreate = (v1Client as unknown as MaybeInteractionsClient).interactions?.create;
 
   const runCall = async (): Promise<string> => {
-    if (typeof interactionsCreate === 'function') {
+    if (!promptImage && typeof interactionsCreate === 'function') {
       try {
         const isModernThinkingModel = /^gemini-(4-|3\.5-)/i.test(model);
         const interaction = await interactionsCreate.call(
@@ -133,9 +134,21 @@ async function callGeminiModelOnce(
       abortSignal,
     };
 
+    const multimodalContents = promptImage
+      ? [
+          { text: contents },
+          {
+            inlineData: {
+              mimeType: promptImage.mimeType,
+              data: promptImage.base64,
+            },
+          },
+        ]
+      : contents;
+
     const response = await v1BetaClient.models.generateContent({
       model,
-      contents,
+      contents: multimodalContents,
       config,
     });
     return response?.text ?? '';
@@ -297,6 +310,7 @@ export async function gradeEssay(
         systemInstruction,
         userPrompt,
         timeoutMs,
+        req.promptImage,
       );
     } catch (error) {
       if (error instanceof GradeTimeoutError) {

@@ -361,6 +361,47 @@ describe('POST /api/grade Route Handler', () => {
     expect(parsed.geminiFeedback).toContain('Band 8.0');
   });
 
+  it('sends uploaded Task 1 promptImage as multimodal inlineData to Gemini for grading', async () => {
+    process.env.GEMINI_API_KEY = 'AIzaSy_IMAGE_TEST_KEY';
+
+    generateContentMock.mockResolvedValueOnce({
+      text: [
+        'SCORES: TA=7.5 | CC=7.5 | LR=7.0 | GRA=7.5',
+        '',
+        'Đã xem biểu đồ từ ảnh tải lên. Bài viết mô tả chính xác các mốc số liệu chính.',
+      ].join('\n'),
+    });
+
+    const response = await POST(
+      makeJsonRequest({
+        task: 'task1',
+        subtype: 'custom_image',
+        prompt: 'Custom Task 1 image prompt uploaded by candidate.',
+        promptImage: {
+          base64:
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+          mimeType: 'image/png',
+        },
+        essay: SAMPLE_ESSAY,
+        targetBand: 7.5,
+      }),
+    );
+    expect(response.status).toBe(200);
+
+    const callArg = generateContentMock.mock.calls[0]?.[0] as {
+      contents?: unknown[];
+      config?: { systemInstruction?: string };
+    };
+    expect(Array.isArray(callArg.contents)).toBe(true);
+    expect(callArg.contents?.[1]).toEqual({
+      inlineData: {
+        mimeType: 'image/png',
+        data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+      },
+    });
+    expect(callArg.config?.systemInstruction).toMatch(/UPLOADED TASK 1 IMAGE AUDIT/);
+  });
+
   it('returns 504 when Gemini request times out via AbortSignal', async () => {
     process.env.GEMINI_API_KEY = 'AIzaSy_TIMEOUT_TEST_KEY';
     const timeoutErr = new Error('The operation was aborted due to timeout');
