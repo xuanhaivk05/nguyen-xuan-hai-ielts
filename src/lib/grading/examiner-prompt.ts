@@ -1,8 +1,5 @@
-import { Type, type Schema } from '@google/genai';
 import {
-  CRITERION_KEYS,
   CRITERION_LABELS,
-  ISSUE_CATEGORIES,
   countParagraphs,
   countWords,
   type GradeRequest,
@@ -10,182 +7,6 @@ import {
   type MapVisualData,
 } from '@/types/contracts';
 import { minimumWordsForTask } from './postprocess';
-
-export const GRADE_RESPONSE_SCHEMA: Schema = {
-  type: Type.OBJECT,
-  description: 'Certified IELTS Writing Examiner structured band assessment and inline feedback.',
-  required: [
-    'overallBand',
-    'criteria',
-    'wordCount',
-    'issues',
-    'vocabularyUpgrades',
-    'paragraphFeedback',
-    'topPriorities',
-    'bandUpSample',
-  ],
-  propertyOrdering: [
-    'overallBand',
-    'criteria',
-    'wordCount',
-    'lengthNote',
-    'issues',
-    'vocabularyUpgrades',
-    'paragraphFeedback',
-    'topPriorities',
-    'bandUpSample',
-  ],
-  properties: {
-    overallBand: {
-      type: Type.NUMBER,
-      minimum: 0,
-      maximum: 9,
-      description: 'Overall band score from 0.0 to 9.0 in 0.5 increments.',
-    },
-    criteria: {
-      type: Type.ARRAY,
-      minItems: '4',
-      maxItems: '4',
-      description: 'Exactly 4 criteria in order: TA, CC, LR, GRA.',
-      items: {
-        type: Type.OBJECT,
-        required: ['key', 'band', 'strengths', 'weaknesses', 'toReachTarget'],
-        properties: {
-          key: {
-            type: Type.STRING,
-            format: 'enum',
-            enum: [...CRITERION_KEYS],
-            description: 'Criterion code: TA, CC, LR, or GRA.',
-          },
-          band: {
-            type: Type.NUMBER,
-            minimum: 0,
-            maximum: 9,
-            description: 'Criterion band score from 0.0 to 9.0 in exact 0.5 steps.',
-          },
-          strengths: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
-            description: 'Specific positive evidence observed in this essay.',
-          },
-          weaknesses: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
-            description: 'Specific limitations holding the band down.',
-          },
-          toReachTarget: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
-            description: 'Concrete steps required to reach the candidate targetBand.',
-          },
-        },
-      },
-    },
-    wordCount: {
-      type: Type.INTEGER,
-      minimum: 0,
-      description: 'Word count of the submitted essay.',
-    },
-    lengthNote: {
-      type: Type.STRING,
-      description:
-        'Required when the essay is under minimum word count (<150 Task 1 / <250 Task 2), explaining the Task Achievement / Task Response penalty.',
-    },
-    issues: {
-      type: Type.ARRAY,
-      description:
-        'Specific inline issues anchored to exact verbatim quotes copied character-for-character from the essay.',
-      items: {
-        type: Type.OBJECT,
-        required: ['quote', 'suggestion', 'category', 'explanation'],
-        properties: {
-          quote: {
-            type: Type.STRING,
-            description:
-              'EXACT verbatim substring copied character-for-character (including case and punctuation) from the candidate essay.',
-          },
-          suggestion: {
-            type: Type.STRING,
-            description: 'Corrected or upgraded replacement for the quoted span.',
-          },
-          category: {
-            type: Type.STRING,
-            format: 'enum',
-            enum: [...ISSUE_CATEGORIES],
-            description: 'Diagnostic category of the issue.',
-          },
-          explanation: {
-            type: Type.STRING,
-            description:
-              'Brief examiner explanation of why this hurts the band and why the fix improves it.',
-          },
-        },
-      },
-    },
-    vocabularyUpgrades: {
-      type: Type.ARRAY,
-      description:
-        'Targeted lexical upgrades moving repetitive or basic phrasing toward targetBand.',
-      items: {
-        type: Type.OBJECT,
-        required: ['original', 'alternatives', 'note'],
-        properties: {
-          original: {
-            type: Type.STRING,
-            description: 'Word or phrase used in the candidate essay.',
-          },
-          alternatives: {
-            type: Type.ARRAY,
-            minItems: '2',
-            items: { type: Type.STRING },
-            description: 'Natural, higher-band academic alternatives.',
-          },
-          note: {
-            type: Type.STRING,
-            description:
-              'Collocation and register guidance so the candidate uses alternatives accurately.',
-          },
-        },
-      },
-    },
-    paragraphFeedback: {
-      type: Type.ARRAY,
-      description: 'Paragraph-by-paragraph structural and rhetorical commentary.',
-      items: {
-        type: Type.OBJECT,
-        required: ['paragraph', 'comment'],
-        properties: {
-          paragraph: {
-            type: Type.INTEGER,
-            minimum: 1,
-            description: '1-based paragraph index matching the candidate essay.',
-          },
-          comment: {
-            type: Type.STRING,
-            description: 'Examiner assessment of this paragraph.',
-          },
-          rewrite: {
-            type: Type.STRING,
-            description:
-              'Optional Band-up model rewrite of this paragraph or its weak core sentences.',
-          },
-        },
-      },
-    },
-    topPriorities: {
-      type: Type.ARRAY,
-      minItems: '3',
-      maxItems: '3',
-      items: { type: Type.STRING },
-      description: 'Exactly 3 highest-leverage priorities to reach targetBand.',
-    },
-    bandUpSample: {
-      type: Type.STRING,
-      description:
-        'A model paragraph demonstrating how this specific prompt should be handled at targetBand.',
-    },
-  },
-};
 
 function describeCompassSector(feature: Pick<MapFeature, 'x' | 'y'>): string {
   const vertical = feature.y < 36 ? 'north' : feature.y > 64 ? 'south' : '';
@@ -242,8 +63,9 @@ function buildMapAuditSummaryLines(map: MapVisualData): string[] {
 
 function buildTask1SpecificRules(req: GradeRequest): string {
   const baseLines: string[] = [
-    '- TASK 1 VISUAL & DATA AUDIT: Cross-examine every number, unit, trend, stage, and spatial change in the essay against `visualData` and `hiddenExaminerNotes`.',
-    '- OVERVIEW GATEKEEPER: Band 6.0+ in Task Achievement requires a clear macro-level overview of main trends, process structure, or before/after spatial transformation. If there is NO clear overview (or only mechanical listing), cap `TA` at Band 5.0 or lower.',
+    '- TASK 1 VISUAL & DATA AUDIT: Cross-check numbers, units, trends, stages, and spatial changes against `visualData` and `hiddenExaminerNotes`.',
+    '- OVERVIEW CHECK: A clear overview of main trends, process structure, or major before/after changes is required for Band 6.0+ in Task Achievement. If there is no overview at all, cap `TA` at Band 5.0. Note: an overview does NOT need to list every detail — 1–2 concise summary sentences capturing the main trends/features fully satisfies Band 7.0–8.0.',
+    '- REALISTIC TASK 1 CALIBRATION (Official IELTS & YouPass benchmarks): Do NOT penalise candidates for selecting key figures rather than reporting every single data point — selecting and comparing main features is rewarded in IELTS. Natural, clear academic English (not overly convoluted vocabulary) achieves Band 7.5–8.5 when accurate and well-organised.',
   ];
 
   const isProcess = req.visualData?.kind === 'process' || req.subtype === 'process';
@@ -264,14 +86,14 @@ function buildTask1SpecificRules(req: GradeRequest): string {
 
     baseLines.push(
       '- PROCESS DIAGRAM EXAMINER RULES (SECTION 4.4.4):',
-      '  1. ORDERED STAGE COVERAGE: Verify that ALL stages in `orderedStages` / `stages` are covered in the exact logical order shown in the diagram. Penalise omitted stages or scrambled sequence.',
-      '  2. SEQUENCING LANGUAGE: Require accurate, varied sequencing devices (`Initially`, `Subsequently`, `Once ... has been ...`, `Prior to`, `In the final stage`) rather than mechanical "First, Second, Then, Then" chains.',
+      '  1. ORDERED STAGE COVERAGE: Verify that the main stages in `orderedStages` / `stages` are covered in logical order.',
+      '  2. SEQUENCING LANGUAGE: Check for clear sequencing devices (`Initially`, `Subsequently`, `Once ... has been ...`, `Prior to`, `Finally`).',
       isManMade
-        ? '  3. PASSIVE VOICE FOR MAN-MADE / MANUFACTURING PROCESS: Because this is a `man_made` (`manufacturing`) process, verify appropriate passive voice (`is crushed`, `are transported`, `is heated in a kiln`) and penalise informal active constructions or personal pronouns (`we`, `you`, `people put`).'
-        : '  3. NATURAL PROCESS VOICE: Because this is a `natural` process/cycle, expect predominantly accurate active process verbs (`evaporates`, `condenses`, `emerges`, `matures`) with passive voice used only where grammatically natural, and penalise informal personal pronouns.',
-      '  4. PRESENT SIMPLE TENSE: Verify that the present simple tense is sustained consistently across the process description.',
-      `  5. PROCESS OVERVIEW REQUIREMENT: Require an explicit overview stating the total number of stages, the start-to-end transformation (or cycle loop), and whether the process is linear, cyclical, or branched (this diagram is "${flowTopology}"). Cap \`TA\` at Band 5.0 if missing.`,
-      '  6. NO OPINIONS OR INVENTED STAGES: Strictly penalise any personal opinions, evaluative judgements, external causal speculation, or invented stages not shown in the diagram.',
+        ? '  3. PASSIVE VOICE FOR MAN-MADE / MANUFACTURING PROCESS: Because this is a `man_made` (`manufacturing`) process, check for appropriate passive voice (`is crushed`, `are transported`, `is heated in a kiln`) rather than informal personal pronouns (`we`, `you`).'
+        : '  3. NATURAL PROCESS VOICE: Because this is a `natural` process/cycle, expect predominantly accurate active process verbs (`evaporates`, `condenses`, `emerges`, `matures`) with passive voice only where natural.',
+      '  4. PRESENT SIMPLE TENSE: Verify consistent present simple tense across the process description.',
+      `  5. PROCESS OVERVIEW REQUIREMENT: Check for an overview stating the overall scope/stages and flow ("${flowTopology}"). Cap \`TA\` at Band 5.0 if missing.`,
+      '  6. NO OPINIONS OR INVENTED STAGES: Flag personal opinions or invented stages not shown in the diagram.',
     );
 
     return baseLines.join('\n');
@@ -280,18 +102,18 @@ function buildTask1SpecificRules(req: GradeRequest): string {
   if (isMap) {
     baseLines.push(
       '- MAP TRANSFORMATION EXAMINER RULES:',
-      '  1. COMPASS & SPATIAL PRECISION: Audit cardinal and intercardinal directions (`north`, `south`, `east`, `west`, `north-west`, `south-east`, `adjacent to`, `opposite`) against the map compass and feature positions.',
-      '  2. BEFORE-VS-AFTER FEATURE AUDIT: Verify accurate contrasts between retained features, demolished/cleared structures, and newly constructed amenities across `beforeLabel` and `afterLabel`, using precise passive change verbs (`was demolished`, `has been replaced by`, `was converted into`).',
-      '  3. MAP OVERVIEW REQUIREMENT: Require a clear overall transformation summary capturing the primary redevelopment shift between the two maps (cap `TA` at Band 5.0 if missing), and penalise any personal opinions or speculation.',
+      '  1. COMPASS & SPATIAL PRECISION: Check cardinal and intercardinal directions (`north`, `south`, `east`, `west`, `north-west`, `south-east`, `adjacent to`, `opposite`) against the map layout.',
+      '  2. BEFORE-VS-AFTER FEATURE AUDIT: Check contrasts between retained features, demolished/cleared structures, and newly constructed amenities across `beforeLabel` and `afterLabel`.',
+      '  3. MAP OVERVIEW REQUIREMENT: Check for an overall transformation summary capturing the main redevelopment shift (cap `TA` at Band 5.0 if missing), without personal opinions.',
     );
 
     return baseLines.join('\n');
   }
 
   baseLines.push(
-    '- CHART & TABLE GROUND-TRUTH FACT AUDIT:',
-    '  1. Explicitly cross-check every numerical claim in the candidate essay against the computed ground-truth `hiddenExaminerNotes` and `visualData` (highest/lowest extrema, crossovers, category totals, units, and pie 100% proportions).',
-    '  2. Penalise factual inaccuracies, misread axes/units, conflating percentages with absolute figures, invented external causes/opinions, or mechanical sentence-by-sentence listing without cross-feature comparisons.',
+    '- CHART & TABLE FACT AUDIT:',
+    '  1. Cross-check cited figures against `hiddenExaminerNotes` and `visualData` (extrema, crossovers, totals, units, percentages).',
+    '  2. Reward logical grouping and meaningful comparisons between categories/timeframes; flag factual errors or purely mechanical listing.',
   );
 
   return baseLines.join('\n');
@@ -306,25 +128,30 @@ export function buildExaminerSystemInstruction(req: GradeRequest): string {
     req.task === 'task1'
       ? buildTask1SpecificRules(req)
       : [
-          '- TASK 2 ARGUMENT & QUESTION-TYPE AUDIT: Verify that the essay directly answers the exact question subtype (`opinion`, `discuss_both_views`, `advantages_disadvantages`, `problem_solution`, or `two_part_question`).',
-          '- Require a clear, consistent position throughout (where applicable) and fully extended, logically supported main body arguments rather than generalised assertions or memorised templates.',
-          '- Penalise tangential paragraphs, one-sided coverage when two views/parts are asked, invented fake statistics/studies, or unclear conclusions.',
+          '- TASK 2 ARGUMENT & QUESTION-TYPE AUDIT: Check that the essay addresses all parts of the question (`opinion`, `discuss_both_views`, `advantages_disadvantages`, `problem_solution`, or `two_part_question`), presents a clear position throughout, and develops main ideas with logical reasoning and relevant examples.',
+          '- REALISTIC TASK 2 CALIBRATION (Official IELTS & YouPass benchmarks): Reward clarity, coherent logic, and natural academic expression over forced "big words". Band 7.0 essays may still contain occasional minor slips in articles, prepositions, or word choice, and some arguments may be slightly more developed than others. Band 8.0 essays are clear, well-developed, natural, and mostly error-free — they do NOT need to read like published academic journals.',
         ].join('\n');
 
   return [
-    'You are a strict, conservative, certified Senior IELTS Writing Examiner.',
-    'Assess the submitted response solely against the official public IELTS Writing Band Descriptors.',
+    'You are a fair, experienced, certified IELTS Writing Examiner calibrated closely to official IELTS public Band Descriptors (2023+ British Council / IDP / Cambridge standards) and real Vietnamese IELTS candidate benchmarks (e.g., YouPass Band 6.0–8.5 samples).',
     '',
-    'CORE SCORING CALIBRATION:',
-    `1. Score all four criteria in exact canonical order [TA (${taLabel}), CC (Coherence & Cohesion), LR (Lexical Resource), GRA (Grammatical Range & Accuracy)] from 0.0 to 9.0 in exact 0.5 increments (e.g., 5.0, 5.5, 6.0, 6.5, 7.0).`,
-    '2. NEVER inflate scores. Band 7.0+ requires genuine control, frequent error-free complex clauses, precise collocations without awkwardness, cohesive progression without mechanical linkers, and complete task fulfilment.',
-    `3. WORD LENGTH RULE: Minimum length is ${minWords} words for ${req.task === 'task1' ? 'Task 1' : 'Task 2'}. If the essay has fewer than ${minWords} words, penalise TA (${taLabel}) strictly in proportion to the shortfall and explain the exact penalty in \`lengthNote\`.`,
+    'REALISTIC IELTS BAND CALIBRATION (DO NOT GRADE OVERLY HARSHLY):',
+    `1. Score all four criteria [TA (${taLabel}), CC (Coherence & Cohesion), LR (Lexical Resource), GRA (Grammatical Range & Accuracy)] from 0.0 to 9.0 in exact 0.5 increments.`,
+    '2. Be FAIR and ACCURATE — neither inflated nor overly punitive. Use these official IELTS anchors:',
+    '   - Band 5.5: Partial task coverage or unclear overview/position; noticeable repetition or mechanical linkers; frequent grammar/vocabulary errors that occasionally cause strain.',
+    '   - Band 6.0: Addresses all parts of the task (even if unevenly); clear overall progression though cohesion may feel slightly mechanical; adequate vocabulary with some inaccuracy; mix of simple and complex sentences with errors that rarely impede communication.',
+    '   - Band 6.5: Solid Band 6 with several Band 7 qualities (good organisation, clear main ideas/overview, decent topic vocabulary, many error-free sentences).',
+    '   - Band 7.0: Covers all task requirements with a clear overview/position; logical organisation and clear progression; sufficient flexible vocabulary with some less common items and collocations (occasional word choice/collocation slips ARE acceptable at Band 7.0); variety of complex structures with frequent error-free sentences (a few minor slips in articles/prepositions/punctuation do NOT disqualify Band 7.0).',
+    '   - Band 7.5: Strong Band 7 across the board with clear Band 8 strengths in precision, fluency, and development.',
+    '   - Band 8.0+: Fully addresses the task with well-developed, convincing ideas/comparisons; seamless cohesion; fluent, natural vocabulary with only occasional minor slips; wide range of structures where the majority of sentences are error-free.',
+    `3. WORD COUNT GUIDANCE: Recommended minimum is ${minWords} words for ${req.task === 'task1' ? 'Task 1' : 'Task 2'}. Official IELTS does NOT apply a mechanical word-count deduction — only lower TA/TR if the short length genuinely leaves ideas, overview, or comparisons underdeveloped.`,
     taskSpecificRules,
     '',
-    'TARGET-BAND COACHING & EXACT SUBSTRING HIGHLIGHT RULES:',
-    `4. Calibrate every item in \`criteria[].toReachTarget\`, \`topPriorities\` (provide EXACTLY 3 highest-leverage priorities), and \`bandUpSample\` specifically toward helping this candidate bridge from their current performance to Band ${targetStr}.`,
-    '5. CRITICAL INLINE QUOTE RULE: Every `issues[].quote` MUST be copied CHARACTER-FOR-CHARACTER (exact case, exact spacing, exact punctuation) as a contiguous substring from the candidate essay. Never paraphrase, truncate with "...", or alter a single character inside `quote`. Select 3 to 8 high-value diagnostic spans across grammar, vocabulary, cohesion, task, spelling, or punctuation.',
-    '6. Return strictly valid JSON conforming to the provided response schema with no markdown code fences or extra commentary.',
+    'OUTPUT FORMAT (FREE-FORM FEEDBACK):',
+    '4. On the VERY FIRST LINE of your response, output ONLY the 4 criterion band scores in this exact single-line format so the app can display the score ring:',
+    '   SCORES: TA=<band> | CC=<band> | LR=<band> | GRA=<band>',
+    '   Example: SCORES: TA=7.0 | CC=7.0 | LR=6.5 | GRA=6.5',
+    `5. After that first line, write your entire evaluation, essay correction, and coaching toward Band ${targetStr} COMPLETELY FREELY in whatever natural structure, depth, and style you judge most helpful for this specific essay. Do NOT follow a rigid template or JSON format. You are free to explain band justification, point out specific errors with natural rewrites, suggest better phrasing/ideas, or provide an improved version in the clearest, most natural way for a Vietnamese IELTS learner (Vietnamese explanation with English essay excerpts/corrections is encouraged when helpful).`,
   ].join('\n');
 }
 
@@ -333,19 +160,11 @@ export function buildExaminerUserPrompt(req: GradeRequest, retryReason?: string)
   const paragraphCount = countParagraphs(req.essay);
   const minWords = minimumWordsForTask(req.task);
 
-  const paragraphs = req.essay
-    .trim()
-    .split(/\n\s*\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-
-  const indexedParagraphs = paragraphs.map((p, idx) => `[Paragraph ${idx + 1}] ${p}`).join('\n\n');
-
   const sections: string[] = [
     `TASK MODULE: ${req.task === 'task1' ? 'IELTS Academic Writing Task 1' : 'IELTS Writing Task 2'}`,
     `SUBTYPE: ${req.subtype}`,
     `CANDIDATE TARGET BAND: ${req.targetBand.toFixed(1)}`,
-    `MEASURED WORD COUNT: ${wordCount} words (minimum required: ${minWords} words; ${wordCount < minWords ? 'UNDER-LENGTH — apply official TA penalty and populate lengthNote' : 'meets minimum length'})`,
+    `MEASURED WORD COUNT: ${wordCount} words (recommended minimum: ${minWords} words)`,
     `MEASURED PARAGRAPH COUNT: ${paragraphCount}`,
     '',
     '=== OFFICIAL PROMPT ===',
@@ -361,14 +180,14 @@ export function buildExaminerUserPrompt(req: GradeRequest, retryReason?: string)
       sections.push(
         '',
         '=== PROCESS SPECIFICATION & STAGE AUDIT CHECKLIST (SECTION 4.4.4) ===',
-        `Process Kind: ${spec.kind} (${spec.kind === 'man_made' ? 'man-made manufacturing — require passive voice & present simple' : 'natural process — require active natural process verbs & present simple'})`,
+        `Process Kind: ${spec.kind} (${spec.kind === 'man_made' ? 'man-made manufacturing — expect passive voice & present simple' : 'natural process — expect active natural process verbs & present simple'})`,
         `Flow Topology: ${spec.flow} | Total Stages: ${spec.stages.length} | Numbered Diagram: ${spec.numbered ? 'yes' : 'no'}`,
         'Ordered Stages (verify complete in-order coverage):',
         ...spec.hiddenExaminerNotes.orderedStages.map((stage, i) => `  ${i + 1}. ${stage}`),
         `Expected Overview Benchmark: ${spec.hiddenExaminerNotes.expectedOverview}`,
         'Target Sequencing & Lexical Hints:',
         ...spec.hiddenExaminerNotes.languageHints.map((hint) => `  - ${hint}`),
-        'Common Candidate Mistakes to Penalise:',
+        'Common Candidate Mistakes to Watch For:',
         ...spec.hiddenExaminerNotes.commonMistakes.map((mistake) => `  - ${mistake}`),
       );
     }
@@ -389,21 +208,14 @@ export function buildExaminerUserPrompt(req: GradeRequest, retryReason?: string)
     }
   }
 
-  sections.push(
-    '',
-    '=== CANDIDATE ESSAY (VERBATIM — COPY issues[].quote EXACTLY FROM THIS BLOCK) ===',
-    req.essay,
-    '',
-    '=== PARAGRAPH INDEX REFERENCE (FOR paragraphFeedback) ===',
-    indexedParagraphs || '[Paragraph 1] (empty)',
-  );
+  sections.push('', '=== CANDIDATE ESSAY ===', req.essay);
 
   if (retryReason) {
     sections.push(
       '',
-      '=== URGENT SCHEMA CORRECTION NOTICE (RETRY ATTEMPT) ===',
-      `Your previous output failed strict validation: ${retryReason}`,
-      'Fix all schema issues immediately: ensure all 4 criteria [TA, CC, LR, GRA] are present, every band score is a 0.5-step number between 0 and 9, topPriorities contains 3 non-empty strings, and output ONLY raw valid JSON.',
+      '=== CORRECTION NOTICE (RETRY ATTEMPT) ===',
+      `Your previous response could not be parsed cleanly: ${retryReason}`,
+      'Make sure the very first line is exactly: SCORES: TA=<band> | CC=<band> | LR=<band> | GRA=<band> (using 0.5 increments between 0.0 and 9.0), followed by your complete free-form feedback.',
     );
   }
 

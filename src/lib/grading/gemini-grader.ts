@@ -1,12 +1,15 @@
 import { GoogleGenAI, type GenerateContentConfig } from '@google/genai';
-import { GradeResultSchema, type GradeRequest, type GradeResult } from '@/types/contracts';
-import { gradeDeterministically } from './deterministic-grader';
 import {
-  GRADE_RESPONSE_SCHEMA,
-  buildExaminerSystemInstruction,
-  buildExaminerUserPrompt,
-} from './examiner-prompt';
-import { postprocessGradeResult } from './postprocess';
+  GradeResultSchema,
+  calculateOverallBand,
+  countWords,
+  type CriterionKey,
+  type GradeRequest,
+  type GradeResult,
+} from '@/types/contracts';
+import { gradeDeterministically } from './deterministic-grader';
+import { buildExaminerSystemInstruction, buildExaminerUserPrompt } from './examiner-prompt';
+import { postprocessGradeResult, snapToHalfBand } from './postprocess';
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-pro';
 export const GEMINI_TIMEOUT_MS = 60_000;
@@ -100,39 +103,115 @@ async function callGeminiWithTimeout(
   }
 }
 
-function parseAndValidateCandidate(
+function extractBandFromText(text: string, patterns: RegExp[]): number | null {
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match?.[1]) {
+      const value = Number(match[1]);
+      if (Number.isFinite(value) && value >= 0 && value <= 9) {
+        return snapToHalfBand(value);
+      }
+    }
+  }
+  return null;
+}
+
+function parseFreeFormResponse(
   rawText: string,
+  req: GradeRequest,
 ): { ok: true; data: GradeResult } | { ok: false; reason: string } {
-  if (!rawText || rawText.trim().length === 0) {
+  const trimmed = rawText.trim();
+  if (!trimmed) {
     return { ok: false, reason: 'Empty response text returned by model.' };
   }
 
-  let parsedJson: unknown;
-  try {
-    parsedJson = JSON.parse(stripJsonCodeFences(rawText));
-  } catch (err) {
-    const detail = err instanceof Error ? err.message : 'Invalid JSON syntax';
-    return { ok: false, reason: `Malformed JSON output (${detail}).` };
+  // Backward compatibility: if the model (or a mock in tests) returned structured JSON, accept it.
+  const maybeJson = stripJsonCodeFences(trimmed);
+  if (maybeJson.startsWith('{') && maybeJson.endsWith('}')) {
+    try {
+      const parsedJson: unknown = JSON.parse(maybeJson);
+      const validation = GradeResultSchema.safeParse(parsedJson);
+      if (validation.success) {
+        const uniqueKeys = new Set(validation.data.criteria.map((c) => c.key));
+        if (uniqueKeys.size === 4) {
+          return { ok: true, data: validation.data };
+        }
+      }
+    } catch {
+      // Not valid JSON; proceed to free-form score parsing below.
+    }
   }
 
-  const validation = GradeResultSchema.safeParse(parsedJson);
-  if (!validation.success) {
-    const summary = validation.error.issues
-      .slice(0, 5)
-      .map((issue) => `${issue.path.join('.') || 'root'}: ${issue.message}`)
-      .join('; ');
-    return { ok: false, reason: `Zod schema validation failed (${summary}).` };
+  // Look for the canonical first-line score header:
+  // SCORES: TA=7.0 | CC=7.0 | LR=6.5 | GRA=6.5
+  const headerLineRegex =
+    /^\s*(?:\*{0,2})SCORES?\s*:(?:\*{0,2})\s*(?:TA|TR)\s*[:=]\s*([0-9](?:\.[05])?)\s*[|,;/]\s*CC\s*[:=]\s*([0-9](?:\.[05])?)\s*[|,;/]\s*LR\s*[:=]\s*([0-9](?:\.[05])?)\s*[|,;/]\s*GRA\s*[:=]\s*([0-9](?:\.[05])?)\s*$/im;
+
+  let ta: number | null = null;
+  let cc: number | null = null;
+  let lr: number | null = null;
+  let gra: number | null = null;
+  let feedbackBody = trimmed;
+
+  const headerMatch = trimmed.match(headerLineRegex);
+  if (headerMatch) {
+    ta = snapToHalfBand(Number(headerMatch[1]));
+    cc = snapToHalfBand(Number(headerMatch[2]));
+    lr = snapToHalfBand(Number(headerMatch[3]));
+    gra = snapToHalfBand(Number(headerMatch[4]));
+    feedbackBody = trimmed.replace(headerLineRegex, '').trim();
+  } else {
+    // Flexible fallback: extract TA/TR, CC, LR, GRA anywhere in the response.
+    ta = extractBandFromText(trimmed, [
+      /\b(?:TA|TR|Task\s+(?:Achievement|Response))\b[^\n0-9]{0,25}([0-9](?:\.[05])?)/i,
+    ]);
+    cc = extractBandFromText(trimmed, [
+      /\b(?:CC|Coherence\s*(?:&|and)\s*Cohesion)\b[^\n0-9]{0,25}([0-9](?:\.[05])?)/i,
+    ]);
+    lr = extractBandFromText(trimmed, [
+      /\b(?:LR|Lexical\s+Resource)\b[^\n0-9]{0,25}([0-9](?:\.[05])?)/i,
+    ]);
+    gra = extractBandFromText(trimmed, [
+      /\b(?:GRA|Grammatical\s+Range\s*(?:&|and)\s*Accuracy)\b[^\n0-9]{0,25}([0-9](?:\.[05])?)/i,
+    ]);
   }
 
-  const uniqueKeys = new Set(validation.data.criteria.map((c) => c.key));
-  if (uniqueKeys.size !== 4) {
+  if (ta === null || cc === null || lr === null || gra === null) {
     return {
       ok: false,
-      reason: 'Criteria array must contain all 4 distinct keys: TA, CC, LR, and GRA.',
+      reason: 'Could not find all 4 criterion band scores (TA, CC, LR, GRA) in Gemini output.',
     };
   }
 
-  return { ok: true, data: validation.data };
+  if (!feedbackBody || feedbackBody.length < 20) {
+    return {
+      ok: false,
+      reason: 'Gemini returned scores without examiner feedback text.',
+    };
+  }
+
+  const scores: Record<CriterionKey, number> = { TA: ta, CC: cc, LR: lr, GRA: gra };
+  const overallBand = calculateOverallBand([ta, cc, lr, gra]);
+
+  const data: GradeResult = {
+    overallBand,
+    criteria: (['TA', 'CC', 'LR', 'GRA'] as const).map((key) => ({
+      key,
+      band: scores[key],
+      strengths: [],
+      weaknesses: [],
+      toReachTarget: [],
+    })),
+    wordCount: countWords(req.essay),
+    geminiFeedback: feedbackBody,
+    issues: [],
+    vocabularyUpgrades: [],
+    paragraphFeedback: [],
+    topPriorities: [],
+    bandUpSample: '',
+  };
+
+  return { ok: true, data };
 }
 
 export async function gradeEssay(
@@ -157,11 +236,10 @@ export async function gradeEssay(
   const ai = new GoogleGenAI({ apiKey });
   const systemInstruction = buildExaminerSystemInstruction(req);
 
+  // Free-form mode: no forced JSON responseSchema so Gemini writes natural, unconstrained feedback.
   const baseConfig: GenerateContentConfig = {
     systemInstruction,
-    temperature: 0.2,
-    responseMimeType: 'application/json',
-    responseSchema: GRADE_RESPONSE_SCHEMA,
+    temperature: 0.4,
   };
 
   let retryReason: string | undefined;
@@ -183,7 +261,7 @@ export async function gradeEssay(
       }
       throw error;
     }
-    const outcome = parseAndValidateCandidate(rawText);
+    const outcome = parseFreeFormResponse(rawText, req);
 
     if (outcome.ok) {
       return postprocessGradeResult(outcome.data, req);

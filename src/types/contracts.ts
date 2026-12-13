@@ -379,9 +379,9 @@ const BandHalfStepSchema = z
 export const GradeCriterionSchema = z.object({
   key: z.enum(CRITERION_KEYS),
   band: BandHalfStepSchema,
-  strengths: z.array(z.string()),
-  weaknesses: z.array(z.string()),
-  toReachTarget: z.array(z.string()),
+  strengths: z.array(z.string()).default([]),
+  weaknesses: z.array(z.string()).default([]),
+  toReachTarget: z.array(z.string()).default([]),
 });
 
 export const GradeIssueSchema = z.object({
@@ -408,11 +408,13 @@ export const GradeResultSchema = z.object({
   criteria: z.array(GradeCriterionSchema).length(4),
   wordCount: z.number().int().nonnegative(),
   lengthNote: z.string().optional(),
-  issues: z.array(GradeIssueSchema),
-  vocabularyUpgrades: z.array(VocabularyUpgradeSchema),
-  paragraphFeedback: z.array(ParagraphFeedbackSchema),
-  topPriorities: z.array(z.string().min(1)).min(1).max(5),
-  bandUpSample: z.string().min(1),
+  /** Free-form examiner feedback written naturally by Gemini without a forced template. */
+  geminiFeedback: z.string().optional(),
+  issues: z.array(GradeIssueSchema).default([]),
+  vocabularyUpgrades: z.array(VocabularyUpgradeSchema).default([]),
+  paragraphFeedback: z.array(ParagraphFeedbackSchema).default([]),
+  topPriorities: z.array(z.string().min(1)).max(5).default([]),
+  bandUpSample: z.string().default(''),
 });
 
 export type GradeResult = {
@@ -426,6 +428,7 @@ export type GradeResult = {
   }[];
   wordCount: number;
   lengthNote?: string;
+  geminiFeedback?: string;
   issues: {
     quote: string;
     suggestion: string;

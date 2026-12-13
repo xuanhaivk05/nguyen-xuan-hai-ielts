@@ -307,6 +307,33 @@ describe('POST /api/grade Route Handler', () => {
     expect(Number(throttled.headers.get('Retry-After'))).toBeGreaterThan(0);
   });
 
+  it('parses free-form Gemini examiner feedback with SCORES header and computes overall band', async () => {
+    process.env.GEMINI_API_KEY = 'AIzaSy_FREEFORM_TEST_KEY';
+
+    generateContentMock.mockResolvedValueOnce({
+      text: [
+        'SCORES: TA=7.0 | CC=7.5 | LR=7.0 | GRA=6.5',
+        '',
+        '## Đánh giá tổng quan',
+        'Bài viết trả lời **đúng trọng tâm** câu hỏi và có bố cục rõ ràng.',
+        '',
+        '- Điểm mạnh: Lập luận mạch lạc, ví dụ tự nhiên.',
+        '- Cần cải thiện: Kiểm tra lại mạo từ ở đoạn 2.',
+      ].join('\n'),
+    });
+
+    const response = await POST(makeJsonRequest(createValidGradeRequest()));
+    expect(response.status).toBe(200);
+
+    const parsed = (await response.json()) as GradeResult;
+    // Mean of [7.0, 7.5, 7.0, 6.5] = 7.0
+    expect(parsed.overallBand).toBe(7.0);
+    expect(parsed.criteria.map((c) => c.band)).toEqual([7.0, 7.5, 7.0, 6.5]);
+    expect(parsed.geminiFeedback).toContain('Đánh giá tổng quan');
+    expect(parsed.geminiFeedback).not.toContain('SCORES:');
+    expect(parsed.topPriorities).toEqual([]);
+  });
+
   it('returns 504 when Gemini request times out via AbortSignal', async () => {
     process.env.GEMINI_API_KEY = 'AIzaSy_TIMEOUT_TEST_KEY';
     const timeoutErr = new Error('The operation was aborted due to timeout');
@@ -349,6 +376,29 @@ describe('FeedbackPanel UI & Inline Highlights', () => {
     expect(
       screen.getByText('More precise academic noun phrasing strengthens Lexical Resource.'),
     ).toBeInTheDocument();
+  });
+
+  it('renders free-form Gemini commentary cleanly without legacy rigid cards', () => {
+    const freeFormResult = createSampleGradeResult({
+      overallBand: 7.0,
+      geminiFeedback:
+        '## Nhận xét tổng quan\n\nBài viết đạt **Band 7.0** tự nhiên.\n\n- Mở bài paraphrase tốt.\n- Thân bài cần thêm ví dụ cụ thể.',
+      issues: [],
+      vocabularyUpgrades: [],
+      paragraphFeedback: [],
+      topPriorities: [],
+      bandUpSample: '',
+    });
+
+    render(
+      <FeedbackPanel task="task2" essay={SAMPLE_ESSAY} targetBand={7.5} result={freeFormResult} />,
+    );
+
+    const freeFormEl = screen.getByTestId('gemini-freeform-feedback');
+    expect(freeFormEl).toBeInTheDocument();
+    expect(screen.getByText('Nhận xét tổng quan')).toBeInTheDocument();
+    expect(freeFormEl).toHaveTextContent('Band 7.0');
+    expect(screen.queryByTestId('annotated-essay')).not.toBeInTheDocument();
   });
 });
 

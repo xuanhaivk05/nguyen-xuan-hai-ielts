@@ -24,7 +24,7 @@ function defaultLengthPenaltyNote(
   minWords: number,
 ): string {
   const criterionName = task === 'task1' ? 'Task Achievement' : 'Task Response';
-  return `Under minimum length (${wordCount}/${minWords} words). Official IELTS descriptors penalise ${criterionName} for under-length responses due to incomplete development and insufficient task coverage.`;
+  return `Under recommended minimum length (${wordCount}/${minWords} words). Official IELTS descriptors do not apply a mechanical word-count deduction, but shorter responses risk under-developing ideas and lowering ${criterionName}.`;
 }
 
 /**
@@ -50,10 +50,10 @@ export function normalizeCriteriaOrder(criteria: GradeResult['criteria']): Grade
     if (found) return found;
     return {
       key,
-      band: 5.0,
+      band: 5.5,
       strengths: [],
-      weaknesses: ['Insufficient evidence to award a higher band on this criterion.'],
-      toReachTarget: ['Develop fuller, error-free support aligned with the task prompt.'],
+      weaknesses: [],
+      toReachTarget: [],
     };
   });
 }
@@ -64,7 +64,7 @@ export function normalizeCriteriaOrder(criteria: GradeResult['criteria']): Grade
  * 2. Enforces canonical criterion order ['TA', 'CC', 'LR', 'GRA'] with valid 0.5-step bands.
  * 3. Recomputes overallBand via calculateOverallBand (.25 -> .5, .75 -> next whole band).
  * 4. Enforces lengthNote when under minimum word count (<150 Task 1 / <250 Task 2).
- * 5. Drops any inline issue whose quote is not an exact substring of the submitted essay.
+ * 5. Preserves free-form `geminiFeedback` verbatim when present, or filters exact quotes for legacy structured results.
  */
 export function postprocessGradeResult(
   raw: GradeResult,
@@ -92,17 +92,21 @@ export function postprocessGradeResult(
         ? trimmedLengthNote
         : undefined;
 
-  const validIssues = raw.issues.filter(
+  const trimmedGeminiFeedback = raw.geminiFeedback?.trim();
+  const isFreeForm = Boolean(trimmedGeminiFeedback && trimmedGeminiFeedback.length > 0);
+
+  const validIssues = (raw.issues ?? []).filter(
     (issue) => issue.quote.length > 0 && request.essay.includes(issue.quote),
   );
 
-  const cleanedPriorities = raw.topPriorities
+  const cleanedPriorities = (raw.topPriorities ?? [])
     .map((item) => item.trim())
     .filter(Boolean)
     .slice(0, 3);
 
-  const topPriorities =
-    cleanedPriorities.length > 0
+  const topPriorities = isFreeForm
+    ? cleanedPriorities
+    : cleanedPriorities.length > 0
       ? cleanedPriorities
       : [
           `Build fuller paragraph development aligned with Band ${request.targetBand.toFixed(1)}.`,
@@ -115,14 +119,15 @@ export function postprocessGradeResult(
     criteria,
     wordCount,
     ...(lengthNote ? { lengthNote } : {}),
+    ...(trimmedGeminiFeedback ? { geminiFeedback: trimmedGeminiFeedback } : {}),
     issues: validIssues,
-    vocabularyUpgrades: raw.vocabularyUpgrades.filter(
+    vocabularyUpgrades: (raw.vocabularyUpgrades ?? []).filter(
       (upgrade) =>
         upgrade.original.trim().length > 0 &&
         upgrade.alternatives.some((alt) => alt.trim().length > 0) &&
         upgrade.note.trim().length > 0,
     ),
-    paragraphFeedback: [...raw.paragraphFeedback]
+    paragraphFeedback: [...(raw.paragraphFeedback ?? [])]
       .sort((a, b) => a.paragraph - b.paragraph)
       .map((pf) => ({
         paragraph: pf.paragraph,
@@ -130,7 +135,7 @@ export function postprocessGradeResult(
         ...(pf.rewrite && pf.rewrite.trim().length > 0 ? { rewrite: pf.rewrite.trim() } : {}),
       })),
     topPriorities,
-    bandUpSample: raw.bandUpSample.trim(),
+    bandUpSample: (raw.bandUpSample ?? '').trim(),
   };
 
   return GradeResultSchema.parse(normalized);

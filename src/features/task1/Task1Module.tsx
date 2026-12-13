@@ -80,6 +80,8 @@ export function Task1Module({
   const [statusTick, setStatusTick] = useState(0);
   const [variationCounter, setVariationCounter] = useState(1);
   const [practiceSet, setPracticeSet] = useState<PracticeSetProgress | null>(null);
+  const [isGeneratingGemini, setIsGeneratingGemini] = useState(false);
+  const [geminiError, setGeminiError] = useState<string | null>(null);
 
   useEffect(() => {
     setLocalCompletedIds(readCompletedPromptIds());
@@ -187,6 +189,55 @@ export function Task1Module({
     activatePrompt(generated);
   };
 
+  const handleGenerateGeminiPrompt = async (mode: 'current_type' | 'any' = 'current_type') => {
+    if (isGeneratingGemini) return;
+    setIsGeneratingGemini(true);
+    setGeminiError(null);
+    try {
+      const response = await fetch('/api/prompts/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          task: 'task1',
+          task1Type: mode === 'any' ? 'any' : selectedType,
+          excludePrompts: allPrompts.slice(-8).map((p) => p.title),
+        }),
+      });
+      const body: unknown = await response.json().catch(() => null);
+      if (!response.ok) {
+        const msg =
+          body &&
+          typeof body === 'object' &&
+          'error' in body &&
+          typeof (body as { error?: unknown }).error === 'string'
+            ? (body as { error: string }).error
+            : 'Không thể tạo đề mới từ Gemini. Vui lòng thử lại.';
+        setGeminiError(msg);
+        return;
+      }
+
+      const rawPrompt =
+        body && typeof body === 'object' && 'prompt' in body
+          ? (body as { prompt: unknown }).prompt
+          : null;
+      const parsed = Task1PromptItemSchema.safeParse(rawPrompt);
+      if (!parsed.success) {
+        setGeminiError('Dữ liệu đề từ Gemini chưa hợp lệ. Vui lòng bấm thử lại.');
+        return;
+      }
+
+      const created = parsed.data;
+      const nextGenerated = [...generatedPrompts.filter((g) => g.id !== created.id), created];
+      setGeneratedPrompts(nextGenerated);
+      writeStoredGeneratedTask1(nextGenerated);
+      activatePrompt(created);
+    } catch {
+      setGeminiError('Lỗi kết nối khi gọi Gemini tạo đề mới.');
+    } finally {
+      setIsGeneratingGemini(false);
+    }
+  };
+
   const handleStartPracticeSet = (size: 3 | 5) => {
     const chosen: Task1PromptItem[] = [];
     const rotatedTypes = [...TASK1_TYPES];
@@ -236,8 +287,12 @@ export function Task1Module({
       promptsInType.map((p) => ({
         id: p.id,
         label: p.title,
-        sublabel: p.id.startsWith('gen-') ? 'Generated variation' : TASK1_TYPE_LABELS[p.type],
-        isGenerated: p.id.startsWith('gen-'),
+        sublabel: p.id.startsWith('gemini-')
+          ? 'Gemini generated'
+          : p.id.startsWith('gen-')
+            ? 'Generated variation'
+            : TASK1_TYPE_LABELS[p.type],
+        isGenerated: p.id.startsWith('gen-') || p.id.startsWith('gemini-'),
       })),
     [promptsInType],
   );
@@ -259,14 +314,37 @@ export function Task1Module({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-testid="task1-gemini-random"
+              onClick={() => void handleGenerateGeminiPrompt('current_type')}
+              disabled={isGeneratingGemini}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isGeneratingGemini ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-white/35 border-t-white"
+                  />
+                  <span>{bookCopy.generatingPrompt}</span>
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true">✦</span>
+                  <span>{bookCopy.geminiRandomPrompt}</span>
+                </>
+              )}
+            </button>
             {isGeneratableTask1Type(selectedType) && (
               <button
                 type="button"
                 data-testid="task1-new-variation"
                 onClick={handleNewVariation}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90"
+                disabled={isGeneratingGemini}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] disabled:opacity-50"
               >
-                <span aria-hidden="true">✦</span>
+                <span aria-hidden="true">◈</span>
                 <span>{bookCopy.newVariation}</span>
               </button>
             )}
@@ -274,13 +352,23 @@ export function Task1Module({
               type="button"
               data-testid="task1-shuffle"
               onClick={handleShuffle}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-white px-4 py-1.5 text-xs font-bold tracking-tight text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
+              disabled={isGeneratingGemini}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-white px-4 py-1.5 text-xs font-bold tracking-tight text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white disabled:opacity-50"
             >
               <span aria-hidden="true">⇄</span>
               <span>{bookCopy.shuffle}</span>
             </button>
           </div>
         </div>
+
+        {geminiError && (
+          <div
+            role="alert"
+            className="mt-3 rounded-xl border border-[#0A0A0A] bg-[#F6F6F6] px-3.5 py-2 text-xs font-medium text-[#0A0A0A]"
+          >
+            {geminiError}
+          </div>
+        )}
 
         {/* 7 Task 1 Type Filter Pills */}
         <div

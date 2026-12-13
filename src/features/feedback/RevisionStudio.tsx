@@ -153,6 +153,7 @@ export function RevisionStudio({
   const minWords = task === 'task1' ? 150 : 250;
   const hasChanges = revision.trim() !== essay.trim();
   const gap = Math.max(0, nextTarget - result.overallBand);
+  const hasStructuredSidebar = fixes.length > 0 || rewrites.length > 0 || checklist.length > 0;
 
   return (
     <section
@@ -174,8 +175,9 @@ export function RevisionStudio({
             Revise to raise your band
           </h4>
           <p className="max-w-xl text-sm leading-relaxed text-[#0A0A0A]/70">
-            Apply the examiner&apos;s fixes, swap in model paragraphs, tick off the checklist, then
-            re-grade your revision to measure the gain.
+            {hasStructuredSidebar
+              ? "Apply the examiner's fixes, swap in model paragraphs, tick off the checklist, then re-grade your revision to measure the gain."
+              : 'Revise your essay based on Gemini’s feedback above, then re-grade to measure your band improvement.'}
           </p>
         </div>
 
@@ -215,158 +217,164 @@ export function RevisionStudio({
         </div>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-        {/* LEFT: actionable fixes, rewrites, checklist */}
-        <div className="space-y-6">
-          {/* 1. Fix queue */}
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-bold tracking-tight text-[#0A0A0A]">
-                1 · Apply examiner fixes{' '}
-                <span className="font-medium text-[#6B6B6B]">
-                  ({appliedCount}/{fixes.length})
-                </span>
-              </p>
-              {fixes.length > 0 && (
-                <button
-                  type="button"
-                  data-testid="apply-all-fixes"
-                  onClick={applyAllFixes}
-                  disabled={pendingCount === 0 || isRegrading}
-                  className="rounded-full border border-[#0A0A0A] px-3 py-1 text-xs font-semibold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#0A0A0A]"
-                >
-                  Apply all
-                </button>
+      <div
+        className={`mt-6 grid gap-6 ${
+          hasStructuredSidebar ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]' : ''
+        }`}
+      >
+        {/* LEFT: actionable fixes, rewrites, checklist (only shown in structured feedback mode) */}
+        {hasStructuredSidebar && (
+          <div className="space-y-6">
+            {/* 1. Fix queue */}
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-bold tracking-tight text-[#0A0A0A]">
+                  1 · Apply examiner fixes{' '}
+                  <span className="font-medium text-[#6B6B6B]">
+                    ({appliedCount}/{fixes.length})
+                  </span>
+                </p>
+                {fixes.length > 0 && (
+                  <button
+                    type="button"
+                    data-testid="apply-all-fixes"
+                    onClick={applyAllFixes}
+                    disabled={pendingCount === 0 || isRegrading}
+                    className="rounded-full border border-[#0A0A0A] px-3 py-1 text-xs font-semibold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#0A0A0A]"
+                  >
+                    Apply all
+                  </button>
+                )}
+              </div>
+
+              {fixes.length === 0 ? (
+                <p className="mt-2 text-xs text-[#6B6B6B]">
+                  No inline fixes matched your text — use the checklist and rewrites below.
+                </p>
+              ) : (
+                <ul className="mt-3 space-y-2.5">
+                  {fixes.map((issue, idx) => {
+                    const state = fixState(idx);
+                    return (
+                      <li
+                        key={`${issue.quote}-${idx}`}
+                        data-testid="revision-fix"
+                        data-state={state}
+                        className={`rounded-[20px] border p-4 transition-colors ${
+                          state === 'applied'
+                            ? 'border-[#CEE3D5] bg-[#EEF5F0]'
+                            : 'border-[#EEEEEE] bg-[#F6F6F6]/60'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B6B6B]">
+                            {CATEGORY_LABELS[issue.category]}
+                          </span>
+                          {state === 'applied' ? (
+                            <span className="text-xs font-semibold text-[#23533A]">Applied ✓</span>
+                          ) : state === 'missing' ? (
+                            <span className="text-xs font-medium text-[#6B6B6B]">
+                              Edited manually
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              data-testid="apply-fix"
+                              onClick={() => applyFix(idx)}
+                              disabled={isRegrading}
+                              className="rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-semibold text-white hover:opacity-90 disabled:opacity-40"
+                            >
+                              Apply fix
+                            </button>
+                          )}
+                        </div>
+                        <p className="mt-2 text-sm text-[#7D2727] line-through decoration-[#7D2727]/50">
+                          {issue.quote}
+                        </p>
+                        <p className="mt-1 text-sm font-semibold text-[#23533A]">
+                          → {issue.suggestion}
+                        </p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#6B6B6B]">
+                          {issue.explanation}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
             </div>
 
-            {fixes.length === 0 ? (
-              <p className="mt-2 text-xs text-[#6B6B6B]">
-                No inline fixes matched your text — use the checklist and rewrites below.
-              </p>
-            ) : (
-              <ul className="mt-3 space-y-2.5">
-                {fixes.map((issue, idx) => {
-                  const state = fixState(idx);
-                  return (
+            {/* 2. Paragraph rewrites */}
+            {rewrites.length > 0 && (
+              <div>
+                <p className="text-sm font-bold tracking-tight text-[#0A0A0A]">
+                  2 · Swap in Band {formatBand(targetBand)} paragraphs{' '}
+                  <span className="font-medium text-[#6B6B6B]">({rewriteCount} used)</span>
+                </p>
+                <ul className="mt-3 space-y-2.5">
+                  {rewrites.map((pf) => (
                     <li
-                      key={`${issue.quote}-${idx}`}
-                      data-testid="revision-fix"
-                      data-state={state}
-                      className={`rounded-[20px] border p-4 transition-colors ${
-                        state === 'applied'
-                          ? 'border-[#CEE3D5] bg-[#EEF5F0]'
-                          : 'border-[#EEEEEE] bg-[#F6F6F6]/60'
-                      }`}
+                      key={pf.paragraph}
+                      className="rounded-[20px] border border-[#EEEEEE] bg-white p-4"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B6B6B]">
-                          {CATEGORY_LABELS[issue.category]}
+                        <span className="inline-flex h-6 items-center rounded-full bg-[#0A0A0A] px-2 text-[11px] font-bold text-white">
+                          ¶{pf.paragraph}
                         </span>
-                        {state === 'applied' ? (
-                          <span className="text-xs font-semibold text-[#23533A]">Applied ✓</span>
-                        ) : state === 'missing' ? (
-                          <span className="text-xs font-medium text-[#6B6B6B]">
-                            Edited manually
-                          </span>
-                        ) : (
-                          <button
-                            type="button"
-                            data-testid="apply-fix"
-                            onClick={() => applyFix(idx)}
-                            disabled={isRegrading}
-                            className="rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-semibold text-white hover:opacity-90 disabled:opacity-40"
-                          >
-                            Apply fix
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          data-testid="apply-rewrite"
+                          onClick={() => applyRewrite(pf.paragraph, pf.rewrite ?? '')}
+                          disabled={isRegrading || paragraphCount < pf.paragraph}
+                          className="rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1 text-[11px] font-semibold text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-40"
+                        >
+                          {appliedRewrites[pf.paragraph] ? 'Used ✓' : `Replace ¶${pf.paragraph}`}
+                        </button>
                       </div>
-                      <p className="mt-2 text-sm text-[#7D2727] line-through decoration-[#7D2727]/50">
-                        {issue.quote}
-                      </p>
-                      <p className="mt-1 text-sm font-semibold text-[#23533A]">
-                        → {issue.suggestion}
-                      </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#6B6B6B]">
-                        {issue.explanation}
-                      </p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#0A0A0A]/80">{pf.rewrite}</p>
                     </li>
-                  );
-                })}
-              </ul>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* 3. Target-band checklist */}
+            {checklist.length > 0 && (
+              <div>
+                <p className="text-sm font-bold tracking-tight text-[#0A0A0A]">
+                  {rewrites.length > 0 ? '3' : '2'} · Band {formatBand(nextTarget)} checklist{' '}
+                  <span className="font-medium text-[#6B6B6B]">
+                    ({checkedCount}/{checklist.length})
+                  </span>
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {checklist.map((item) => (
+                    <li key={item.id}>
+                      <label className="flex cursor-pointer items-start gap-3 rounded-2xl px-2 py-1.5 hover:bg-[#F6F6F6]">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(checked[item.id])}
+                          onChange={() =>
+                            setChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                          }
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-[#0A0A0A]"
+                        />
+                        <span className="text-xs leading-relaxed text-[#0A0A0A]">
+                          <span className="font-semibold text-[#6B6B6B]">
+                            {CRITERION_LABELS[item.key][task]}:{' '}
+                          </span>
+                          <span className={checked[item.id] ? 'text-[#6B6B6B] line-through' : ''}>
+                            {item.step}
+                          </span>
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
-
-          {/* 2. Paragraph rewrites */}
-          {rewrites.length > 0 && (
-            <div>
-              <p className="text-sm font-bold tracking-tight text-[#0A0A0A]">
-                2 · Swap in Band {formatBand(targetBand)} paragraphs{' '}
-                <span className="font-medium text-[#6B6B6B]">({rewriteCount} used)</span>
-              </p>
-              <ul className="mt-3 space-y-2.5">
-                {rewrites.map((pf) => (
-                  <li
-                    key={pf.paragraph}
-                    className="rounded-[20px] border border-[#EEEEEE] bg-white p-4"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-6 items-center rounded-full bg-[#0A0A0A] px-2 text-[11px] font-bold text-white">
-                        ¶{pf.paragraph}
-                      </span>
-                      <button
-                        type="button"
-                        data-testid="apply-rewrite"
-                        onClick={() => applyRewrite(pf.paragraph, pf.rewrite ?? '')}
-                        disabled={isRegrading || paragraphCount < pf.paragraph}
-                        className="rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3 py-1 text-[11px] font-semibold text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-40"
-                      >
-                        {appliedRewrites[pf.paragraph] ? 'Used ✓' : `Replace ¶${pf.paragraph}`}
-                      </button>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#0A0A0A]/80">{pf.rewrite}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* 3. Target-band checklist */}
-          {checklist.length > 0 && (
-            <div>
-              <p className="text-sm font-bold tracking-tight text-[#0A0A0A]">
-                {rewrites.length > 0 ? '3' : '2'} · Band {formatBand(nextTarget)} checklist{' '}
-                <span className="font-medium text-[#6B6B6B]">
-                  ({checkedCount}/{checklist.length})
-                </span>
-              </p>
-              <ul className="mt-3 space-y-2">
-                {checklist.map((item) => (
-                  <li key={item.id}>
-                    <label className="flex cursor-pointer items-start gap-3 rounded-2xl px-2 py-1.5 hover:bg-[#F6F6F6]">
-                      <input
-                        type="checkbox"
-                        checked={Boolean(checked[item.id])}
-                        onChange={() =>
-                          setChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
-                        }
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#0A0A0A]"
-                      />
-                      <span className="text-xs leading-relaxed text-[#0A0A0A]">
-                        <span className="font-semibold text-[#6B6B6B]">
-                          {CRITERION_LABELS[item.key][task]}:{' '}
-                        </span>
-                        <span className={checked[item.id] ? 'text-[#6B6B6B] line-through' : ''}>
-                          {item.step}
-                        </span>
-                      </span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
+        )}
 
         {/* RIGHT: editable revision + re-grade */}
         <div className="flex flex-col rounded-[24px] border border-[#EEEEEE] bg-[#FAFAFA] p-4 md:p-5">

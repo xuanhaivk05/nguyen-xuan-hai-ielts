@@ -23,6 +23,7 @@ export const COMPLETED_PROMPTS_STORAGE_KEY = 'nxh-ielts-completed-prompts' as co
 export const DRAFT_STORAGE_PREFIX = 'nxh-ielts-draft:' as const;
 export const RECENT_SHOWN_STORAGE_KEY = 'nxh-ielts-recent-shown-v1' as const;
 export const GENERATED_TASK1_STORAGE_KEY = 'nxh-ielts-generated-task1-v1' as const;
+export const GENERATED_TASK2_STORAGE_KEY = 'nxh-ielts-generated-task2-v1' as const;
 
 const MIN_BY_TASK1_TYPE: Record<Task1Type, number> = {
   line_graph: 6,
@@ -129,8 +130,15 @@ export function getTask1PromptsByType(
   return [...base, ...extras];
 }
 
-export function getTask2PromptsByTopic(topic: Task2Topic): Task2PromptItem[] {
-  return TASK2_PROMPTS.filter((item) => item.topic === topic);
+export function getTask2PromptsByTopic(
+  topic: Task2Topic,
+  extraItems: readonly Task2PromptItem[] = [],
+): Task2PromptItem[] {
+  const base = TASK2_PROMPTS.filter((item) => item.topic === topic);
+  const extras = extraItems.filter(
+    (item) => item.topic === topic && !base.some((b) => b.id === item.id),
+  );
+  return [...base, ...extras];
 }
 
 /**

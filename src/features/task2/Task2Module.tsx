@@ -9,6 +9,7 @@ import {
 import { WritingWorkspace } from '@/components/writing-workspace/WritingWorkspace';
 import { UI_COPY } from '@/lib/i18n/uiCopy';
 import {
+  GENERATED_TASK2_STORAGE_KEY,
   TASK2_PROMPTS,
   getTask2PromptsByTopic,
   pickRandomTask2InTopic,
@@ -25,12 +26,38 @@ import {
   SOURCE_NOTE_LITERAL,
   TASK2_QUESTION_TYPE_LABELS,
   TASK2_TOPICS,
+  Task2PromptItemSchema,
   type PinnedLabBrief,
   type SavedAttempt,
   type Task2ModuleProps,
   type Task2PromptItem,
   type Task2Topic,
 } from '@/types/contracts';
+
+function readStoredGeneratedTask2(): Task2PromptItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(GENERATED_TASK2_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .map((item) => Task2PromptItemSchema.safeParse(item))
+      .filter((r) => r.success)
+      .map((r) => r.data);
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredGeneratedTask2(items: Task2PromptItem[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(GENERATED_TASK2_STORAGE_KEY, JSON.stringify(items.slice(-40)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 const TASK2_OFFICIAL_INSTRUCTION =
   'Give reasons for your answer and include any relevant examples from your own knowledge or experience.';
@@ -109,7 +136,10 @@ export function Task2Module({
   const uiLocale = useStudioStore((s) => s.uiLocale);
   const bookCopy = UI_COPY[uiLocale].book;
   const defaultTopic: Task2Topic = TASK2_TOPICS[0];
-  const initialTopicPrompts = getTask2PromptsByTopic(defaultTopic);
+  const [generatedPrompts, setGeneratedPrompts] = useState<Task2PromptItem[]>(() =>
+    readStoredGeneratedTask2(),
+  );
+  const initialTopicPrompts = getTask2PromptsByTopic(defaultTopic, generatedPrompts);
 
   const [selectedTopic, setSelectedTopic] = useState<Task2Topic>(defaultTopic);
   const [selectedPromptId, setSelectedPromptId] = useState<string>(
@@ -122,10 +152,13 @@ export function Task2Module({
   const [recentIds, setRecentIds] = useState<string[]>(() => readRecentShownIds());
   const [statusTick, setStatusTick] = useState(0);
   const [practiceSet, setPracticeSet] = useState<PracticeSetProgress | null>(null);
+  const [isGeneratingGemini, setIsGeneratingGemini] = useState(false);
+  const [geminiError, setGeminiError] = useState<string | null>(null);
   const lastAppliedBriefKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     setLocalCompletedIds(readCompletedPromptIds());
+    setGeneratedPrompts(readStoredGeneratedTask2());
   }, []);
 
   // Sync topic & prompt when user clicks "Write my own version" from Idea Lab
@@ -164,13 +197,21 @@ export function Task2Module({
     return Array.from(combined);
   }, [propCompletedIds, localCompletedIds]);
 
+  const allPrompts = useMemo(
+    () => [
+      ...TASK2_PROMPTS,
+      ...generatedPrompts.filter((g) => !TASK2_PROMPTS.some((b) => b.id === g.id)),
+    ],
+    [generatedPrompts],
+  );
+
   const promptsInTopic = useMemo(() => {
-    const base = getTask2PromptsByTopic(selectedTopic);
+    const base = getTask2PromptsByTopic(selectedTopic, generatedPrompts);
     if (customLabPrompt && customLabPrompt.topic === selectedTopic) {
       return [...base, customLabPrompt];
     }
     return base;
-  }, [selectedTopic, customLabPrompt]);
+  }, [selectedTopic, generatedPrompts, customLabPrompt]);
 
   const activePrompt = useMemo(
     () => promptsInTopic.find((p) => p.id === selectedPromptId) ?? promptsInTopic[0]!,
@@ -178,8 +219,8 @@ export function Task2Module({
   );
 
   const allPromptIds = useMemo(
-    () => [...TASK2_PROMPTS.map((p) => p.id), ...(customLabPrompt ? [customLabPrompt.id] : [])],
-    [customLabPrompt],
+    () => [...allPrompts.map((p) => p.id), ...(customLabPrompt ? [customLabPrompt.id] : [])],
+    [allPrompts, customLabPrompt],
   );
 
   const statusMap = useMemo(() => {
@@ -198,11 +239,61 @@ export function Task2Module({
 
   const handleSelectTopic = (topic: Task2Topic) => {
     setSelectedTopic(topic);
-    const pool = getTask2PromptsByTopic(topic);
+    const pool = getTask2PromptsByTopic(topic, generatedPrompts);
     const first = pool[0];
     if (first) {
       setSelectedPromptId(first.id);
       setRecentIds(recordRecentShownId(first.id));
+    }
+  };
+
+  const handleGenerateGeminiPrompt = async (mode: 'current_topic' | 'any' = 'current_topic') => {
+    if (isGeneratingGemini) return;
+    setIsGeneratingGemini(true);
+    setGeminiError(null);
+    try {
+      const response = await fetch('/api/prompts/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          task: 'task2',
+          task2Topic: mode === 'any' ? 'any' : selectedTopic,
+          task2QuestionType: 'any',
+          excludePrompts: allPrompts.slice(-8).map((p) => p.prompt),
+        }),
+      });
+      const body: unknown = await response.json().catch(() => null);
+      if (!response.ok) {
+        const msg =
+          body &&
+          typeof body === 'object' &&
+          'error' in body &&
+          typeof (body as { error?: unknown }).error === 'string'
+            ? (body as { error: string }).error
+            : 'Không thể tạo đề mới từ Gemini. Vui lòng thử lại.';
+        setGeminiError(msg);
+        return;
+      }
+
+      const rawPrompt =
+        body && typeof body === 'object' && 'prompt' in body
+          ? (body as { prompt: unknown }).prompt
+          : null;
+      const parsed = Task2PromptItemSchema.safeParse(rawPrompt);
+      if (!parsed.success) {
+        setGeminiError('Dữ liệu đề từ Gemini chưa hợp lệ. Vui lòng bấm thử lại.');
+        return;
+      }
+
+      const created = parsed.data;
+      const nextGenerated = [...generatedPrompts.filter((g) => g.id !== created.id), created];
+      setGeneratedPrompts(nextGenerated);
+      writeStoredGeneratedTask2(nextGenerated);
+      activatePrompt(created);
+    } catch {
+      setGeminiError('Lỗi kết nối khi gọi Gemini tạo đề mới.');
+    } finally {
+      setIsGeneratingGemini(false);
     }
   };
 
@@ -294,6 +385,7 @@ export function Task2Module({
         id: p.id,
         label: TASK2_QUESTION_TYPE_LABELS[p.questionType],
         sublabel: p.prompt.slice(0, 72) + (p.prompt.length > 72 ? '…' : ''),
+        isGenerated: p.id.startsWith('gemini-'),
       })),
     [promptsInTopic],
   );
@@ -317,9 +409,33 @@ export function Task2Module({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              data-testid="task2-gemini-random"
+              onClick={() => void handleGenerateGeminiPrompt('current_topic')}
+              disabled={isGeneratingGemini}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isGeneratingGemini ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-white/35 border-t-white"
+                  />
+                  <span>{bookCopy.generatingPrompt}</span>
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true">✦</span>
+                  <span>{bookCopy.geminiRandomPrompt}</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
               data-testid="task2-random-topic"
               onClick={handleRandomInTopic}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+              disabled={isGeneratingGemini}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] disabled:opacity-50"
             >
               <span aria-hidden="true">⇄</span>
               <span>{bookCopy.randomInTopic}</span>
@@ -329,13 +445,23 @@ export function Task2Module({
               type="button"
               data-testid="task2-surprise-me"
               onClick={handleSurpriseMe}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-xs font-bold tracking-tight text-white transition-opacity hover:opacity-90"
+              disabled={isGeneratingGemini}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-white px-3.5 py-1.5 text-xs font-bold tracking-tight text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white disabled:opacity-50"
             >
-              <span aria-hidden="true">✦</span>
+              <span aria-hidden="true">↻</span>
               <span>{bookCopy.surpriseMe}</span>
             </button>
           </div>
         </div>
+
+        {geminiError && (
+          <div
+            role="alert"
+            className="mt-3 rounded-xl border border-[#0A0A0A] bg-[#F6F6F6] px-3.5 py-2 text-xs font-medium text-[#0A0A0A]"
+          >
+            {geminiError}
+          </div>
+        )}
 
         {/* 10 Topic Filter Chips */}
         <div role="tablist" aria-label="Task 2 essay topics" className="mt-4 flex flex-wrap gap-2">
