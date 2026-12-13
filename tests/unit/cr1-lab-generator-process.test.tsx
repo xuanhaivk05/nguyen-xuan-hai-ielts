@@ -89,17 +89,40 @@ describe('Change Request 001 — Idea Lab, Chart Generator, ProcessSpec QA & Rev
 
     render(<IdeaLabSection />);
 
-    // Toggle Vietnamese gloss
+    // Open-book spread shows at most 8 cards per spread and removes "My list"
+    expect(screen.getByTestId('collocation-book-spread')).toBeInTheDocument();
+    expect(screen.queryByTestId('lab-saved-filter')).not.toBeInTheDocument();
+    expect(screen.getAllByTestId('collocation-card')).toHaveLength(8);
+    expect(screen.getByTestId('book-page-indicator')).toHaveTextContent(/1 \//);
+
+    // Flip to next book page and back
+    fireEvent.click(screen.getByTestId('book-page-next'));
+    expect(screen.getByTestId('book-page-indicator')).toHaveTextContent(/2 \//);
+    fireEvent.click(screen.getByTestId('book-page-prev'));
+    expect(screen.getByTestId('book-page-indicator')).toHaveTextContent(/1 \//);
+
+    // Toggle Vietnamese gloss flips cards to show Vietnamese meaning + example
     expect(screen.queryAllByTestId('collocation-vi-gloss')).toHaveLength(0);
     fireEvent.click(screen.getByTestId('lab-vi-toggle'));
     expect(screen.getAllByTestId('collocation-vi-gloss').length).toBeGreaterThan(0);
 
-    // Report unnatural hides an unreviewed AI draft card
-    const initialCards = screen.getAllByTestId('collocation-card').length;
-    const reportBtns = screen.getAllByTestId('report-unnatural-btn');
+    // Report unnatural hides an unreviewed AI draft card (navigate to last page where AI drafts live if needed)
+    let reportBtns = screen.queryAllByTestId('report-unnatural-btn');
+    while (
+      reportBtns.length === 0 &&
+      !screen.getByTestId('book-page-next').hasAttribute('disabled')
+    ) {
+      fireEvent.click(screen.getByTestId('book-page-next'));
+      reportBtns = screen.queryAllByTestId('report-unnatural-btn');
+    }
     expect(reportBtns.length).toBeGreaterThan(0);
+    const totalBeforeText = screen.getByTestId('collocation-deck').textContent ?? '';
+    const countBeforeMatch = totalBeforeText.match(/Collocation Deck \((\d+)\)/);
+    const countBefore = Number(countBeforeMatch?.[1] ?? 0);
     fireEvent.click(reportBtns[0]!);
-    expect(screen.getAllByTestId('collocation-card').length).toBe(initialCards - 1);
+    expect(screen.getByTestId('collocation-deck')).toHaveTextContent(
+      `Collocation Deck (${countBefore - 1})`,
+    );
 
     // Open and close 3D Flashcard review modal
     fireEvent.click(screen.getByTestId('lab-flashcard-toggle'));
@@ -107,6 +130,9 @@ describe('Change Request 001 — Idea Lab, Chart Generator, ProcessSpec QA & Rev
     fireEvent.click(screen.getByTestId('flashcard-flip-btn'));
     fireEvent.click(screen.getByTestId('close-flashcards-btn'));
     expect(screen.queryByTestId('lab-flashcard-modal')).not.toBeInTheDocument();
+
+    // Paragraph Builder is rendered as a full-width section below Idea Cards
+    expect(screen.getByTestId('paragraph-builder-section')).toBeInTheDocument();
 
     // Select an idea card & create a reference paragraph
     const firstIdea = LANGUAGE_BANK.Education.ideas[0]!;

@@ -22,7 +22,6 @@ import { IdeaDeck } from './IdeaDeck';
 import { ParagraphBuilder } from './ParagraphBuilder';
 import {
   LAB_HIDDEN_COLLOCATIONS_KEY,
-  LAB_SAVED_COLLOCATIONS_KEY,
   appendExtraCollocations,
   appendExtraIdeas,
   readExtraCollocations,
@@ -45,7 +44,6 @@ export function IdeaLabSection() {
   const defaultPrompt = topicPrompts[0]!;
 
   const [activeSubTheme, setActiveSubTheme] = useState<string>('all');
-  const [savedCollocationIds, setSavedCollocationIds] = useState<string[]>([]);
   const [hiddenCollocationIds, setHiddenCollocationIds] = useState<string[]>([]);
   const [pinnedCollocationIds, setPinnedCollocationIds] = useState<string[]>([]);
   const [selectedIdeasByTopic, setSelectedIdeasByTopic] = useState<
@@ -57,7 +55,6 @@ export function IdeaLabSection() {
   const [generatingKind, setGeneratingKind] = useState<'collocations' | 'ideas' | null>(null);
 
   useEffect(() => {
-    setSavedCollocationIds(readStringList(LAB_SAVED_COLLOCATIONS_KEY));
     setHiddenCollocationIds(readStringList(LAB_HIDDEN_COLLOCATIONS_KEY));
     setSelectedIdeasByTopic(readSelectedIdeasMap());
     setExtraCollocations(readExtraCollocations());
@@ -112,14 +109,6 @@ export function IdeaLabSection() {
   const handleSelectTopic = (topic: Task2Topic) => {
     setSelectedTopic(topic);
     setActiveSubTheme('all');
-  };
-
-  const handleToggleSaveCollocation = (id: string) => {
-    setSavedCollocationIds((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      writeStringList(LAB_SAVED_COLLOCATIONS_KEY, next);
-      return next;
-    });
   };
 
   const handleTogglePinCollocation = (id: string) => {
@@ -308,36 +297,32 @@ export function IdeaLabSection() {
           </div>
         </div>
 
-        {/* Two-Column Lab Workspace: Left (Collocation Deck + Idea Cards) | Right (Sticky Paragraph Builder) */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(340px,0.85fr)] lg:items-start">
-          <div className="space-y-10">
-            <CollocationDeck
-              subThemes={bank.subThemes}
-              collocations={mergedCollocations}
-              savedIds={savedCollocationIds}
-              pinnedIds={pinnedCollocationIds}
-              hiddenIds={hiddenCollocationIds}
-              highlightedCollocationId={highlightedCollocationId}
-              activeSubTheme={activeSubTheme}
-              onSubThemeChange={setActiveSubTheme}
-              onToggleSave={handleToggleSaveCollocation}
-              onTogglePin={handleTogglePinCollocation}
-              onReportUnnatural={handleReportUnnatural}
-              onGenerateMore={(st) => void handleGenerateMore('collocations', st)}
-              isGeneratingMore={generatingKind === 'collocations'}
-            />
+        {/* Full-Width 3-Step Flow: Step 01 Vocabulary Book → Step 02 Idea Cards → Step 03 Paragraph Builder */}
+        <div className="space-y-10">
+          <CollocationDeck
+            subThemes={bank.subThemes}
+            collocations={mergedCollocations}
+            pinnedIds={pinnedCollocationIds}
+            hiddenIds={hiddenCollocationIds}
+            highlightedCollocationId={highlightedCollocationId}
+            activeSubTheme={activeSubTheme}
+            onSubThemeChange={setActiveSubTheme}
+            onTogglePin={handleTogglePinCollocation}
+            onReportUnnatural={handleReportUnnatural}
+            onGenerateMore={(st) => void handleGenerateMore('collocations', st)}
+            isGeneratingMore={generatingKind === 'collocations'}
+          />
 
-            <IdeaDeck
-              ideas={mergedIdeas}
-              collocationsById={collocationsById}
-              questionType={defaultPrompt.questionType}
-              selectedIdeaIds={selectedIdeaIds}
-              onToggleIdea={handleToggleIdea}
-              onJumpToCollocation={handleJumpToCollocation}
-              onGenerateMore={() => void handleGenerateMore('ideas')}
-              isGeneratingMore={generatingKind === 'ideas'}
-            />
-          </div>
+          <IdeaDeck
+            ideas={mergedIdeas}
+            collocationsById={collocationsById}
+            questionType={defaultPrompt.questionType}
+            selectedIdeaIds={selectedIdeaIds}
+            onToggleIdea={handleToggleIdea}
+            onJumpToCollocation={handleJumpToCollocation}
+            onGenerateMore={() => void handleGenerateMore('ideas')}
+            isGeneratingMore={generatingKind === 'ideas'}
+          />
 
           <ParagraphBuilder
             topic={selectedTopic}

@@ -71,7 +71,7 @@ export function IdeaDeck({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
         {visibleIdeas.map((idea) => {
           const isSelected = selectedSet.has(idea.id);
           const disableSelect = !isSelected && atLimit;
