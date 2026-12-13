@@ -833,7 +833,7 @@ export async function generateLabParagraph(
   const model = getGeminiFlashModelCandidates()[0] ?? DEFAULT_GEMINI_MODEL;
   const timeoutMs = options?.timeoutMs ?? GEMINI_TIMEOUT_MS;
 
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey, apiVersion: 'v1beta' });
   const systemInstruction = buildLabParagraphSystemInstruction(req);
 
   const baseConfig: GenerateContentConfig = {

@@ -55,7 +55,7 @@ async function translateWithGemini(
   apiKey: string,
   model: string,
 ): Promise<TranslateResponsePayload> {
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey, apiVersion: 'v1beta' });
   const directionInstruction =
     from === 'vi' && to === 'en'
       ? 'Translate the Vietnamese input into natural, idiomatic Band 7.5–8.0 IELTS Academic English. Provide 1–2 concise academic alternative phrasings if helpful.'
@@ -65,7 +65,6 @@ async function translateWithGemini(
     model,
     contents: text,
     config: {
-      temperature: 0.2,
       responseMimeType: 'application/json',
       responseSchema: GEMINI_TRANSLATE_SCHEMA,
       systemInstruction: directionInstruction,

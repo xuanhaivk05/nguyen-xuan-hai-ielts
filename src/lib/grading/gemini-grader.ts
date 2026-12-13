@@ -3,6 +3,7 @@ import {
   DEFAULT_GEMINI_FLASH_MODEL,
   getGeminiFlashModelCandidates,
   resolveGeminiApiKey,
+  sanitizeUpstreamErrorMessage,
 } from '@/lib/gemini-env';
 import {
   GradeResultSchema,
@@ -65,11 +66,26 @@ function isAbortOrTimeoutError(error: unknown): boolean {
   return false;
 }
 
-async function callGeminiWithTimeout(
-  ai: GoogleGenAI,
+type MaybeInteractionsClient = {
+  interactions?: {
+    create?: (
+      params: {
+        model: string;
+        system_instruction?: string;
+        input: string;
+        store?: boolean;
+        generation_config?: { thinking_level?: 'low' | 'medium' | 'high' };
+      },
+      options?: { signal?: AbortSignal },
+    ) => Promise<{ output_text?: string | null }>;
+  };
+};
+
+async function callGeminiModelOnce(
+  apiKey: string,
   model: string,
+  systemInstruction: string,
   contents: string,
-  config: GenerateContentConfig,
   timeoutMs: number,
 ): Promise<string> {
   const abortSignal = AbortSignal.timeout(timeoutMs);
@@ -81,24 +97,58 @@ async function callGeminiWithTimeout(
     }, timeoutMs);
   });
 
-  try {
-    const response = await Promise.race([
-      ai.models.generateContent({
-        model,
-        contents,
-        config: {
-          ...config,
-          abortSignal,
-        },
-      }),
-      timeoutPromise,
-    ]);
+  // In @google/genai >= 3.0.0, default apiVersion is 'v1' (for Interactions API),
+  // whereas models.generateContent with systemInstruction requires 'v1beta'.
+  const v1Client = new GoogleGenAI({ apiKey });
+  const v1BetaClient = new GoogleGenAI({ apiKey, apiVersion: 'v1beta' });
+  const interactionsCreate = (v1Client as unknown as MaybeInteractionsClient).interactions?.create;
 
+  const runCall = async (): Promise<string> => {
+    if (typeof interactionsCreate === 'function') {
+      try {
+        const isModernThinkingModel = /^gemini-(4-|3\.5-)/i.test(model);
+        const interaction = await interactionsCreate.call(
+          (v1Client as unknown as MaybeInteractionsClient).interactions,
+          {
+            model,
+            system_instruction: systemInstruction,
+            input: contents,
+            store: false,
+            ...(isModernThinkingModel ? { generation_config: { thinking_level: 'low' } } : {}),
+          },
+          { signal: abortSignal },
+        );
+        const out = interaction?.output_text ?? '';
+        if (out.trim().length > 0) {
+          return out;
+        }
+      } catch (err) {
+        if (isAbortOrTimeoutError(err)) throw err;
+        // Fall through to v1beta generateContent below if Interactions API rejects this model
+      }
+    }
+
+    const config: GenerateContentConfig = {
+      systemInstruction,
+      abortSignal,
+    };
+
+    const response = await v1BetaClient.models.generateContent({
+      model,
+      contents,
+      config,
+    });
     return response?.text ?? '';
+  };
+
+  try {
+    return await Promise.race([runCall(), timeoutPromise]);
   } catch (error) {
     if (isAbortOrTimeoutError(error)) {
       throw new GradeTimeoutError();
     }
+    const safeDetail = sanitizeUpstreamErrorMessage(error, apiKey);
+    console.error(`[gradeEssay] model=${model} failed: ${safeDetail}`);
     throw new GradeUpstreamError('Upstream Gemini examiner call failed.');
   } finally {
     if (timerId !== undefined) {
@@ -146,8 +196,6 @@ function parseFreeFormResponse(
     }
   }
 
-  // Canonical first-line score header:
-  // SCORES: TA=7.5 | CC=8.0 | LR=7.5 | GRA=7.5 (with optional | OVERALL=8.0)
   const headerLineRegex =
     /^\s*(?:\*{0,2})SCORES?\s*:(?:\*{0,2})\s*(?:TA|TR)\s*[:=]\s*([0-9](?:\.[0-9]+)?)\s*[|,;/]\s*CC\s*[:=]\s*([0-9](?:\.[0-9]+)?)\s*[|,;/]\s*LR\s*[:=]\s*([0-9](?:\.[0-9]+)?)\s*[|,;/]\s*GRA\s*[:=]\s*([0-9](?:\.[0-9]+)?)(?:\s*[|,;/]\s*OVERALL\s*[:=]\s*([0-9](?:\.[0-9]+)?))?\s*$/im;
 
@@ -232,43 +280,47 @@ export async function gradeEssay(
 
   const modelCandidates = getGeminiFlashModelCandidates();
   const timeoutMs = options?.timeoutMs ?? GEMINI_TIMEOUT_MS;
-
-  const ai = new GoogleGenAI({ apiKey });
   const systemInstruction = buildExaminerSystemInstruction(req);
 
-  // Free-form Gemini Flash evaluation without forced JSON schema or artificial score caps.
-  const baseConfig: GenerateContentConfig = {
-    systemInstruction,
-    temperature: 0.35,
-  };
-
   let retryReason: string | undefined;
-  let modelIdx = 0;
+  let parseAttempts = 0;
 
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
-    const activeModel = modelCandidates[Math.min(modelIdx, modelCandidates.length - 1)]!;
+  for (let i = 0; i < modelCandidates.length; i += 1) {
+    const activeModel = modelCandidates[i]!;
     const userPrompt = buildExaminerUserPrompt(req, retryReason);
+
     let rawText: string;
     try {
-      rawText = await callGeminiWithTimeout(ai, activeModel, userPrompt, baseConfig, timeoutMs);
+      rawText = await callGeminiModelOnce(
+        apiKey,
+        activeModel,
+        systemInstruction,
+        userPrompt,
+        timeoutMs,
+      );
     } catch (error) {
-      if (
-        attempt === 1 &&
-        modelIdx + 1 < modelCandidates.length &&
-        !(error instanceof GradeTimeoutError)
-      ) {
-        modelIdx += 1;
+      if (error instanceof GradeTimeoutError) {
+        throw error;
+      }
+      // Try next candidate model in the fallback list
+      if (i + 1 < modelCandidates.length) {
         continue;
       }
       throw error;
     }
-    const outcome = parseFreeFormResponse(rawText, req);
 
+    const outcome = parseFreeFormResponse(rawText, req);
     if (outcome.ok) {
       return postprocessGradeResult(outcome.data, req);
     }
 
     retryReason = outcome.reason;
+    parseAttempts += 1;
+    if (parseAttempts >= 2) {
+      break;
+    }
+    // Retry once on the SAME working model with the corrective notice
+    i -= 1;
   }
 
   throw new GradeUpstreamError(

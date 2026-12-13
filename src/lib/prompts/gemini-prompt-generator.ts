@@ -88,21 +88,20 @@ function makeUniqueId(prefix: string): string {
 
 async function callGeminiJson(
   apiKey: string,
-  primaryModel: string,
+  _primaryModel: string,
   systemInstruction: string,
   userPrompt: string,
 ): Promise<unknown> {
-  const ai = new GoogleGenAI({ apiKey });
-  let activeModel = primaryModel;
+  const ai = new GoogleGenAI({ apiKey, apiVersion: 'v1beta' });
+  const candidates = getGeminiFlashModelCandidates();
 
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
+  for (const activeModel of candidates) {
     try {
       const response = await ai.models.generateContent({
         model: activeModel,
         contents: userPrompt,
         config: {
           systemInstruction,
-          temperature: 0.9,
           responseMimeType: 'application/json',
           abortSignal: AbortSignal.timeout(PROMPT_GEN_TIMEOUT_MS),
         },
@@ -110,10 +109,7 @@ async function callGeminiJson(
       const raw = response?.text ?? '';
       return JSON.parse(stripJsonCodeFences(raw));
     } catch {
-      if (attempt === 1 && activeModel !== 'gemini-2.5-flash') {
-        activeModel = 'gemini-2.5-flash';
-        continue;
-      }
+      continue;
     }
   }
 

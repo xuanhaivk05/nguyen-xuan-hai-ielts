@@ -352,7 +352,7 @@ describe('POST /api/grade Route Handler', () => {
     expect(response.status).toBe(200);
 
     const callArg = generateContentMock.mock.calls[0]?.[0] as { model?: string };
-    expect(callArg.model).toBe('gemini-2.5-flash');
+    expect(callArg.model).toBe('gemini-4-hydrogen');
 
     const parsed = (await response.json()) as GradeResult;
     expect(parsed.overallBand).toBe(8.0);

@@ -1,6 +1,11 @@
 const UNCONFIGURED_CREDENTIAL_MARKER = 'your_gemini_' + 'api_key_here';
 
-export const DEFAULT_GEMINI_FLASH_MODEL = 'gemini-2.5-flash';
+/**
+ * Per Gemini API rules (Dec 2026), `gemini-4-hydrogen` is the fast daily-driver
+ * replacement for deprecated `gemini-2.5-flash`, paired with `gemini-3.5-flash-lite`
+ * and `gemini-3.8-flash` fallbacks for maximum speed and free-tier reliability.
+ */
+export const DEFAULT_GEMINI_FLASH_MODEL = 'gemini-4-hydrogen';
 
 function cleanEnvValue(raw: string | undefined): string | null {
   if (!raw) return null;
@@ -36,7 +41,7 @@ export function resolveGeminiApiKey(): string | null {
 }
 
 /**
- * Resolves configured `GEMINI_MODEL` (case-insensitively), or returns `DEFAULT_GEMINI_FLASH_MODEL`.
+ * Resolves configured `GEMINI_MODEL` (case-insensitively) if set.
  */
 export function resolveConfiguredGeminiModel(): string | null {
   const direct = cleanEnvValue(process.env.GEMINI_MODEL) ?? cleanEnvValue(process.env.Gemini_Model);
@@ -52,26 +57,48 @@ export function resolveConfiguredGeminiModel(): string | null {
   return null;
 }
 
+function isLegacyDeprecatedModel(model: string): boolean {
+  return /^gemini-(1\.|2\.0|2\.5|3-pro-preview)/i.test(model);
+}
+
 /**
- * Ordered model fallback list prioritizing Gemini Flash for fast, accurate IELTS grading
- * and high free-tier quota reliability on Vercel.
+ * Ordered model fallback list prioritizing current fast Gemini models
+ * (`gemini-4-hydrogen`, `gemini-3.5-flash-lite`, `gemini-3.8-flash`).
  */
 export function getGeminiFlashModelCandidates(): string[] {
   const configured = resolveConfiguredGeminiModel();
-  const candidates: string[] = [DEFAULT_GEMINI_FLASH_MODEL];
+  const candidates: string[] = [
+    'gemini-4-hydrogen',
+    'gemini-3.5-flash-lite',
+    'gemini-3.8-flash',
+    'gemini-2.5-flash',
+  ];
 
-  if (configured && !candidates.includes(configured)) {
-    // If the user explicitly configured a specific flash model, prioritize it first
-    if (/flash/i.test(configured)) {
-      candidates.unshift(configured);
-    } else {
-      candidates.push(configured);
-    }
+  if (configured && !isLegacyDeprecatedModel(configured)) {
+    const withoutDup = candidates.filter((m) => m !== configured);
+    return [configured, ...withoutDup];
   }
 
-  if (!candidates.includes('gemini-2.0-flash')) {
-    candidates.push('gemini-2.0-flash');
+  if (configured && !candidates.includes(configured)) {
+    candidates.push(configured);
   }
 
   return candidates;
+}
+
+/**
+ * Strips any accidental API key substrings from upstream error messages before logging or returning.
+ */
+export function sanitizeUpstreamErrorMessage(error: unknown, apiKey?: string): string {
+  const raw =
+    error instanceof Error
+      ? `${error.name}: ${error.message}`
+      : typeof error === 'string'
+        ? error
+        : 'Unknown upstream error';
+  let safe = raw.replace(/AIza[A-Za-z0-9_-]+/g, '[REDACTED_KEY]');
+  if (apiKey && apiKey.length >= 6) {
+    safe = safe.split(apiKey).join('[REDACTED_KEY]');
+  }
+  return safe.slice(0, 240);
 }
