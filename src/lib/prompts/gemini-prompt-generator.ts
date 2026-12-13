@@ -4,6 +4,11 @@ import {
   generateTask1Variation,
   isGeneratableTask1Type,
 } from '@/features/task1/generator/chartGenerator';
+import {
+  DEFAULT_GEMINI_FLASH_MODEL,
+  getGeminiFlashModelCandidates,
+  resolveGeminiApiKey,
+} from '@/lib/gemini-env';
 import { TASK1_PROMPTS, TASK2_PROMPTS } from '@/lib/prompts/catalog';
 import {
   LineDashStyleSchema,
@@ -29,7 +34,6 @@ import {
   type Task2Topic,
 } from '@/types/contracts';
 
-const UNCONFIGURED_CREDENTIAL_MARKER = 'your_gemini_' + 'api_key_here';
 const PROMPT_GEN_TIMEOUT_MS = 35_000;
 
 export const GeneratePromptRequestSchema = z.object({
@@ -525,16 +529,12 @@ export async function generateRandomPrompt(
     return fallbackGeneratePrompt(req);
   }
 
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || apiKey === UNCONFIGURED_CREDENTIAL_MARKER) {
-    if (process.env.VERCEL === '1') {
-      return fallbackGeneratePrompt(req);
-    }
+  const apiKey = resolveGeminiApiKey();
+  if (!apiKey) {
     throw new PromptConfigError();
   }
 
-  // Prefer fast flash model for snappy prompt generation, or configured GEMINI_MODEL.
-  const model = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
+  const model = getGeminiFlashModelCandidates()[0] ?? DEFAULT_GEMINI_FLASH_MODEL;
 
   if (req.task === 'task2') {
     const topic: Task2Topic =

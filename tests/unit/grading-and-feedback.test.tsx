@@ -219,7 +219,9 @@ describe('POST /api/grade Route Handler', () => {
     generateContentMock.mockReset();
     delete process.env.GRADE_MOCK_MODE;
     delete process.env.GEMINI_API_KEY;
+    delete process.env.Gemini_API_Key;
     delete process.env.GEMINI_MODEL;
+    delete process.env.VERCEL;
   });
 
   afterEach(() => {
@@ -332,6 +334,31 @@ describe('POST /api/grade Route Handler', () => {
     expect(parsed.geminiFeedback).toContain('Đánh giá tổng quan');
     expect(parsed.geminiFeedback).not.toContain('SCORES:');
     expect(parsed.topPriorities).toEqual([]);
+  });
+
+  it('resolves mixed-case Gemini_API_Key on Vercel and grades with gemini-2.5-flash reaching Band 8.0+ without deterministic cap', async () => {
+    process.env.VERCEL = '1';
+    process.env.Gemini_API_Key = 'AIzaSy_MIXED_CASE_VERCEL_KEY';
+
+    generateContentMock.mockResolvedValueOnce({
+      text: [
+        'SCORES: TA=8.0 | CC=8.5 | LR=8.0 | GRA=8.0',
+        '',
+        'Bài viết đạt **Band 8.0** rất thuyết phục với lập luận sâu sắc và từ vựng tự nhiên.',
+      ].join('\n'),
+    });
+
+    const response = await POST(makeJsonRequest(createValidGradeRequest()));
+    expect(response.status).toBe(200);
+
+    const callArg = generateContentMock.mock.calls[0]?.[0] as { model?: string };
+    expect(callArg.model).toBe('gemini-2.5-flash');
+
+    const parsed = (await response.json()) as GradeResult;
+    expect(parsed.overallBand).toBe(8.0);
+    expect(parsed.criteria.map((c) => c.band)).toEqual([8.0, 8.5, 8.0, 8.0]);
+    expect(parsed.lengthNote).toBeUndefined();
+    expect(parsed.geminiFeedback).toContain('Band 8.0');
   });
 
   it('returns 504 when Gemini request times out via AbortSignal', async () => {

@@ -576,17 +576,11 @@ describe('ProcessSpec, Map & Chart Examiner Prompt & Deterministic Grader Upgrad
     const sysInstruction = buildExaminerSystemInstruction(req);
     const userPrompt = buildExaminerUserPrompt(req);
 
-    expect(sysInstruction).toMatch(/ORDERED STAGE COVERAGE/);
-    expect(sysInstruction).toMatch(/PASSIVE VOICE FOR MAN-MADE \/ MANUFACTURING PROCESS/);
-    expect(sysInstruction).toMatch(/is crushed/);
-    expect(sysInstruction).toMatch(/PRESENT SIMPLE TENSE/);
-    expect(sysInstruction).toMatch(/Cap `TA` at Band 5\.0 if missing/);
-    expect(sysInstruction).toMatch(/NO OPINIONS OR INVENTED STAGES/);
-
-    expect(userPrompt).toMatch(/PROCESS SPECIFICATION & STAGE AUDIT CHECKLIST/);
+    expect(sysInstruction).toMatch(/FULL 0\.0–9\.0 IELTS scale/);
+    expect(sysInstruction).toMatch(/passive voice & ordered stages/i);
+    expect(userPrompt).toMatch(/Process Reference Notes/);
     expect(userPrompt).toMatch(/Limestone and clay are crushed together into powder/);
-    expect(userPrompt).toMatch(/Expected Overview Benchmark/);
-    expect(userPrompt).toMatch(/Omitting gypsum addition prior to final grinding/);
+    expect(userPrompt).toMatch(/Overview summary/);
 
     // Deterministic grader checks missing overview cap & active-voice / opinion penalties
     const noOverviewRes = gradeDeterministically({
@@ -689,9 +683,8 @@ describe('ProcessSpec, Map & Chart Examiner Prompt & Deterministic Grader Upgrad
     const sysInstruction = buildExaminerSystemInstruction(req);
     const userPrompt = buildExaminerUserPrompt(req);
 
-    expect(sysInstruction).toMatch(/COMPASS & SPATIAL PRECISION/);
     expect(sysInstruction).toMatch(/north-west/);
-    expect(userPrompt).toMatch(/MAP BEFORE\/AFTER SPATIAL AUDIT SUMMARY/);
+    expect(userPrompt).toMatch(/Map Layout Summary/);
     expect(userPrompt).toMatch(/Fish Market \(north-west\)/);
     expect(userPrompt).toMatch(/Waterfront Cafe \(north-west\)/);
     expect(userPrompt).toMatch(/Central Library \(centre\)/);

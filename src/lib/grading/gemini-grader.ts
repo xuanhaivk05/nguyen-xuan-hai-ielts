@@ -1,5 +1,10 @@
 import { GoogleGenAI, type GenerateContentConfig } from '@google/genai';
 import {
+  DEFAULT_GEMINI_FLASH_MODEL,
+  getGeminiFlashModelCandidates,
+  resolveGeminiApiKey,
+} from '@/lib/gemini-env';
+import {
   GradeResultSchema,
   calculateOverallBand,
   countWords,
@@ -11,9 +16,8 @@ import { gradeDeterministically } from './deterministic-grader';
 import { buildExaminerSystemInstruction, buildExaminerUserPrompt } from './examiner-prompt';
 import { postprocessGradeResult, snapToHalfBand } from './postprocess';
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-pro';
+export const DEFAULT_GEMINI_MODEL = DEFAULT_GEMINI_FLASH_MODEL;
 export const GEMINI_TIMEOUT_MS = 60_000;
-const UNCONFIGURED_CREDENTIAL_MARKER = 'your_gemini_' + 'api_key_here';
 
 export class GradeConfigError extends Error {
   readonly statusCode = 503;
@@ -125,7 +129,7 @@ function parseFreeFormResponse(
     return { ok: false, reason: 'Empty response text returned by model.' };
   }
 
-  // Backward compatibility: if the model (or a mock in tests) returned structured JSON, accept it.
+  // Backward compatibility: if a mock in tests returned structured JSON, accept it.
   const maybeJson = stripJsonCodeFences(trimmed);
   if (maybeJson.startsWith('{') && maybeJson.endsWith('}')) {
     try {
@@ -138,14 +142,14 @@ function parseFreeFormResponse(
         }
       }
     } catch {
-      // Not valid JSON; proceed to free-form score parsing below.
+      // Proceed to free-form score parsing below.
     }
   }
 
-  // Look for the canonical first-line score header:
-  // SCORES: TA=7.0 | CC=7.0 | LR=6.5 | GRA=6.5
+  // Canonical first-line score header:
+  // SCORES: TA=7.5 | CC=8.0 | LR=7.5 | GRA=7.5 (with optional | OVERALL=8.0)
   const headerLineRegex =
-    /^\s*(?:\*{0,2})SCORES?\s*:(?:\*{0,2})\s*(?:TA|TR)\s*[:=]\s*([0-9](?:\.[05])?)\s*[|,;/]\s*CC\s*[:=]\s*([0-9](?:\.[05])?)\s*[|,;/]\s*LR\s*[:=]\s*([0-9](?:\.[05])?)\s*[|,;/]\s*GRA\s*[:=]\s*([0-9](?:\.[05])?)\s*$/im;
+    /^\s*(?:\*{0,2})SCORES?\s*:(?:\*{0,2})\s*(?:TA|TR)\s*[:=]\s*([0-9](?:\.[0-9]+)?)\s*[|,;/]\s*CC\s*[:=]\s*([0-9](?:\.[0-9]+)?)\s*[|,;/]\s*LR\s*[:=]\s*([0-9](?:\.[0-9]+)?)\s*[|,;/]\s*GRA\s*[:=]\s*([0-9](?:\.[0-9]+)?)(?:\s*[|,;/]\s*OVERALL\s*[:=]\s*([0-9](?:\.[0-9]+)?))?\s*$/im;
 
   let ta: number | null = null;
   let cc: number | null = null;
@@ -161,18 +165,17 @@ function parseFreeFormResponse(
     gra = snapToHalfBand(Number(headerMatch[4]));
     feedbackBody = trimmed.replace(headerLineRegex, '').trim();
   } else {
-    // Flexible fallback: extract TA/TR, CC, LR, GRA anywhere in the response.
     ta = extractBandFromText(trimmed, [
-      /\b(?:TA|TR|Task\s+(?:Achievement|Response))\b[^\n0-9]{0,25}([0-9](?:\.[05])?)/i,
+      /\b(?:TA|TR|Task\s+(?:Achievement|Response))\b[^\n0-9]{0,30}([0-9](?:\.[05])?)/i,
     ]);
     cc = extractBandFromText(trimmed, [
-      /\b(?:CC|Coherence\s*(?:&|and)\s*Cohesion)\b[^\n0-9]{0,25}([0-9](?:\.[05])?)/i,
+      /\b(?:CC|Coherence\s*(?:&|and)\s*Cohesion)\b[^\n0-9]{0,30}([0-9](?:\.[05])?)/i,
     ]);
     lr = extractBandFromText(trimmed, [
-      /\b(?:LR|Lexical\s+Resource)\b[^\n0-9]{0,25}([0-9](?:\.[05])?)/i,
+      /\b(?:LR|Lexical\s+Resource)\b[^\n0-9]{0,30}([0-9](?:\.[05])?)/i,
     ]);
     gra = extractBandFromText(trimmed, [
-      /\b(?:GRA|Grammatical\s+Range\s*(?:&|and)\s*Accuracy)\b[^\n0-9]{0,25}([0-9](?:\.[05])?)/i,
+      /\b(?:GRA|Grammatical\s+Range\s*(?:&|and)\s*Accuracy)\b[^\n0-9]{0,30}([0-9](?:\.[05])?)/i,
     ]);
   }
 
@@ -222,30 +225,28 @@ export async function gradeEssay(
     return gradeDeterministically(req);
   }
 
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || apiKey === UNCONFIGURED_CREDENTIAL_MARKER) {
-    if (process.env.VERCEL === '1') {
-      return gradeDeterministically(req);
-    }
+  const apiKey = resolveGeminiApiKey();
+  if (!apiKey) {
     throw new GradeConfigError('GEMINI_API_KEY is not configured in .env.local.');
   }
 
-  const primaryModel = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+  const modelCandidates = getGeminiFlashModelCandidates();
   const timeoutMs = options?.timeoutMs ?? GEMINI_TIMEOUT_MS;
 
   const ai = new GoogleGenAI({ apiKey });
   const systemInstruction = buildExaminerSystemInstruction(req);
 
-  // Free-form mode: no forced JSON responseSchema so Gemini writes natural, unconstrained feedback.
+  // Free-form Gemini Flash evaluation without forced JSON schema or artificial score caps.
   const baseConfig: GenerateContentConfig = {
     systemInstruction,
-    temperature: 0.4,
+    temperature: 0.35,
   };
 
   let retryReason: string | undefined;
-  let activeModel = primaryModel;
+  let modelIdx = 0;
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const activeModel = modelCandidates[Math.min(modelIdx, modelCandidates.length - 1)]!;
     const userPrompt = buildExaminerUserPrompt(req, retryReason);
     let rawText: string;
     try {
@@ -253,10 +254,10 @@ export async function gradeEssay(
     } catch (error) {
       if (
         attempt === 1 &&
-        activeModel !== 'gemini-2.5-flash' &&
+        modelIdx + 1 < modelCandidates.length &&
         !(error instanceof GradeTimeoutError)
       ) {
-        activeModel = 'gemini-2.5-flash';
+        modelIdx += 1;
         continue;
       }
       throw error;

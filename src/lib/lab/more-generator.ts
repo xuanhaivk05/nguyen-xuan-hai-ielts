@@ -10,6 +10,7 @@ import {
   type LabMoreRequest,
   type LabMoreResult,
 } from '@/types/contracts';
+import { getGeminiFlashModelCandidates, resolveGeminiApiKey } from '@/lib/gemini-env';
 import {
   DEFAULT_GEMINI_MODEL,
   GEMINI_TIMEOUT_MS,
@@ -17,8 +18,6 @@ import {
   GradeTimeoutError,
   GradeUpstreamError,
 } from '@/lib/grading/gemini-grader';
-
-const UNCONFIGURED_CREDENTIAL_MARKER = 'your_gemini_' + 'api_key_here';
 
 export function buildLabMoreResponseSchema(kind: LabMoreRequest['kind'], count: number): Schema {
   if (kind === 'collocations') {
@@ -477,15 +476,12 @@ export async function generateLabMore(
     return generateDeterministicLabMore(req);
   }
 
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || apiKey === UNCONFIGURED_CREDENTIAL_MARKER) {
-    if (process.env.VERCEL === '1') {
-      return generateDeterministicLabMore(req);
-    }
+  const apiKey = resolveGeminiApiKey();
+  if (!apiKey) {
     throw new GradeConfigError('GEMINI_API_KEY is not configured in .env.local.');
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+  const model = getGeminiFlashModelCandidates()[0] ?? DEFAULT_GEMINI_MODEL;
   const timeoutMs = options?.timeoutMs ?? GEMINI_TIMEOUT_MS;
 
   const ai = new GoogleGenAI({ apiKey });

@@ -82,18 +82,22 @@ export function postprocessGradeResult(
   ];
   const overallBand = calculateOverallBand(bands);
 
+  const trimmedGeminiFeedback = raw.geminiFeedback?.trim();
+  const isFreeForm = Boolean(trimmedGeminiFeedback && trimmedGeminiFeedback.length > 0);
+
   const trimmedLengthNote = raw.lengthNote?.trim();
-  const lengthNote =
-    wordCount < minWords
+  // In free-form Gemini Flash grading mode, do NOT inject code-generated length penalty banners.
+  const lengthNote = isFreeForm
+    ? trimmedLengthNote && trimmedLengthNote.length > 0
+      ? trimmedLengthNote
+      : undefined
+    : wordCount < minWords
       ? trimmedLengthNote && trimmedLengthNote.length > 0
         ? trimmedLengthNote
         : defaultLengthPenaltyNote(request.task, wordCount, minWords)
       : trimmedLengthNote && trimmedLengthNote.length > 0
         ? trimmedLengthNote
         : undefined;
-
-  const trimmedGeminiFeedback = raw.geminiFeedback?.trim();
-  const isFreeForm = Boolean(trimmedGeminiFeedback && trimmedGeminiFeedback.length > 0);
 
   const validIssues = (raw.issues ?? []).filter(
     (issue) => issue.quote.length > 0 && request.essay.includes(issue.quote),

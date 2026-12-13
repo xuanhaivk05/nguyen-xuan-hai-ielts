@@ -1,6 +1,11 @@
 import { GoogleGenAI, Type, type Schema } from '@google/genai';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import {
+  DEFAULT_GEMINI_FLASH_MODEL,
+  getGeminiFlashModelCandidates,
+  resolveGeminiApiKey,
+} from '@/lib/gemini-env';
 import { checkRateLimit, extractClientKey } from '@/lib/grading/rate-limiter';
 
 const TranslateRequestSchema = z.object({
@@ -34,12 +39,12 @@ const GEMINI_TRANSLATE_SCHEMA: Schema = {
 };
 
 function hasLiveGeminiKey(): { apiKey: string; model: string } | null {
-  const raw = process.env.GEMINI_API_KEY?.trim();
-  if (!raw || raw === 'your_gemini_api_key_here') return null;
   if (process.env.GRADE_MOCK_MODE === 'deterministic') return null;
+  const apiKey = resolveGeminiApiKey();
+  if (!apiKey) return null;
   return {
-    apiKey: raw,
-    model: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-pro',
+    apiKey,
+    model: getGeminiFlashModelCandidates()[0] ?? DEFAULT_GEMINI_FLASH_MODEL,
   };
 }
 
