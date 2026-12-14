@@ -37,6 +37,8 @@ export function IdeaLabSection() {
   const prefersReducedMotion = useReducedMotionPreference();
   const openTask2FromLab = useStudioStore((s) => s.openTask2FromLab);
   const uiLocale = useStudioStore((s) => s.uiLocale);
+  const currentUser = useStudioStore((s) => s.currentUser);
+  const openAuthModal = useStudioStore((s) => s.openAuthModal);
   const t = UI_COPY[uiLocale];
 
   const [selectedTopic, setSelectedTopic] = useState<Task2Topic>(TASK2_TOPICS[0]);
@@ -151,6 +153,10 @@ export function IdeaLabSection() {
   };
 
   const handleGenerateMore = async (kind: 'collocations' | 'ideas', subTheme?: string) => {
+    if (!currentUser) {
+      openAuthModal();
+      return;
+    }
     if (generatingKind) return;
     setGeneratingKind(kind);
     try {

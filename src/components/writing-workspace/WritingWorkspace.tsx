@@ -156,6 +156,8 @@ export function WritingWorkspace({
   const textareaId = useId();
   const uiLocale = useStudioStore((s) => s.uiLocale);
   const writingMode = useStudioStore((s) => s.writingMode);
+  const currentUser = useStudioStore((s) => s.currentUser);
+  const openAuthModal = useStudioStore((s) => s.openAuthModal);
   const bookCopy = UI_COPY[uiLocale].book;
   const setActivePromptText = useStudioStore((s) => s.setActivePromptText);
   const requestPromptTranslation = useStudioStore((s) => s.requestPromptTranslation);
@@ -305,7 +307,13 @@ export function WritingWorkspace({
   const progressPct = Math.min(100, Math.round((wordCount / minWords) * 100));
   const meetsMinimum = wordCount >= minWords;
 
-  const handleGradeSubmit = () => runGrade(essay, targetBand, null);
+  const handleGradeSubmit = () => {
+    if (!currentUser) {
+      openAuthModal();
+      return;
+    }
+    void runGrade(essay, targetBand, null);
+  };
 
   const handleRegradeRevision = (revisedEssay: string, nextBand: number) => {
     const band = isTargetBand(nextBand) ? nextBand : targetBand;

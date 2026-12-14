@@ -106,6 +106,12 @@ const MOCK_GRADE_RESULT: GradeResult = {
 beforeEach(() => {
   window.localStorage.clear();
   clearPatternCache();
+  useStudioStore.getState().setCurrentUser({
+    username: 'testuser',
+    displayName: 'Test User',
+    avatarUrl: '/avatars/cat.svg',
+    createdAt: '2026-12-14T00:00:00.000Z',
+  });
 });
 
 afterEach(() => {

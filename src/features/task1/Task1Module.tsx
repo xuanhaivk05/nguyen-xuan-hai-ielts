@@ -65,6 +65,8 @@ export function Task1Module({
   renderFeedback,
 }: Task1ModuleProps) {
   const uiLocale = useStudioStore((s) => s.uiLocale);
+  const currentUser = useStudioStore((s) => s.currentUser);
+  const openAuthModal = useStudioStore((s) => s.openAuthModal);
   const bookCopy = UI_COPY[uiLocale].book;
   const defaultType: Task1Type = 'line_graph';
   const [generatedPrompts, setGeneratedPrompts] = useState<Task1PromptItem[]>(() =>
@@ -226,6 +228,10 @@ export function Task1Module({
   };
 
   const handleGenerateGeminiPrompt = async (mode: 'current_type' | 'any' = 'current_type') => {
+    if (!currentUser) {
+      openAuthModal();
+      return;
+    }
     if (isGeneratingGemini) return;
     setIsGeneratingGemini(true);
     setGeminiError(null);

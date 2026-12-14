@@ -20,6 +20,12 @@ describe('Change Request 001 — Idea Lab, Chart Generator, ProcessSpec QA & Rev
   beforeEach(() => {
     window.localStorage.clear();
     useStudioStore.getState().resetStudioStore();
+    useStudioStore.getState().setCurrentUser({
+      username: 'testuser',
+      displayName: 'Test User',
+      avatarUrl: '/avatars/cat.svg',
+      createdAt: '2026-12-14T00:00:00.000Z',
+    });
   });
 
   afterEach(() => {

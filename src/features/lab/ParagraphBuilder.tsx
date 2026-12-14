@@ -120,6 +120,8 @@ export function ParagraphBuilder({
   onWriteOwnVersion,
 }: ParagraphBuilderProps) {
   const uiLocale = useStudioStore((s) => s.uiLocale);
+  const currentUser = useStudioStore((s) => s.currentUser);
+  const openAuthModal = useStudioStore((s) => s.openAuthModal);
   const t = UI_COPY[uiLocale];
 
   const [role, setRole] = useState<ParagraphRole>('body_1');
@@ -139,6 +141,10 @@ export function ParagraphBuilder({
     questionType === 'advantages_disadvantages';
 
   const runGenerate = async (overrideBand?: number) => {
+    if (!currentUser) {
+      openAuthModal();
+      return;
+    }
     if (selectedIdeas.length === 0) {
       setError('Select at least 1 idea card on the left before generating a reference paragraph.');
       return;

@@ -134,6 +134,8 @@ export function Task2Module({
   renderFeedback,
 }: Task2ModuleProps) {
   const uiLocale = useStudioStore((s) => s.uiLocale);
+  const currentUser = useStudioStore((s) => s.currentUser);
+  const openAuthModal = useStudioStore((s) => s.openAuthModal);
   const bookCopy = UI_COPY[uiLocale].book;
   const defaultTopic: Task2Topic = TASK2_TOPICS[0];
   const [generatedPrompts, setGeneratedPrompts] = useState<Task2PromptItem[]>(() =>
@@ -252,6 +254,10 @@ export function Task2Module({
   };
 
   const handleGenerateGeminiPrompt = async (mode: 'current_topic' | 'any' = 'current_topic') => {
+    if (!currentUser) {
+      openAuthModal();
+      return;
+    }
     if (isGeneratingGemini) return;
     setIsGeneratingGemini(true);
     setGeminiError(null);

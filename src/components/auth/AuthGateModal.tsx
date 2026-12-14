@@ -8,16 +8,14 @@ import {
   loginAccount,
   registerAccount,
 } from '@/lib/auth/account-store';
-import { TOUR_COMPLETED_STORAGE_KEY } from '@/lib/i18n/uiCopy';
 import { processUploadedPromptImage } from '@/lib/prompts/image-upload';
 import { useStudioStore } from '@/store/studioStore';
 
 export function AuthGateModal() {
   const currentUser = useStudioStore((s) => s.currentUser);
   const setCurrentUser = useStudioStore((s) => s.setCurrentUser);
-  const tourOpen = useStudioStore((s) => s.tourOpen);
-  const tourCompleted = useStudioStore((s) => s.tourCompleted);
-  const setTourCompleted = useStudioStore((s) => s.setTourCompleted);
+  const authModalOpen = useStudioStore((s) => s.authModalOpen);
+  const closeAuthModal = useStudioStore((s) => s.closeAuthModal);
 
   const [hydrated, setHydrated] = useState(false);
   const [tab, setTab] = useState<'register' | 'login'>('register');
@@ -34,22 +32,15 @@ export function AuthGateModal() {
   useEffect(() => {
     const sync = () => {
       setCurrentUser(getActiveUser());
-      try {
-        if (window.localStorage.getItem(TOUR_COMPLETED_STORAGE_KEY) === '1') {
-          setTourCompleted(true);
-        }
-      } catch {
-        // Ignore storage errors
-      }
       setHydrated(true);
     };
     sync();
     window.addEventListener(AUTH_UPDATED_EVENT, sync);
     return () => window.removeEventListener(AUTH_UPDATED_EVENT, sync);
-  }, [setCurrentUser, setTourCompleted]);
+  }, [setCurrentUser]);
 
-  // Only require login/registration AFTER the web introduction tour has finished
-  if (!hydrated || currentUser || tourOpen || !tourCompleted) {
+  // Only show when user tries to use a feature (or clicks Login/Register) while not logged in
+  if (!hydrated || currentUser || !authModalOpen) {
     return null;
   }
 
@@ -103,7 +94,16 @@ export function AuthGateModal() {
       data-testid="auth-gate-modal"
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0A0A0A]/45 p-4 backdrop-blur-md"
     >
-      <div className="my-auto w-full max-w-md rounded-[28px] border border-[#E5E5E5] bg-white p-6 shadow-[0_24px_80px_rgba(10,10,10,0.28)] sm:p-7">
+      <div className="relative my-auto w-full max-w-md rounded-[28px] border border-[#E5E5E5] bg-white p-6 shadow-[0_24px_80px_rgba(10,10,10,0.28)] sm:p-7">
+        <button
+          type="button"
+          data-testid="auth-close-btn"
+          aria-label="Đóng"
+          onClick={closeAuthModal}
+          className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EDEDED] bg-[#F6F6F6] text-xs font-bold text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+        >
+          ✕
+        </button>
         <div className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#6B6B6B]">
             IELTS Writing Studio

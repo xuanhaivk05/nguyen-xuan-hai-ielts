@@ -19,11 +19,14 @@ export interface StudioState {
   uiLocale: UiLocale;
   tourOpen: boolean;
   tourCompleted: boolean;
+  authModalOpen: boolean;
   currentUser: UserProfile | null;
   setActiveModule: (module: ActiveModuleId) => void;
   setWritingMode: (mode: WritingMode) => void;
   setCurrentUser: (user: UserProfile | null) => void;
   setTourCompleted: (completed: boolean) => void;
+  openAuthModal: () => void;
+  closeAuthModal: () => void;
   requestModuleFlip: (target: ActiveModuleId) => void;
   setCompletedPromptIds: (ids: string[]) => void;
   recordCompletedAttempt: (attempt: SavedAttempt) => void;
@@ -93,6 +96,7 @@ export const useStudioStore = create<StudioState>((set) => ({
   uiLocale: 'en',
   tourOpen: false,
   tourCompleted: false,
+  authModalOpen: false,
   currentUser: null,
 
   setActiveModule: (module) =>
@@ -108,8 +112,13 @@ export const useStudioStore = create<StudioState>((set) => ({
   setCurrentUser: (user) =>
     set((state) => ({
       currentUser: user,
+      authModalOpen: user ? false : state.authModalOpen,
       refreshToken: state.refreshToken + 1,
     })),
+
+  openAuthModal: () => set({ authModalOpen: true }),
+
+  closeAuthModal: () => set({ authModalOpen: false }),
 
   requestModuleFlip: (target) =>
     set((state) => ({
@@ -195,6 +204,7 @@ export const useStudioStore = create<StudioState>((set) => ({
       uiLocale: 'en',
       tourOpen: false,
       tourCompleted: false,
+      authModalOpen: false,
       currentUser: null,
     }),
 }));

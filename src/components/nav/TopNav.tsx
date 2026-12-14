@@ -38,6 +38,7 @@ export function TopNav() {
   const setTourOpen = useStudioStore((s) => s.setTourOpen);
   const currentUser = useStudioStore((s) => s.currentUser);
   const setCurrentUser = useStudioStore((s) => s.setCurrentUser);
+  const openAuthModal = useStudioStore((s) => s.openAuthModal);
   const prefersReducedMotion = useReducedMotionPreference();
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
@@ -205,6 +206,17 @@ export function TopNav() {
               {t.nav.history}
             </a>
           </nav>
+
+          {!currentUser && (
+            <button
+              type="button"
+              data-testid="topnav-login-btn"
+              onClick={openAuthModal}
+              className="inline-flex cursor-pointer items-center rounded-full border border-[#0A0A0A] bg-white px-3 py-1.5 text-xs font-bold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
+            >
+              {uiLocale === 'vi' ? 'Đăng nhập' : 'Sign in'}
+            </button>
+          )}
 
           {/* Re-open Guided Tour Button */}
           <button

@@ -111,11 +111,13 @@ describe('Account Registration, Duplicate Guard, Per-Account Reports & Duration 
       </>,
     );
 
-    // Before tour finishes, AuthGateModal must NOT block the user
+    // Before tour finishes AND after tour finishes, AuthGateModal must NOT block default browsing
+    expect(screen.queryByTestId('auth-gate-modal')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('tour-skip-btn'));
     expect(screen.queryByTestId('auth-gate-modal')).not.toBeInTheDocument();
 
-    // Once user completes or skips the introduction tour, AuthGateModal appears
-    fireEvent.click(screen.getByTestId('tour-skip-btn'));
+    // Clicking a feature / sign-in trigger when logged out opens AuthGateModal
+    fireEvent.click(screen.getByTestId('topnav-login-btn'));
     expect(screen.getByTestId('auth-gate-modal')).toBeInTheDocument();
 
     // Typing an existing username does not warn prematurely; error appears on submit
