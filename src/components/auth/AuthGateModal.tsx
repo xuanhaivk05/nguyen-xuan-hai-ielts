@@ -9,12 +9,16 @@ import {
   loginAccount,
   registerAccount,
 } from '@/lib/auth/account-store';
+import { TOUR_COMPLETED_STORAGE_KEY } from '@/lib/i18n/uiCopy';
 import { processUploadedPromptImage } from '@/lib/prompts/image-upload';
 import { useStudioStore } from '@/store/studioStore';
 
 export function AuthGateModal() {
   const currentUser = useStudioStore((s) => s.currentUser);
   const setCurrentUser = useStudioStore((s) => s.setCurrentUser);
+  const tourOpen = useStudioStore((s) => s.tourOpen);
+  const tourCompleted = useStudioStore((s) => s.tourCompleted);
+  const setTourCompleted = useStudioStore((s) => s.setTourCompleted);
 
   const [hydrated, setHydrated] = useState(false);
   const [tab, setTab] = useState<'register' | 'login'>('register');
@@ -31,19 +35,27 @@ export function AuthGateModal() {
   useEffect(() => {
     const sync = () => {
       setCurrentUser(getActiveUser());
+      try {
+        if (window.localStorage.getItem(TOUR_COMPLETED_STORAGE_KEY) === '1') {
+          setTourCompleted(true);
+        }
+      } catch {
+        // Ignore storage errors
+      }
       setHydrated(true);
     };
     sync();
     window.addEventListener(AUTH_UPDATED_EVENT, sync);
     return () => window.removeEventListener(AUTH_UPDATED_EVENT, sync);
-  }, [setCurrentUser]);
+  }, [setCurrentUser, setTourCompleted]);
 
   const usernameDuplicateWarning =
     tab === 'register' && username.trim().length >= 3 && isUsernameTaken(username)
       ? `Tài khoản "${username.trim().toLowerCase()}" đã tồn tại! Vui lòng chọn tên khác.`
       : null;
 
-  if (!hydrated || currentUser) {
+  // Only require login/registration AFTER the web introduction tour has finished
+  if (!hydrated || currentUser || tourOpen || !tourCompleted) {
     return null;
   }
 

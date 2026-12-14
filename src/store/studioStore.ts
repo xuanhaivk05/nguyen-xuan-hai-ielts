@@ -18,10 +18,12 @@ export interface StudioState {
   translatePromptNonce: number;
   uiLocale: UiLocale;
   tourOpen: boolean;
+  tourCompleted: boolean;
   currentUser: UserProfile | null;
   setActiveModule: (module: ActiveModuleId) => void;
   setWritingMode: (mode: WritingMode) => void;
   setCurrentUser: (user: UserProfile | null) => void;
+  setTourCompleted: (completed: boolean) => void;
   requestModuleFlip: (target: ActiveModuleId) => void;
   setCompletedPromptIds: (ids: string[]) => void;
   recordCompletedAttempt: (attempt: SavedAttempt) => void;
@@ -90,6 +92,7 @@ export const useStudioStore = create<StudioState>((set) => ({
   translatePromptNonce: 0,
   uiLocale: 'en',
   tourOpen: false,
+  tourCompleted: false,
   currentUser: null,
 
   setActiveModule: (module) =>
@@ -163,6 +166,8 @@ export const useStudioStore = create<StudioState>((set) => ({
 
   setTourOpen: (open) => set({ tourOpen: open }),
 
+  setTourCompleted: (completed) => set({ tourCompleted: completed }),
+
   openTask2FromLab: (brief, reducedMotion = false) => {
     set((state) => ({
       pinnedLabBrief: brief,
@@ -189,6 +194,7 @@ export const useStudioStore = create<StudioState>((set) => ({
       translatePromptNonce: 0,
       uiLocale: 'en',
       tourOpen: false,
+      tourCompleted: false,
       currentUser: null,
     }),
 }));

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AuthGateModal } from '@/components/auth/AuthGateModal';
 import { TopNav } from '@/components/nav/TopNav';
+import { GuidedTour } from '@/components/onboarding/GuidedTour';
 import { FeedbackPanel } from '@/features/feedback/FeedbackPanel';
 import { ProgressHistory } from '@/features/history/ProgressHistory';
 import {
@@ -105,10 +106,16 @@ describe('Account Registration, Duplicate Guard, Per-Account Reports & Duration 
     render(
       <>
         <TopNav />
+        <GuidedTour />
         <AuthGateModal />
       </>,
     );
 
+    // Before tour finishes, AuthGateModal must NOT block the user
+    expect(screen.queryByTestId('auth-gate-modal')).not.toBeInTheDocument();
+
+    // Once user completes or skips the introduction tour, AuthGateModal appears
+    fireEvent.click(screen.getByTestId('tour-skip-btn'));
     expect(screen.getByTestId('auth-gate-modal')).toBeInTheDocument();
 
     // Typing an existing username shows duplicate warning

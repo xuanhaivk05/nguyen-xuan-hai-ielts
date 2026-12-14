@@ -51,6 +51,7 @@ function findStepElement(stepIdx: number): HTMLElement | null {
 export function GuidedTour() {
   const tourOpen = useStudioStore((s) => s.tourOpen);
   const setTourOpen = useStudioStore((s) => s.setTourOpen);
+  const setTourCompleted = useStudioStore((s) => s.setTourCompleted);
   const uiLocale = useStudioStore((s) => s.uiLocale);
   const setUiLocale = useStudioStore((s) => s.setUiLocale);
   const prefersReducedMotion = useReducedMotionPreference();
@@ -72,8 +73,9 @@ export function GuidedTour() {
         // Ignore storage quota errors
       }
     }
+    setTourCompleted(true);
     setTourOpen(false);
-  }, [setTourOpen]);
+  }, [setTourCompleted, setTourOpen]);
 
   // Auto-open on first visit for real human browsers (skip automated webdriver runs unless opened explicitly)
   useEffect(() => {
@@ -81,7 +83,10 @@ export function GuidedTour() {
     if (window.navigator.webdriver) return;
     try {
       const seen = window.localStorage.getItem(TOUR_COMPLETED_STORAGE_KEY);
-      if (!seen) {
+      if (seen) {
+        setTourCompleted(true);
+      } else {
+        setTourCompleted(false);
         setStepIndex(0);
         setDirection(1);
         setTourOpen(true);
@@ -89,7 +94,7 @@ export function GuidedTour() {
     } catch {
       // Ignore storage access errors
     }
-  }, [setTourOpen]);
+  }, [setTourCompleted, setTourOpen]);
 
   // Reset to step 1 whenever user opens the tour
   useEffect(() => {
