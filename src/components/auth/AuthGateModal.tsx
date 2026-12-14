@@ -5,7 +5,6 @@ import {
   AUTH_UPDATED_EVENT,
   CARTOON_AVATARS,
   getActiveUser,
-  isUsernameTaken,
   loginAccount,
   registerAccount,
 } from '@/lib/auth/account-store';
@@ -48,11 +47,6 @@ export function AuthGateModal() {
     window.addEventListener(AUTH_UPDATED_EVENT, sync);
     return () => window.removeEventListener(AUTH_UPDATED_EVENT, sync);
   }, [setCurrentUser, setTourCompleted]);
-
-  const usernameDuplicateWarning =
-    tab === 'register' && username.trim().length >= 3 && isUsernameTaken(username)
-      ? `Tài khoản "${username.trim().toLowerCase()}" đã tồn tại! Vui lòng chọn tên khác.`
-      : null;
 
   // Only require login/registration AFTER the web introduction tour has finished
   if (!hydrated || currentUser || tourOpen || !tourCompleted) {
@@ -239,7 +233,7 @@ export function AuthGateModal() {
           {/* Username */}
           <div>
             <label className="block text-xs font-bold text-[#0A0A0A]">
-              Tên tài khoản (không trùng nhau)
+              Tên tài khoản
               <input
                 type="text"
                 required
@@ -253,15 +247,6 @@ export function AuthGateModal() {
                 className="mt-1 w-full rounded-2xl border border-[#E2E2E2] bg-[#FAFAFA] px-4 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#6B6B6B]/70 focus:border-[#0A0A0A] focus:bg-white focus:outline-none"
               />
             </label>
-            {usernameDuplicateWarning && (
-              <p
-                role="alert"
-                data-testid="auth-duplicate-warning"
-                className="mt-1.5 text-xs font-semibold text-[#7D2727]"
-              >
-                ⚠ {usernameDuplicateWarning}
-              </p>
-            )}
           </div>
 
           {/* Password */}
@@ -293,7 +278,7 @@ export function AuthGateModal() {
           <button
             type="submit"
             data-testid="auth-submit-btn"
-            disabled={isSubmitting || Boolean(usernameDuplicateWarning)}
+            disabled={isSubmitting}
             className="w-full rounded-full bg-[#0A0A0A] py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
           >
             {tab === 'register' ? 'Tạo tài khoản & Bắt đầu' : 'Đăng nhập'}

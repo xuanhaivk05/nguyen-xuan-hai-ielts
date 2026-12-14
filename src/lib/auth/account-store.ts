@@ -173,7 +173,7 @@ export async function registerAccount(input: {
   if (users[username]) {
     return {
       ok: false,
-      error: `Tài khoản "${username}" đã tồn tại! Vui lòng chọn tên tài khoản khác hoặc đăng nhập.`,
+      error: 'Tên tài khoản đã được sử dụng.',
     };
   }
 

@@ -58,7 +58,7 @@ describe('Account Registration, Duplicate Guard, Per-Account Reports & Duration 
     });
     expect(dupA.ok).toBe(false);
     if (!dupA.ok) {
-      expect(dupA.error).toMatch(/đã tồn tại/i);
+      expect(dupA.error).toMatch(/Tên tài khoản đã được sử dụng/i);
     }
 
     // Save attempt under Minh Anh
@@ -118,21 +118,26 @@ describe('Account Registration, Duplicate Guard, Per-Account Reports & Duration 
     fireEvent.click(screen.getByTestId('tour-skip-btn'));
     expect(screen.getByTestId('auth-gate-modal')).toBeInTheDocument();
 
-    // Typing an existing username shows duplicate warning
-    fireEvent.change(screen.getByTestId('auth-username-input'), {
-      target: { value: 'existinguser' },
-    });
-    expect(screen.getByTestId('auth-duplicate-warning')).toBeInTheDocument();
-
-    // Register a new user with display name + Panda cartoon avatar
+    // Typing an existing username does not warn prematurely; error appears on submit
     fireEvent.change(screen.getByTestId('auth-displayname-input'), {
       target: { value: 'Ngọc Hân' },
     });
     fireEvent.change(screen.getByTestId('auth-username-input'), {
-      target: { value: 'ngochan2026' },
+      target: { value: 'existinguser' },
     });
     fireEvent.change(screen.getByTestId('auth-password-input'), {
       target: { value: '123456' },
+    });
+    expect(screen.queryByTestId('auth-error-alert')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('auth-submit-btn'));
+    expect(await screen.findByTestId('auth-error-alert')).toHaveTextContent(
+      'Tên tài khoản đã được sử dụng.',
+    );
+
+    // Register a new unique user with display name + Panda cartoon avatar
+    fireEvent.change(screen.getByTestId('auth-username-input'), {
+      target: { value: 'ngochan2026' },
     });
     fireEvent.click(screen.getByTestId('auth-avatar-panda'));
     fireEvent.click(screen.getByTestId('auth-submit-btn'));
