@@ -3,9 +3,11 @@ import { UI_LOCALE_STORAGE_KEY, type UiLocale } from '@/lib/i18n/uiCopy';
 import type { ActiveModuleId, PinnedLabBrief, SavedAttempt } from '@/types/contracts';
 
 export type StudioHashTarget = 'lab' | 'task1' | 'task2';
+export type WritingMode = 'practice' | 'actual_test';
 
 export interface StudioState {
   activeModule: ActiveModuleId;
+  writingMode: WritingMode;
   flipRequest: { target: ActiveModuleId; nonce: number } | null;
   completedPromptIds: string[];
   refreshToken: number;
@@ -16,6 +18,7 @@ export interface StudioState {
   uiLocale: UiLocale;
   tourOpen: boolean;
   setActiveModule: (module: ActiveModuleId) => void;
+  setWritingMode: (mode: WritingMode) => void;
   requestModuleFlip: (target: ActiveModuleId) => void;
   setCompletedPromptIds: (ids: string[]) => void;
   recordCompletedAttempt: (attempt: SavedAttempt) => void;
@@ -74,6 +77,7 @@ export function scrollToSection(sectionId: string, reducedMotion = false): void 
 
 export const useStudioStore = create<StudioState>((set) => ({
   activeModule: 'task1',
+  writingMode: 'practice',
   flipRequest: null,
   completedPromptIds: [],
   refreshToken: 0,
@@ -87,6 +91,11 @@ export const useStudioStore = create<StudioState>((set) => ({
   setActiveModule: (module) =>
     set({
       activeModule: module,
+    }),
+
+  setWritingMode: (mode) =>
+    set({
+      writingMode: mode,
     }),
 
   requestModuleFlip: (target) =>
@@ -160,6 +169,7 @@ export const useStudioStore = create<StudioState>((set) => ({
   resetStudioStore: () =>
     set({
       activeModule: 'task1',
+      writingMode: 'practice',
       flipRequest: null,
       completedPromptIds: [],
       refreshToken: 0,

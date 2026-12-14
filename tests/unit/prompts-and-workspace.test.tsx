@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WritingWorkspace } from '@/components/writing-workspace/WritingWorkspace';
+import { useStudioStore } from '@/store/studioStore';
 import { Task1Module } from '@/features/task1/Task1Module';
 import { BeforeAfterMapSvg } from '@/features/task1/visuals/BeforeAfterMapSvg';
 import { ProcessDiagramSvg } from '@/features/task1/visuals/ProcessDiagramSvg';
@@ -382,9 +383,11 @@ describe('4. Shared WritingWorkspace Metrics, Draft Autosave & Grading Flow', ()
     expect(savedRaw).toBeTruthy();
     expect(JSON.parse(savedRaw!).targetBand).toBe(8.0);
 
-    // Toggle 20m timer
-    fireEvent.click(screen.getByTestId('timer-toggle-button'));
-    expect(screen.getByTestId('timer-readout')).toHaveTextContent('20:00');
+    // Timer starts at 00:00 in Practice mode and auto-starts on typing (no Start button needed)
+    expect(screen.getByTestId('timer-readout')).toHaveTextContent('00:00');
+    expect(screen.getByTestId('timer-autostart-hint')).toHaveTextContent(
+      /Timer will start automatically when you begin writing/i,
+    );
 
     // Remount to verify draft restoration, then submit to Gemini
     unmount();
@@ -435,6 +438,89 @@ describe('4. Shared WritingWorkspace Metrics, Draft Autosave & Grading Flow', ()
     fireEvent.click(screen.getByTestId('clear-draft-button'));
     expect((screen.getByTestId('essay-textarea') as HTMLTextAreaElement).value).toBe('');
     expect(window.localStorage.getItem(`${DRAFT_STORAGE_PREFIX}${sampleTask1.id}`)).toBeNull();
+  });
+
+  it('counts up in Practice mode with 20m milestone alert and counts down 25m/45m with auto-submit in Actual Test mode', async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => MOCK_GRADE_RESULT,
+      });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const sampleTask1 = getTask1PromptsByType('line_graph')[0]!;
+      const { unmount } = render(
+        <WritingWorkspace
+          task="task1"
+          promptId={sampleTask1.id}
+          subtype={sampleTask1.type}
+          topicOrTypeLabel="Line graph"
+          promptTitle={sampleTask1.title}
+          promptText={sampleTask1.prompt}
+          officialInstruction="Summarise the information."
+          minWords={150}
+          defaultTimerMinutes={20}
+        />,
+      );
+
+      // Practice mode starts at 00:00 and begins counting up when user types
+      expect(screen.getByTestId('timer-readout')).toHaveTextContent('00:00');
+      fireEvent.change(screen.getByTestId('essay-textarea'), {
+        target: { value: 'The graph shows energy trends.' },
+      });
+
+      await act(async () => {
+        vi.advanceTimersByTime(20 * 60 * 1000);
+      });
+      expect(screen.getByTestId('timer-readout')).toHaveTextContent('20:00');
+      expect(screen.getByTestId('practice-time-milestone')).toBeInTheDocument();
+
+      // Timer keeps counting up past 20:00
+      await act(async () => {
+        vi.advanceTimersByTime(5000);
+      });
+      expect(screen.getByTestId('timer-readout')).toHaveTextContent('20:05');
+      expect(fetchMock).not.toHaveBeenCalled();
+
+      unmount();
+
+      // Switch to Actual Test mode on Task 1 (25:00 countdown + split layout + no translate button + auto-submit)
+      useStudioStore.getState().setWritingMode('actual_test');
+      render(
+        <WritingWorkspace
+          task="task1"
+          promptId={sampleTask1.id}
+          subtype={sampleTask1.type}
+          topicOrTypeLabel="Line graph"
+          promptTitle={sampleTask1.title}
+          promptText={sampleTask1.prompt}
+          officialInstruction="Summarise the information."
+          minWords={150}
+          defaultTimerMinutes={20}
+        />,
+      );
+
+      expect(screen.getByTestId('actual-test-split-layout')).toBeInTheDocument();
+      expect(screen.queryByTestId('workspace-translate-prompt-btn')).not.toBeInTheDocument();
+      expect(screen.getByTestId('timer-readout')).toHaveTextContent('25:00');
+
+      fireEvent.change(screen.getByTestId('essay-textarea'), {
+        target: { value: 'Actual test Task 1 essay response.' },
+      });
+
+      await act(async () => {
+        vi.advanceTimersByTime(25 * 60 * 1000);
+      });
+
+      expect(screen.getByTestId('timer-readout')).toHaveTextContent('00:00');
+      expect(screen.getByTestId('actual-test-timeup-notice')).toBeInTheDocument();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    } finally {
+      useStudioStore.getState().setWritingMode('practice');
+      vi.useRealTimers();
+    }
   });
 
   it('displays an accessible error banner when POST /api/grade returns an error', async () => {

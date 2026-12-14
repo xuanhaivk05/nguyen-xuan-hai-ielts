@@ -89,6 +89,14 @@ export const UI_COPY = {
       scoredNote: 'Scored against official IELTS TA/TR, CC, LR & GRA descriptors.',
       gradeWithGemini: 'Grade with Gemini',
       evaluating: 'Examiner is evaluating your essay...',
+      practiceMode: 'Practice',
+      actualTestMode: 'Actual Test',
+      timerAutoStartHint: 'Timer will start automatically when you begin writing.',
+      actualTestAutoSubmitHint:
+        'Countdown starts when you type and auto-submits when time expires.',
+      practiceMilestoneNotice: (mins: number) =>
+        `${mins} minutes have elapsed (recommended time). You may continue writing — the timer keeps counting.`,
+      actualTestTimeUpNotice: 'Time is up! Your essay has been automatically submitted.',
       keepPractisingEyebrow: 'Keep Practising · Draft & Score Saved',
       keepPractisingTitle: 'Ready to move on to another prompt?',
       nextTask: 'Next task →',
@@ -214,6 +222,13 @@ export const UI_COPY = {
       scoredNote: 'Chấm sát 4 tiêu chí chuẩn IELTS: TA/TR, CC, LR & GRA.',
       gradeWithGemini: 'Chấm bài với Gemini',
       evaluating: 'Giám khảo đang chấm bài của bạn...',
+      practiceMode: 'Practice',
+      actualTestMode: 'Actual Test',
+      timerAutoStartHint: 'Thời gian sẽ tự động bắt đầu khi bạn viết bài.',
+      actualTestAutoSubmitHint: 'Đếm ngược tự động khi bạn viết bài và tự nộp khi hết giờ.',
+      practiceMilestoneNotice: (mins: number) =>
+        `Đã hết ${mins} phút (thời gian khuyến nghị). Bạn vẫn có thể tiếp tục viết — đồng hồ vẫn đang đếm.`,
+      actualTestTimeUpNotice: 'Đã hết giờ làm bài! Hệ thống đã tự động nộp bài của bạn.',
       keepPractisingEyebrow: 'Luyện tập tiếp · Đã lưu bài & điểm',
       keepPractisingTitle: 'Bạn muốn chuyển sang đề tiếp theo?',
       nextTask: 'Đề tiếp theo →',

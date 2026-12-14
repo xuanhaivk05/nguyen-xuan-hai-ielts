@@ -264,4 +264,15 @@ describe('Stream A — Studio Shell, 3D Hero & Spine-Hinged Practice Book', () =
     fireEvent.click(screen.getByTestId('tour-skip-btn'));
     expect(screen.queryByTestId('guided-tour')).not.toBeInTheDocument();
   });
+
+  it('switches PracticeBook between Practice and Actual Test modes and removes translator in Actual Test', () => {
+    render(<PracticeBook />);
+    expect(screen.getByTestId('practice-book')).toHaveAttribute('data-writing-mode', 'practice');
+    expect(screen.getAllByTestId('bilingual-translator').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByTestId('mode-btn-actual-test'));
+    expect(screen.getByTestId('practice-book')).toHaveAttribute('data-writing-mode', 'actual_test');
+    expect(screen.queryByTestId('bilingual-translator')).not.toBeInTheDocument();
+    expect(screen.getByTestId('actual-test-split-layout')).toBeInTheDocument();
+  });
 });

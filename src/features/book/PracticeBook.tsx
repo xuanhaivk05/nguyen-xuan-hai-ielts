@@ -47,6 +47,8 @@ export interface PracticeBookProps {
 
 export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
   const activeModule = useStudioStore((s) => s.activeModule);
+  const writingMode = useStudioStore((s) => s.writingMode);
+  const setWritingMode = useStudioStore((s) => s.setWritingMode);
   const uiLocale = useStudioStore((s) => s.uiLocale);
   const bookCopy = UI_COPY[uiLocale].book;
   const flipRequest = useStudioStore((s) => s.flipRequest);
@@ -343,6 +345,7 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
   const briefing = BOOK_BRIEFINGS[activeModule];
   const turningBriefing = turnState ? BOOK_BRIEFINGS[turnState.from] : null;
   const nextModuleLabel = activeModule === 'task1' ? 'Task 2' : 'Task 1';
+  const isActualTest = writingMode === 'actual_test';
 
   return (
     <section
@@ -351,177 +354,232 @@ export function PracticeBook({ onAttemptCompleted }: PracticeBookProps) {
       aria-label="IELTS Writing Practice Book"
       data-testid="practice-book"
       data-active-module={activeModule}
+      data-writing-mode={writingMode}
       data-flip-mode={prefersReducedMotion ? 'fade' : '3d'}
       className="relative border-t border-[#EEEEEE] bg-[#FAFAFA] px-3 py-8 sm:px-6 md:px-10 md:py-14"
     >
       {/* Sticky Perspective Stage Wrapper */}
       <div className="sticky top-4 mx-auto max-w-[1440px]">
-        {/* Book Top Header + Tactile Edge Bookmark Tabs */}
+        {/* Book Top Header + Mode Switcher + Tactile Edge Bookmark Tabs */}
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4 px-1 sm:px-2">
           <div>
             <p className="eyebrow-label">{bookCopy.eyebrow}</p>
             <p className="mt-1 text-xs text-[#6B6B6B]">
-              {bookCopy.switchHintPrefix} <kbd className="font-semibold text-[#0A0A0A]">←</kbd> /{' '}
-              <kbd className="font-semibold text-[#0A0A0A]">→</kbd> {bookCopy.switchHintSuffix}
+              {isActualTest ? (
+                uiLocale === 'vi' ? (
+                  'Chế độ thi thật: Đề bên trái · Viết bên phải · Task 1 (25p) / Task 2 (45p) tự động nộp khi hết giờ'
+                ) : (
+                  'Actual Test mode: Prompt on left · Editor on right · 25m Task 1 / 45m Task 2 auto-submit'
+                )
+              ) : (
+                <>
+                  {bookCopy.switchHintPrefix} <kbd className="font-semibold text-[#0A0A0A]">←</kbd>{' '}
+                  / <kbd className="font-semibold text-[#0A0A0A]">→</kbd>{' '}
+                  {bookCopy.switchHintSuffix}
+                </>
+              )}
             </p>
           </div>
 
-          {/* Accessible Bookmark Tabs */}
-          <div
-            role="tablist"
-            data-tour="book-tabs"
-            aria-label="Practice book modules"
-            onKeyDown={handleTablistKeyDown}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E6] bg-[#EDEDED] p-1"
-          >
-            {(['task1', 'task2'] as const).map((moduleId) => {
-              const isSelected = activeModule === moduleId;
-              const tabMeta = BOOK_BRIEFINGS[moduleId];
-              return (
-                <button
-                  key={moduleId}
-                  ref={moduleId === 'task1' ? tab1Ref : tab2Ref}
-                  type="button"
-                  role="tab"
-                  id={`book-tab-${moduleId}`}
-                  data-testid={`book-tab-${moduleId}`}
-                  aria-selected={isSelected}
-                  aria-controls={`book-panel-${moduleId}`}
-                  tabIndex={isSelected ? 0 : -1}
-                  onClick={() => triggerModuleSwitch(moduleId, { updateHash: true })}
-                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold tracking-tight transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] sm:px-5 sm:text-sm ${
-                    isSelected
-                      ? 'bg-[#0A0A0A] text-[#FFFFFF] shadow-[0_2px_8px_rgba(10,10,10,0.14)]'
-                      : 'bg-transparent text-[#6B6B6B] hover:text-[#0A0A0A]'
-                  }`}
-                >
-                  <span>{tabMeta.shortTabLabel}</span>
-                  <span
-                    className={`ml-2 hidden text-[10px] tracking-[0.08em] uppercase sm:inline ${
-                      isSelected ? 'text-[#FFFFFF]/70' : 'text-[#6B6B6B]/80'
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Practice vs Actual Test Mode Switcher */}
+            <div
+              role="group"
+              aria-label="Writing mode"
+              data-testid="writing-mode-switcher"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E6E6E6] bg-white p-1"
+            >
+              <button
+                type="button"
+                data-testid="mode-btn-practice"
+                aria-pressed={!isActualTest}
+                onClick={() => setWritingMode('practice')}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold tracking-tight transition-colors ${
+                  !isActualTest ? 'bg-[#0A0A0A] text-white' : 'text-[#6B6B6B] hover:text-[#0A0A0A]'
+                }`}
+              >
+                {bookCopy.practiceMode}
+              </button>
+              <button
+                type="button"
+                data-testid="mode-btn-actual-test"
+                aria-pressed={isActualTest}
+                onClick={() => setWritingMode('actual_test')}
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold tracking-tight transition-colors ${
+                  isActualTest ? 'bg-[#0A0A0A] text-white' : 'text-[#6B6B6B] hover:text-[#0A0A0A]'
+                }`}
+              >
+                {bookCopy.actualTestMode}
+              </button>
+            </div>
+
+            {/* Accessible Bookmark Tabs */}
+            <div
+              role="tablist"
+              data-tour="book-tabs"
+              aria-label="Practice book modules"
+              onKeyDown={handleTablistKeyDown}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E6E6] bg-[#EDEDED] p-1"
+            >
+              {(['task1', 'task2'] as const).map((moduleId) => {
+                const isSelected = activeModule === moduleId;
+                const tabMeta = BOOK_BRIEFINGS[moduleId];
+                return (
+                  <button
+                    key={moduleId}
+                    ref={moduleId === 'task1' ? tab1Ref : tab2Ref}
+                    type="button"
+                    role="tab"
+                    id={`book-tab-${moduleId}`}
+                    data-testid={`book-tab-${moduleId}`}
+                    aria-selected={isSelected}
+                    aria-controls={`book-panel-${moduleId}`}
+                    tabIndex={isSelected ? 0 : -1}
+                    onClick={() => triggerModuleSwitch(moduleId, { updateHash: true })}
+                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold tracking-tight transition-all duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] sm:px-5 sm:text-sm ${
+                      isSelected
+                        ? 'bg-[#0A0A0A] text-[#FFFFFF] shadow-[0_2px_8px_rgba(10,10,10,0.14)]'
+                        : 'bg-transparent text-[#6B6B6B] hover:text-[#0A0A0A]'
                     }`}
                   >
-                    {moduleId === 'task1' ? 'Report' : 'Essay'}
-                  </span>
-                </button>
-              );
-            })}
+                    <span>{tabMeta.shortTabLabel}</span>
+                    <span
+                      className={`ml-2 hidden text-[10px] tracking-[0.08em] uppercase sm:inline ${
+                        isSelected ? 'text-[#FFFFFF]/70' : 'text-[#6B6B6B]/80'
+                      }`}
+                    >
+                      {moduleId === 'task1' ? 'Report' : 'Essay'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
         {/* 3D Open Book Frame (perspective: 2200px) */}
         <div className="perspective-book relative">
           <div className="book-page-stack relative overflow-hidden rounded-[26px] border border-[#E5E5E5] bg-[#FFFFFF] md:rounded-[30px]">
-            {/* Desktop Center Spine Crease & Hairline (>= 768px) */}
-            <div
-              aria-hidden="true"
-              className="book-spine-crease pointer-events-none absolute inset-y-0 left-[36%] z-20 hidden w-12 -translate-x-1/2 md:block"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-[36%] z-20 hidden w-px bg-[#E8E8E8] md:block"
-            />
+            {/* Desktop Center Spine Crease & Hairline (>= 768px) — hidden in Actual Test mode */}
+            {!isActualTest && (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="book-spine-crease pointer-events-none absolute inset-y-0 left-[36%] z-20 hidden w-12 -translate-x-1/2 md:block"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-[36%] z-20 hidden w-px bg-[#E8E8E8] md:block"
+                />
+              </>
+            )}
 
-            {/* Two-Leaf Open Spread on Desktop (>= 768px) / Single-Page Card on Mobile (< 768px) */}
+            {/* Two-Leaf Open Spread in Practice mode / Full-Width Exam Split in Actual Test mode */}
             <div
               key={prefersReducedMotion ? `fade-${activeModule}-${fadePulseKey}` : 'spread'}
-              className={`relative grid grid-cols-1 md:grid-cols-[36%_64%] ${
+              className={`relative grid grid-cols-1 ${
+                isActualTest ? 'md:grid-cols-1' : 'md:grid-cols-[36%_64%]'
+              } ${
                 prefersReducedMotion
                   ? 'animate-[fadeIn_200ms_ease-out] transition-opacity duration-200'
                   : ''
               }`}
             >
-              {/* LEFT LEAF: Module Header + Symmetric Parallel Translator + Compact Rubric Reminders */}
-              <aside
-                aria-label={`${briefing.title} briefing and bilingual translator`}
-                className="hidden flex-col justify-between bg-[#FCFCFC] p-6 md:flex lg:p-8"
-              >
-                <div className="md:sticky md:top-6 space-y-5">
-                  {/* Compact Module Briefing Header */}
-                  <div className="space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="eyebrow-label">{briefing.moduleCode}</span>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-full border border-[#EEEEEE] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium text-[#6B6B6B]">
-                          {briefing.weightPill}
-                        </span>
-                        <span className="rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A0A0A]">
-                          {briefing.timingAndWordsPill}
-                        </span>
-                      </div>
-                    </div>
-
-                    <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] lg:text-[32px] lg:leading-[1.06]">
-                      {briefing.title}
-                    </h2>
-                    <p className="text-[13.5px] leading-relaxed text-[#0A0A0A]/70">
-                      {briefing.summary}
-                    </p>
-                  </div>
-
-                  {/* Balanced 2-Box Top/Bottom Parallel Translator (VI <-> EN) */}
-                  <div data-tour="bilingual-translator">
-                    <BilingualTranslator />
-                  </div>
-
-                  {/* Collapsible Examiner Rubric Reminders so Left Leaf stays clean & balanced */}
-                  <details className="group rounded-[20px] border border-[#EEEEEE] bg-[#FFFFFF] px-4 py-3">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold tracking-tight text-[#0A0A0A]">
-                      <span>
-                        {bookCopy.rubricReminders} ({briefing.guidanceCards.length})
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="text-[11px] font-semibold text-[#6B6B6B] transition-transform duration-300 group-open:rotate-180"
-                      >
-                        ▾
-                      </span>
-                    </summary>
-                    <div className="mt-3 space-y-2.5 border-t border-[#F1F1F1] pt-3">
-                      {briefing.guidanceCards.map((card) => (
-                        <div key={`${briefing.id}-${card.index}`} className="text-xs">
-                          <div className="flex items-baseline justify-between gap-2">
-                            <span className="font-bold text-[#0A0A0A]">{card.title}</span>
-                            <span className="text-[10px] font-semibold tracking-[0.1em] text-[#6B6B6B]">
-                              {card.index}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 leading-relaxed text-[#0A0A0A]/70">{card.body}</p>
+              {/* LEFT LEAF: Module Header + Symmetric Parallel Translator + Compact Rubric Reminders (Practice mode only) */}
+              {!isActualTest && (
+                <aside
+                  aria-label={`${briefing.title} briefing and bilingual translator`}
+                  className="hidden flex-col justify-between bg-[#FCFCFC] p-6 md:flex lg:p-8"
+                >
+                  <div className="md:sticky md:top-6 space-y-5">
+                    {/* Compact Module Briefing Header */}
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="eyebrow-label">{briefing.moduleCode}</span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-full border border-[#EEEEEE] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium text-[#6B6B6B]">
+                            {briefing.weightPill}
+                          </span>
+                          <span className="rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A0A0A]">
+                            {briefing.timingAndWordsPill}
+                          </span>
                         </div>
-                      ))}
-                    </div>
-                  </details>
+                      </div>
 
-                  {/* Quick-Switch Hint */}
-                  <div className="flex items-center justify-between border-t border-[#EEEEEE] pt-3.5 text-xs text-[#6B6B6B]">
-                    <span>{bookCopy.flipHint}</span>
-                    <span className="font-semibold text-[#0A0A0A]">
-                      {activeModule === 'task1' ? '01 / 02' : '02 / 02'}
-                    </span>
+                      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A] lg:text-[32px] lg:leading-[1.06]">
+                        {briefing.title}
+                      </h2>
+                      <p className="text-[13.5px] leading-relaxed text-[#0A0A0A]/70">
+                        {briefing.summary}
+                      </p>
+                    </div>
+
+                    {/* Balanced 2-Box Top/Bottom Parallel Translator (VI <-> EN) */}
+                    <div data-tour="bilingual-translator">
+                      <BilingualTranslator />
+                    </div>
+
+                    {/* Collapsible Examiner Rubric Reminders so Left Leaf stays clean & balanced */}
+                    <details className="group rounded-[20px] border border-[#EEEEEE] bg-[#FFFFFF] px-4 py-3">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-bold tracking-tight text-[#0A0A0A]">
+                        <span>
+                          {bookCopy.rubricReminders} ({briefing.guidanceCards.length})
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="text-[11px] font-semibold text-[#6B6B6B] transition-transform duration-300 group-open:rotate-180"
+                        >
+                          ▾
+                        </span>
+                      </summary>
+                      <div className="mt-3 space-y-2.5 border-t border-[#F1F1F1] pt-3">
+                        {briefing.guidanceCards.map((card) => (
+                          <div key={`${briefing.id}-${card.index}`} className="text-xs">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="font-bold text-[#0A0A0A]">{card.title}</span>
+                              <span className="text-[10px] font-semibold tracking-[0.1em] text-[#6B6B6B]">
+                                {card.index}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 leading-relaxed text-[#0A0A0A]/70">{card.body}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+
+                    {/* Quick-Switch Hint */}
+                    <div className="flex items-center justify-between border-t border-[#EEEEEE] pt-3.5 text-xs text-[#6B6B6B]">
+                      <span>{bookCopy.flipHint}</span>
+                      <span className="font-semibold text-[#0A0A0A]">
+                        {activeModule === 'task1' ? '01 / 02' : '02 / 02'}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </aside>
+                </aside>
+              )}
 
               {/* MOBILE COMPACT BRIEFING + COLLAPSIBLE TRANSLATOR (< 768px) */}
-              <div className="space-y-3 border-b border-[#EEEEEE] bg-[#FCFCFC] p-5 md:hidden">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="eyebrow-label">{briefing.moduleCode}</span>
-                  <span className="rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A0A0A]">
-                    {briefing.timingAndWordsPill}
-                  </span>
-                </div>
-                <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">
-                  {briefing.title}
-                </h2>
-                <details className="rounded-2xl border border-[#E6E6E6] bg-white p-3">
-                  <summary className="cursor-pointer list-none text-xs font-bold text-[#0A0A0A]">
-                    {bookCopy.mobileTranslatorToggle}
-                  </summary>
-                  <div className="mt-3">
-                    <BilingualTranslator />
+              {!isActualTest && (
+                <div className="space-y-3 border-b border-[#EEEEEE] bg-[#FCFCFC] p-5 md:hidden">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="eyebrow-label">{briefing.moduleCode}</span>
+                    <span className="rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A0A0A]">
+                      {briefing.timingAndWordsPill}
+                    </span>
                   </div>
-                </details>
-              </div>
+                  <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#0A0A0A]">
+                    {briefing.title}
+                  </h2>
+                  <details className="rounded-2xl border border-[#E6E6E6] bg-white p-3">
+                    <summary className="cursor-pointer list-none text-xs font-bold text-[#0A0A0A]">
+                      {bookCopy.mobileTranslatorToggle}
+                    </summary>
+                    <div className="mt-3">
+                      <BilingualTranslator />
+                    </div>
+                  </details>
+                </div>
+              )}
 
               {/* RIGHT LEAF (or Full Mobile Sheet): Active Practice Workspace */}
               <div
