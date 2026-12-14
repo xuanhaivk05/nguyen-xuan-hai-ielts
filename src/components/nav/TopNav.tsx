@@ -131,8 +131,8 @@ export function TopNav() {
       className="relative z-30 border-b border-[#EEEEEE] bg-[#FFFFFF]/95 px-4 py-3.5 backdrop-blur-sm sm:px-7 md:px-10 md:py-4"
     >
       <div className="flex items-center justify-between gap-3">
-        {/* Brand Monogram / User Avatar + Display Name */}
-        <div className="relative flex items-center gap-2">
+        {/* Brand Monogram / User Avatar + Display Name or Sign-in */}
+        <div className="relative flex items-center gap-2.5">
           <a
             href="#hero-studio"
             onClick={(event) => {
@@ -140,27 +140,30 @@ export function TopNav() {
               scrollToSection('hero-studio', prefersReducedMotion);
             }}
             data-testid="topnav-brand"
-            className="group inline-flex items-center gap-2.5 rounded-full py-0.5 pr-2 text-[#0A0A0A] transition-opacity duration-300 hover:opacity-80"
+            aria-label="Nguyen Xuan Hai IELTS"
+            className="group inline-flex items-center gap-2.5 rounded-full py-0.5 text-[#0A0A0A] transition-opacity duration-300 hover:opacity-80"
           >
             {currentUser ? (
-              <img
-                src={currentUser.avatarUrl}
-                alt={currentUser.displayName}
-                data-testid="topnav-user-avatar"
-                className="h-8 w-8 shrink-0 rounded-full border border-[#E5E5E5] bg-[#F6F6F6] object-cover"
-              />
+              <>
+                <img
+                  src={currentUser.avatarUrl}
+                  alt={currentUser.displayName}
+                  data-testid="topnav-user-avatar"
+                  className="h-8 w-8 shrink-0 rounded-full border border-[#E5E5E5] bg-[#F6F6F6] object-cover"
+                />
+                <span
+                  data-testid="topnav-user-name"
+                  className="text-[15px] font-bold tracking-[-0.02em] sm:text-base"
+                >
+                  {currentUser.displayName}
+                </span>
+                <span className="hidden rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#6B6B6B] uppercase lg:inline-block">
+                  IELTS
+                </span>
+              </>
             ) : (
               <MonogramMark />
             )}
-            <span
-              data-testid="topnav-user-name"
-              className="text-[15px] font-bold tracking-[-0.02em] sm:text-base"
-            >
-              {currentUser ? currentUser.displayName : 'Nguyen Xuan Hai'}
-            </span>
-            <span className="hidden rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#6B6B6B] uppercase lg:inline-block">
-              IELTS
-            </span>
           </a>
 
           {!currentUser && (
@@ -168,7 +171,7 @@ export function TopNav() {
               type="button"
               data-testid="topnav-login-btn"
               onClick={openAuthModal}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#0A0A0A]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#0A0A0A]"
             >
               <svg
                 width="12"
