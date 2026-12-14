@@ -1,3 +1,4 @@
+import { getActiveAccountScope } from '@/lib/auth/account-store';
 import type { SavedAttempt } from '@/types/contracts';
 
 export const IDB_DATABASE_NAME = 'nxh-ielts-db';
@@ -6,6 +7,21 @@ export const IDB_ATTEMPTS_STORE = 'attempts';
 export const ATTEMPTS_STORAGE_NAME = 'nxh-ielts-attempts-v1';
 export const COMPLETED_PROMPTS_STORAGE_NAME = 'nxh-ielts-completed-prompts';
 export const ATTEMPTS_UPDATED_EVENT = 'nxh-ielts-attempts-updated';
+
+type ScopedAttempt = SavedAttempt & { accountUsername?: string };
+
+function getScopedStorageKey(base: string): string {
+  const scope = getActiveAccountScope();
+  return scope ? `${base}:${scope}` : base;
+}
+
+function belongsToActiveAccount(item: ScopedAttempt): boolean {
+  const scope = getActiveAccountScope();
+  if (!scope) {
+    return !item.accountUsername;
+  }
+  return item.accountUsername === scope;
+}
 
 function isBrowser(): boolean {
   return typeof window !== 'undefined';
@@ -26,15 +42,15 @@ function sortAttemptsNewestFirst(attempts: SavedAttempt[]): SavedAttempt[] {
   });
 }
 
-function readLocalStorageAttempts(): SavedAttempt[] {
+function readLocalStorageAttempts(): ScopedAttempt[] {
   if (!isBrowser()) return [];
   try {
-    const raw = window.localStorage.getItem(ATTEMPTS_STORAGE_NAME);
+    const raw = window.localStorage.getItem(getScopedStorageKey(ATTEMPTS_STORAGE_NAME));
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
-      (item): item is SavedAttempt =>
+      (item): item is ScopedAttempt =>
         Boolean(item) &&
         typeof item === 'object' &&
         'id' in item &&
@@ -47,16 +63,19 @@ function readLocalStorageAttempts(): SavedAttempt[] {
   }
 }
 
-function writeLocalStorageAttempts(attempts: SavedAttempt[]): void {
+function writeLocalStorageAttempts(attempts: ScopedAttempt[]): void {
   if (!isBrowser()) return;
   try {
-    window.localStorage.setItem(ATTEMPTS_STORAGE_NAME, JSON.stringify(attempts));
+    window.localStorage.setItem(
+      getScopedStorageKey(ATTEMPTS_STORAGE_NAME),
+      JSON.stringify(attempts),
+    );
   } catch {
     // Ignore quota or storage restriction errors cleanly
   }
 }
 
-function syncCompletedPromptIdsAndNotify(attempts: SavedAttempt[]): void {
+function syncCompletedPromptIdsAndNotify(attempts: ScopedAttempt[]): void {
   if (!isBrowser()) return;
   const promptIds = Array.from(
     new Set(
@@ -67,7 +86,10 @@ function syncCompletedPromptIdsAndNotify(attempts: SavedAttempt[]): void {
   );
 
   try {
-    window.localStorage.setItem(COMPLETED_PROMPTS_STORAGE_NAME, JSON.stringify(promptIds));
+    window.localStorage.setItem(
+      getScopedStorageKey(COMPLETED_PROMPTS_STORAGE_NAME),
+      JSON.stringify(promptIds),
+    );
   } catch {
     // Ignore storage quota errors
   }
@@ -194,25 +216,31 @@ export async function listAttempts(): Promise<SavedAttempt[]> {
 
   if (hasIndexedDB()) {
     try {
-      const rows = await idbGetAllAttempts();
-      return sortAttemptsNewestFirst(rows);
+      const rows = (await idbGetAllAttempts()) as ScopedAttempt[];
+      return sortAttemptsNewestFirst(rows.filter(belongsToActiveAccount));
     } catch {
       // Transparent fallback to localStorage
     }
   }
 
-  return sortAttemptsNewestFirst(readLocalStorageAttempts());
+  return sortAttemptsNewestFirst(readLocalStorageAttempts().filter(belongsToActiveAccount));
 }
 
 export async function saveAttempt(attempt: SavedAttempt): Promise<void> {
   if (!isBrowser()) return;
 
-  let allAttempts: SavedAttempt[] | null = null;
+  const scope = getActiveAccountScope();
+  const scopedAttempt: ScopedAttempt = scope
+    ? { ...attempt, accountUsername: scope }
+    : { ...attempt };
+
+  let allAttempts: ScopedAttempt[] | null = null;
 
   if (hasIndexedDB()) {
     try {
-      await idbPutAttempt(attempt);
-      allAttempts = sortAttemptsNewestFirst(await idbGetAllAttempts());
+      await idbPutAttempt(scopedAttempt);
+      const rows = (await idbGetAllAttempts()) as ScopedAttempt[];
+      allAttempts = sortAttemptsNewestFirst(rows.filter(belongsToActiveAccount));
       writeLocalStorageAttempts(allAttempts);
     } catch {
       allAttempts = null;
@@ -221,7 +249,7 @@ export async function saveAttempt(attempt: SavedAttempt): Promise<void> {
 
   if (allAttempts === null) {
     const existing = readLocalStorageAttempts().filter((item) => item.id !== attempt.id);
-    allAttempts = sortAttemptsNewestFirst([attempt, ...existing]);
+    allAttempts = sortAttemptsNewestFirst([scopedAttempt, ...existing]);
     writeLocalStorageAttempts(allAttempts);
   }
 
@@ -231,12 +259,13 @@ export async function saveAttempt(attempt: SavedAttempt): Promise<void> {
 export async function deleteAttempt(id: string): Promise<void> {
   if (!isBrowser()) return;
 
-  let remaining: SavedAttempt[] | null = null;
+  let remaining: ScopedAttempt[] | null = null;
 
   if (hasIndexedDB()) {
     try {
       await idbDeleteAttempt(id);
-      remaining = sortAttemptsNewestFirst(await idbGetAllAttempts());
+      const rows = (await idbGetAllAttempts()) as ScopedAttempt[];
+      remaining = sortAttemptsNewestFirst(rows.filter(belongsToActiveAccount));
       writeLocalStorageAttempts(remaining);
     } catch {
       remaining = null;
@@ -258,7 +287,17 @@ export async function clearAttempts(): Promise<void> {
 
   if (hasIndexedDB()) {
     try {
-      await idbClearAttempts();
+      const scope = getActiveAccountScope();
+      if (!scope) {
+        await idbClearAttempts();
+      } else {
+        const rows = (await idbGetAllAttempts()) as ScopedAttempt[];
+        for (const row of rows) {
+          if (row.accountUsername === scope) {
+            await idbDeleteAttempt(row.id);
+          }
+        }
+      }
     } catch {
       // Fall through to localStorage cleanup
     }
@@ -283,7 +322,7 @@ export async function getCompletedPromptIds(): Promise<string[]> {
   }
 
   try {
-    const raw = window.localStorage.getItem(COMPLETED_PROMPTS_STORAGE_NAME);
+    const raw = window.localStorage.getItem(getScopedStorageKey(COMPLETED_PROMPTS_STORAGE_NAME));
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];

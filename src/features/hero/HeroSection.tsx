@@ -113,7 +113,7 @@ export function HeroSection() {
         }
       >
         <h1 className="hero-headline mx-auto max-w-[14ch] tracking-[-0.035em]">
-          Nguyen Xuan Hai IELTS
+          Nguyen Xuan Hai IELTS Writing
         </h1>
       </div>
 

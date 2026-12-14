@@ -7,6 +7,13 @@ import type { ProgressHistoryProps, SavedAttempt } from '@/types/contracts';
 
 type FilterMode = 'all' | 'task1' | 'task2';
 
+function formatAttemptDuration(seconds: number): string {
+  const safe = Math.max(0, Math.round(seconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
 function formatAttemptDate(iso: string): string {
   const parsed = Date.parse(iso);
   if (Number.isNaN(parsed)) return iso;
@@ -315,6 +322,17 @@ export function ProgressHistory({
                         </span>
                         <span className="text-white/45">·</span>
                         <span className="text-white/65">{attempt.result.wordCount} words</span>
+                        {typeof attempt.durationSeconds === 'number' && (
+                          <>
+                            <span className="text-white/45">·</span>
+                            <span
+                              data-testid="history-attempt-duration"
+                              className="tabular-nums text-white/75"
+                            >
+                              ⏱ {formatAttemptDuration(attempt.durationSeconds)}
+                            </span>
+                          </>
+                        )}
                       </div>
                       <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-white/90">
                         {attempt.prompt}
@@ -350,6 +368,7 @@ export function ProgressHistory({
                         task={attempt.task}
                         essay={attempt.essay}
                         targetBand={attempt.targetBand}
+                        durationSeconds={attempt.durationSeconds}
                         result={attempt.result}
                         onClose={() => setExpandedId(null)}
                       />

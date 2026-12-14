@@ -345,10 +345,18 @@ function CriterionCard({
   );
 }
 
+function formatDurationLabel(totalSeconds: number): string {
+  const safe = Math.max(0, Math.round(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
 export function FeedbackPanel({
   task,
   essay,
   targetBand,
+  durationSeconds,
   result,
   onClose,
   onRegrade,
@@ -431,6 +439,14 @@ export function FeedbackPanel({
               <span className="rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-2.5 py-0.5 text-[11px] font-medium text-[#0A0A0A]">
                 {result.wordCount} words
               </span>
+              {typeof durationSeconds === 'number' && (
+                <span
+                  data-testid="feedback-duration-badge"
+                  className="rounded-full border border-[#EDEDED] bg-[#F6F6F6] px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-[#0A0A0A]"
+                >
+                  ⏱ {formatDurationLabel(durationSeconds)}
+                </span>
+              )}
               <span
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${overallTone.bg} ${overallTone.text} ${overallTone.border}`}
               >
@@ -546,6 +562,20 @@ export function FeedbackPanel({
           </div>
 
           <FreeFormFeedbackView content={result.geminiFeedback!} />
+
+          {essay.trim().length > 0 && (
+            <details className="rounded-[20px] border border-[#EEEEEE] bg-[#FAFAFA] p-5">
+              <summary className="cursor-pointer list-none text-xs font-bold uppercase tracking-[0.12em] text-[#0A0A0A]">
+                ▾ Xem lại bài viết đã nộp ({result.wordCount} words)
+              </summary>
+              <div
+                data-testid="submitted-essay-review"
+                className="mt-3 whitespace-pre-wrap rounded-2xl border border-[#EDEDED] bg-white p-4 text-sm leading-7 text-[#0A0A0A]"
+              >
+                {essay}
+              </div>
+            </details>
+          )}
         </>
       )}
 

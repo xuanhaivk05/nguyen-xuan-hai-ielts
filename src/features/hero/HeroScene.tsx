@@ -49,12 +49,12 @@ function ExtrudedBrandMonument() {
       <Center position={[0, -0.32, 0.06]}>
         <Text3D
           font="/fonts/PlusJakartaSans-Bold.typeface.json"
-          size={0.96}
-          height={0.26}
+          size={0.68}
+          height={0.22}
           curveSegments={18}
           bevelEnabled
-          bevelThickness={0.028}
-          bevelSize={0.018}
+          bevelThickness={0.024}
+          bevelSize={0.015}
           bevelOffset={0}
           bevelSegments={6}
           letterSpacing={-0.025}
@@ -62,7 +62,7 @@ function ExtrudedBrandMonument() {
           castShadow
           receiveShadow
         >
-          IELTS
+          IELTS WRITING
         </Text3D>
       </Center>
     </group>
@@ -216,9 +216,9 @@ export function HeroScene({ scrollProgressRef, onFirstFrame }: HeroSceneProps) {
           />
         </mesh>
 
-        {/* Accent 4 of 4: Frosted Monochrome Glass Pill Chip ("Band 9.0") */}
-        <group ref={badgeRef} position={[2.55, -0.52, 0.58]} rotation={[0.04, -0.22, 0.05]}>
-          <RoundedBox args={[1.48, 0.48, 0.12]} radius={0.22} smoothness={6} castShadow>
+        {/* Accent 4 of 4: Frosted Monochrome Glass Pill Chip ("RACE TO 9.0") */}
+        <group ref={badgeRef} position={[2.68, -0.58, 0.58]} rotation={[0.04, -0.22, 0.05]}>
+          <RoundedBox args={[1.86, 0.48, 0.12]} radius={0.22} smoothness={6} castShadow>
             <meshPhysicalMaterial
               color="#F2F2F2"
               transmission={0.72}
@@ -235,13 +235,13 @@ export function HeroScene({ scrollProgressRef, onFirstFrame }: HeroSceneProps) {
             <Text
               font="/fonts/PlusJakartaSans-Bold.ttf"
               position={[0, 0, 0.072]}
-              fontSize={0.165}
+              fontSize={0.142}
               letterSpacing={0.04}
               anchorX="center"
               anchorY="middle"
               color="#0A0A0A"
             >
-              BAND 9.0
+              RACE TO 9.0
             </Text>
           </Suspense>
         </group>

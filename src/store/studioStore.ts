@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { UserProfile } from '@/lib/auth/account-store';
 import { UI_LOCALE_STORAGE_KEY, type UiLocale } from '@/lib/i18n/uiCopy';
 import type { ActiveModuleId, PinnedLabBrief, SavedAttempt } from '@/types/contracts';
 
@@ -17,8 +18,10 @@ export interface StudioState {
   translatePromptNonce: number;
   uiLocale: UiLocale;
   tourOpen: boolean;
+  currentUser: UserProfile | null;
   setActiveModule: (module: ActiveModuleId) => void;
   setWritingMode: (mode: WritingMode) => void;
+  setCurrentUser: (user: UserProfile | null) => void;
   requestModuleFlip: (target: ActiveModuleId) => void;
   setCompletedPromptIds: (ids: string[]) => void;
   recordCompletedAttempt: (attempt: SavedAttempt) => void;
@@ -87,6 +90,7 @@ export const useStudioStore = create<StudioState>((set) => ({
   translatePromptNonce: 0,
   uiLocale: 'en',
   tourOpen: false,
+  currentUser: null,
 
   setActiveModule: (module) =>
     set({
@@ -97,6 +101,12 @@ export const useStudioStore = create<StudioState>((set) => ({
     set({
       writingMode: mode,
     }),
+
+  setCurrentUser: (user) =>
+    set((state) => ({
+      currentUser: user,
+      refreshToken: state.refreshToken + 1,
+    })),
 
   requestModuleFlip: (target) =>
     set((state) => ({
@@ -179,5 +189,6 @@ export const useStudioStore = create<StudioState>((set) => ({
       translatePromptNonce: 0,
       uiLocale: 'en',
       tourOpen: false,
+      currentUser: null,
     }),
 }));

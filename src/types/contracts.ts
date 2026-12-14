@@ -517,6 +517,7 @@ export type SavedAttempt = {
   prompt: string;
   essay: string;
   targetBand: number;
+  durationSeconds?: number;
   result: GradeResult;
 };
 
@@ -532,6 +533,7 @@ export type FeedbackPanelProps = {
   task: ActiveModuleId;
   essay: string;
   targetBand: number;
+  durationSeconds?: number;
   result: GradeResult;
   onClose?: () => void;
   /**

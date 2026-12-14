@@ -124,6 +124,7 @@ interface GradedSnapshot {
   promptId: string;
   essay: string;
   targetBand: TargetBand;
+  durationSeconds: number;
   result: GradeResult;
   previousBand: number | null;
 }
@@ -386,6 +387,9 @@ export function WritingWorkspace({
       }
 
       const validatedResult: GradeResult = parsedResult.data;
+      const elapsedSeconds = isActualTest
+        ? Math.max(0, actualTestSeconds - actualSecondsLeft)
+        : practiceElapsedSeconds;
       const attempt: SavedAttempt = {
         id: makeAttemptId(),
         createdAt: new Date().toISOString(),
@@ -396,6 +400,7 @@ export function WritingWorkspace({
         prompt: promptText,
         essay: trimmedEssay,
         targetBand: band,
+        durationSeconds: elapsedSeconds,
         result: validatedResult,
       };
 
@@ -405,6 +410,7 @@ export function WritingWorkspace({
         promptId,
         essay: trimmedEssay,
         targetBand: band,
+        durationSeconds: elapsedSeconds,
         result: validatedResult,
         previousBand,
       });
@@ -741,6 +747,7 @@ export function WritingWorkspace({
             task,
             essay: activeFeedback.essay,
             targetBand: activeFeedback.targetBand,
+            durationSeconds: activeFeedback.durationSeconds,
             result: activeFeedback.result,
             onClose: () => setGradedSnapshot(null),
             onRegrade: handleRegradeRevision,

@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PillButton } from '@/components/ui/PillButton';
 import { useReducedMotionPreference } from '@/components/ui/useReducedMotionPreference';
+import { logoutAccount, updateActiveUserProfile } from '@/lib/auth/account-store';
 import { UI_COPY, UI_LOCALE_STORAGE_KEY } from '@/lib/i18n/uiCopy';
+import { processUploadedPromptImage } from '@/lib/prompts/image-upload';
 import { scrollToSection, syncUrlHash, useStudioStore } from '@/store/studioStore';
 
 function MonogramMark() {
@@ -34,7 +36,23 @@ export function TopNav() {
   const uiLocale = useStudioStore((s) => s.uiLocale);
   const setUiLocale = useStudioStore((s) => s.setUiLocale);
   const setTourOpen = useStudioStore((s) => s.setTourOpen);
+  const currentUser = useStudioStore((s) => s.currentUser);
+  const setCurrentUser = useStudioStore((s) => s.setCurrentUser);
   const prefersReducedMotion = useReducedMotionPreference();
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const avatarInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleAvatarUpload = async (file: File | undefined | null) => {
+    if (!file || !file.type.startsWith('image/')) return;
+    try {
+      const processed = await processUploadedPromptImage(file);
+      const updated = updateActiveUserProfile({ avatarUrl: processed.previewDataUrl });
+      if (updated) setCurrentUser(updated);
+      setUserMenuOpen(false);
+    } catch {
+      // Ignore invalid image errors
+    }
+  };
 
   const t = UI_COPY[uiLocale];
 
@@ -71,23 +89,85 @@ export function TopNav() {
       className="relative z-30 border-b border-[#EEEEEE] bg-[#FFFFFF]/95 px-4 py-3.5 backdrop-blur-sm sm:px-7 md:px-10 md:py-4"
     >
       <div className="flex items-center justify-between gap-3">
-        {/* Brand Monogram + Wordmark */}
-        <a
-          href="#hero-studio"
-          onClick={(event) => {
-            event.preventDefault();
-            scrollToSection('hero-studio', prefersReducedMotion);
-          }}
-          className="group inline-flex items-center gap-2.5 rounded-full py-0.5 pr-2 text-[#0A0A0A] transition-opacity duration-300 hover:opacity-80"
-        >
-          <MonogramMark />
-          <span className="text-[15px] font-bold tracking-[-0.02em] sm:text-base">
-            Nguyen Xuan Hai
-          </span>
-          <span className="hidden rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#6B6B6B] uppercase lg:inline-block">
-            IELTS
-          </span>
-        </a>
+        {/* Brand Monogram / User Avatar + Display Name */}
+        <div className="relative flex items-center gap-2">
+          <a
+            href="#hero-studio"
+            onClick={(event) => {
+              event.preventDefault();
+              scrollToSection('hero-studio', prefersReducedMotion);
+            }}
+            data-testid="topnav-brand"
+            className="group inline-flex items-center gap-2.5 rounded-full py-0.5 pr-2 text-[#0A0A0A] transition-opacity duration-300 hover:opacity-80"
+          >
+            {currentUser ? (
+              <img
+                src={currentUser.avatarUrl}
+                alt={currentUser.displayName}
+                data-testid="topnav-user-avatar"
+                className="h-8 w-8 shrink-0 rounded-full border border-[#E5E5E5] bg-[#F6F6F6] object-cover"
+              />
+            ) : (
+              <MonogramMark />
+            )}
+            <span
+              data-testid="topnav-user-name"
+              className="text-[15px] font-bold tracking-[-0.02em] sm:text-base"
+            >
+              {currentUser ? currentUser.displayName : 'Nguyen Xuan Hai'}
+            </span>
+            <span className="hidden rounded-full border border-[#EEEEEE] bg-[#F6F6F6] px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#6B6B6B] uppercase lg:inline-block">
+              IELTS
+            </span>
+          </a>
+
+          {currentUser && (
+            <div className="relative">
+              <button
+                type="button"
+                data-testid="topnav-user-menu-btn"
+                onClick={() => setUserMenuOpen((o) => !o)}
+                aria-expanded={userMenuOpen}
+                aria-label="Account menu"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#F6F6F6] text-[10px] font-bold text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+              >
+                ▾
+              </button>
+              {userMenuOpen && (
+                <div className="absolute left-0 top-8 z-40 w-48 rounded-2xl border border-[#E5E5E5] bg-white p-2 shadow-lg">
+                  <p className="truncate px-2.5 py-1 text-[11px] font-semibold text-[#6B6B6B]">
+                    @{currentUser.username}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => avatarInputRef.current?.click()}
+                    className="w-full rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-[#0A0A0A] hover:bg-[#F6F6F6]"
+                  >
+                    Đổi ảnh đại diện
+                  </button>
+                  <input
+                    ref={avatarInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    onChange={(e) => void handleAvatarUpload(e.target.files?.[0])}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    data-testid="topnav-logout-btn"
+                    onClick={() => {
+                      logoutAccount();
+                      setUserMenuOpen(false);
+                    }}
+                    className="w-full rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-[#7D2727] hover:bg-[#F9ECEC]"
+                  >
+                    Đăng xuất / Đổi tài khoản
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Links + Guide Trigger + VIE/ENG Switcher + Primary CTA */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3.5">
