@@ -11,6 +11,12 @@ import {
   logoutAccount,
   registerAccount,
 } from '@/lib/auth/account-store';
+import {
+  createSessionToken,
+  hashPasswordScrypt,
+  verifyPasswordScrypt,
+  verifySessionToken,
+} from '@/lib/server/session';
 import { clearAttempts, listAttempts, saveAttempt } from '@/lib/storage/attempts-store';
 import { useStudioStore } from '@/store/studioStore';
 import type { GradeResult, SavedAttempt } from '@/types/contracts';
@@ -194,5 +200,15 @@ describe('Account Registration, Duplicate Guard, Per-Account Reports & Duration 
 
     render(<ProgressHistory attempts={[attempt]} />);
     expect(screen.getByTestId('history-attempt-duration')).toHaveTextContent('18:45');
+  });
+
+  it('hashes passwords with scrypt and signs/verifies server session tokens', () => {
+    const stored = hashPasswordScrypt('my-secret-pass');
+    expect(verifyPasswordScrypt('my-secret-pass', stored)).toBe(true);
+    expect(verifyPasswordScrypt('wrong-pass', stored)).toBe(false);
+
+    const token = createSessionToken('xuanhai99');
+    expect(verifySessionToken(token)).toBe('xuanhai99');
+    expect(verifySessionToken(`${token}tampered`)).toBeNull();
   });
 });

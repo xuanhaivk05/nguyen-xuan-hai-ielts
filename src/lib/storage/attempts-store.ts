@@ -214,6 +214,25 @@ async function idbClearAttempts(): Promise<void> {
 export async function listAttempts(): Promise<SavedAttempt[]> {
   if (!isBrowser()) return [];
 
+  const scope = getActiveAccountScope();
+  if (scope && typeof fetch === 'function') {
+    try {
+      const res = await fetch('/api/attempts', {
+        method: 'GET',
+        credentials: 'include',
+        cache: 'no-store',
+      });
+      const data = (await res.json()) as { configured?: boolean; attempts?: SavedAttempt[] };
+      if (data.configured && res.ok && Array.isArray(data.attempts)) {
+        const sorted = sortAttemptsNewestFirst(data.attempts);
+        writeLocalStorageAttempts(sorted.map((item) => ({ ...item, accountUsername: scope })));
+        return sorted;
+      }
+    } catch {
+      // Fallback to local storage when offline or in unit tests
+    }
+  }
+
   if (hasIndexedDB()) {
     try {
       const rows = (await idbGetAllAttempts()) as ScopedAttempt[];
@@ -254,6 +273,19 @@ export async function saveAttempt(attempt: SavedAttempt): Promise<void> {
   }
 
   syncCompletedPromptIdsAndNotify(allAttempts);
+
+  if (scope && typeof fetch === 'function') {
+    try {
+      await fetch('/api/attempts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(attempt),
+      });
+    } catch {
+      // Ignore network errors; local copy is preserved
+    }
+  }
 }
 
 export async function deleteAttempt(id: string): Promise<void> {
@@ -305,6 +337,18 @@ export async function clearAttempts(): Promise<void> {
 
   writeLocalStorageAttempts([]);
   syncCompletedPromptIdsAndNotify([]);
+
+  const scope = getActiveAccountScope();
+  if (scope && typeof fetch === 'function') {
+    try {
+      await fetch('/api/attempts', {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+    } catch {
+      // Ignore network errors
+    }
+  }
 }
 
 export async function getCompletedPromptIds(): Promise<string[]> {

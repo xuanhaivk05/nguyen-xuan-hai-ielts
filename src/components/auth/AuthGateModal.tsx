@@ -7,6 +7,7 @@ import {
   getActiveUser,
   loginAccount,
   registerAccount,
+  syncSessionFromServer,
 } from '@/lib/auth/account-store';
 import { processUploadedPromptImage } from '@/lib/prompts/image-upload';
 import { useStudioStore } from '@/store/studioStore';
@@ -35,6 +36,7 @@ export function AuthGateModal() {
       setHydrated(true);
     };
     sync();
+    void syncSessionFromServer();
     window.addEventListener(AUTH_UPDATED_EVENT, sync);
     return () => window.removeEventListener(AUTH_UPDATED_EVENT, sync);
   }, [setCurrentUser]);

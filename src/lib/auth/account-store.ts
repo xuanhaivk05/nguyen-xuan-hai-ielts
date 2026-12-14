@@ -143,12 +143,57 @@ export function setActiveUserSession(profile: UserProfile | null): void {
   notifyAuthUpdated();
 }
 
+export async function syncSessionFromServer(): Promise<UserProfile | null> {
+  if (!isBrowser() || typeof fetch !== 'function') return getActiveUser();
+  try {
+    const res = await fetch('/api/auth/me', {
+      method: 'GET',
+      credentials: 'include',
+      cache: 'no-store',
+    });
+    const data = (await res.json()) as { configured?: boolean; user?: UserProfile | null };
+    if (data.configured) {
+      const serverUser = data.user ?? null;
+      setActiveUserSession(serverUser);
+      return serverUser;
+    }
+  } catch {
+    // Fallback to local session when server is unreachable or in tests
+  }
+  return getActiveUser();
+}
+
 export async function registerAccount(input: {
   username: string;
   password: string;
   displayName: string;
   avatarUrl: string;
 }): Promise<{ ok: true; user: UserProfile } | { ok: false; error: string }> {
+  if (isBrowser() && typeof fetch === 'function') {
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(input),
+      });
+      const data = (await res.json()) as {
+        configured?: boolean;
+        user?: UserProfile;
+        error?: string;
+      };
+      if (data.configured) {
+        if (res.ok && data.user) {
+          setActiveUserSession(data.user);
+          return { ok: true, user: data.user };
+        }
+        return { ok: false, error: data.error || 'Không thể đăng ký tài khoản.' };
+      }
+    } catch {
+      // Fallback to local registration when running offline or in unit tests
+    }
+  }
+
   const username = normalizeUsername(input.username);
   const displayName = input.displayName.trim();
   const password = input.password;
@@ -200,6 +245,31 @@ export async function loginAccount(input: {
   username: string;
   password: string;
 }): Promise<{ ok: true; user: UserProfile } | { ok: false; error: string }> {
+  if (isBrowser() && typeof fetch === 'function') {
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(input),
+      });
+      const data = (await res.json()) as {
+        configured?: boolean;
+        user?: UserProfile;
+        error?: string;
+      };
+      if (data.configured) {
+        if (res.ok && data.user) {
+          setActiveUserSession(data.user);
+          return { ok: true, user: data.user };
+        }
+        return { ok: false, error: data.error || 'Không thể đăng nhập.' };
+      }
+    } catch {
+      // Fallback to local login when running offline or in unit tests
+    }
+  }
+
   const username = normalizeUsername(input.username);
   const users = readUsersMap();
   const record = users[username];
@@ -245,9 +315,28 @@ export function updateActiveUserProfile(
   }
 
   setActiveUserSession(nextProfile);
+
+  if (isBrowser() && typeof fetch === 'function') {
+    void fetch('/api/auth/profile', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        ...(updates.displayName?.trim() ? { displayName: updates.displayName.trim() } : {}),
+        ...(updates.avatarUrl ? { avatarUrl: updates.avatarUrl } : {}),
+      }),
+    }).catch(() => undefined);
+  }
+
   return nextProfile;
 }
 
 export function logoutAccount(): void {
   setActiveUserSession(null);
+  if (isBrowser() && typeof fetch === 'function') {
+    void fetch('/api/auth/logout', {
+      method: 'POST',
+      credentials: 'include',
+    }).catch(() => undefined);
+  }
 }
