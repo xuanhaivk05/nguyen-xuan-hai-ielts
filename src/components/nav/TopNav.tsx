@@ -41,7 +41,48 @@ export function TopNav() {
   const openAuthModal = useStudioStore((s) => s.openAuthModal);
   const prefersReducedMotion = useReducedMotionPreference();
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [nameDraft, setNameDraft] = useState('');
+  const [nameSavedNotice, setNameSavedNotice] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
+  const userMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!userMenuOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
+        setUserMenuOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setUserMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [userMenuOpen]);
+
+  const handleOpenSettings = () => {
+    if (!userMenuOpen && currentUser) {
+      setNameDraft(currentUser.displayName);
+      setNameSavedNotice(false);
+    }
+    setUserMenuOpen((o) => !o);
+  };
+
+  const handleRenameSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = nameDraft.trim();
+    if (!trimmed) return;
+    const updated = updateActiveUserProfile({ displayName: trimmed });
+    if (updated) {
+      setCurrentUser(updated);
+      setNameSavedNotice(true);
+      setTimeout(() => setNameSavedNotice(false), 1800);
+    }
+  };
 
   const handleAvatarUpload = async (file: File | undefined | null) => {
     if (!file || !file.type.startsWith('image/')) return;
@@ -122,48 +163,135 @@ export function TopNav() {
             </span>
           </a>
 
+          {!currentUser && (
+            <button
+              type="button"
+              data-testid="topnav-login-btn"
+              onClick={openAuthModal}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#0A0A0A]"
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>{uiLocale === 'vi' ? 'Đăng nhập' : 'Sign in'}</span>
+            </button>
+          )}
+
           {currentUser && (
-            <div className="relative">
+            <div ref={userMenuRef} className="relative">
               <button
                 type="button"
                 data-testid="topnav-user-menu-btn"
-                onClick={() => setUserMenuOpen((o) => !o)}
+                onClick={handleOpenSettings}
                 aria-expanded={userMenuOpen}
-                aria-label="Account menu"
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#F6F6F6] text-[10px] font-bold text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                aria-label={uiLocale === 'vi' ? 'Cài đặt tài khoản' : 'Account settings'}
+                title={uiLocale === 'vi' ? 'Cài đặt tài khoản' : 'Account settings'}
+                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#E5E5E5] bg-[#F6F6F6] text-[#6B6B6B] transition-colors hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
               >
-                ▾
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
               </button>
               {userMenuOpen && (
-                <div className="absolute left-0 top-8 z-40 w-48 rounded-2xl border border-[#E5E5E5] bg-white p-2 shadow-lg">
-                  <p className="truncate px-2.5 py-1 text-[11px] font-semibold text-[#6B6B6B]">
+                <div
+                  data-testid="topnav-settings-menu"
+                  className="absolute left-0 top-9 z-40 w-64 rounded-2xl border border-[#E5E5E5] bg-white p-3 shadow-lg"
+                >
+                  <p className="truncate px-1 pb-2 text-[11px] font-semibold text-[#6B6B6B]">
                     @{currentUser.username}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => avatarInputRef.current?.click()}
-                    className="w-full rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-[#0A0A0A] hover:bg-[#F6F6F6]"
+
+                  <form
+                    onSubmit={handleRenameSubmit}
+                    className="space-y-1.5 border-t border-[#F1F1F1] pt-2"
                   >
-                    Đổi ảnh đại diện
-                  </button>
-                  <input
-                    ref={avatarInputRef}
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp,image/gif"
-                    onChange={(e) => void handleAvatarUpload(e.target.files?.[0])}
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    data-testid="topnav-logout-btn"
-                    onClick={() => {
-                      logoutAccount();
-                      setUserMenuOpen(false);
-                    }}
-                    className="w-full rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-[#7D2727] hover:bg-[#F9ECEC]"
-                  >
-                    Đăng xuất / Đổi tài khoản
-                  </button>
+                    <label
+                      htmlFor="topnav-rename-input"
+                      className="block text-[11px] font-semibold text-[#6B6B6B]"
+                    >
+                      {uiLocale === 'vi' ? 'Đổi tên hiển thị' : 'Display name'}
+                    </label>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        id="topnav-rename-input"
+                        data-testid="topnav-rename-input"
+                        type="text"
+                        value={nameDraft}
+                        onChange={(e) => {
+                          setNameDraft(e.target.value);
+                          if (nameSavedNotice) setNameSavedNotice(false);
+                        }}
+                        maxLength={40}
+                        className="min-w-0 flex-1 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-1.5 text-xs font-medium text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
+                      />
+                      <button
+                        type="submit"
+                        data-testid="topnav-rename-save-btn"
+                        disabled={!nameDraft.trim()}
+                        className="shrink-0 cursor-pointer rounded-xl bg-[#0A0A0A] px-2.5 py-1.5 text-xs font-semibold text-white hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        {uiLocale === 'vi' ? 'Lưu' : 'Save'}
+                      </button>
+                    </div>
+                    {nameSavedNotice && (
+                      <p
+                        data-testid="topnav-rename-saved"
+                        className="text-[11px] font-medium text-[#2E6F40]"
+                      >
+                        {uiLocale === 'vi' ? 'Đã cập nhật tên.' : 'Name updated.'}
+                      </p>
+                    )}
+                  </form>
+
+                  <div className="mt-2 space-y-1 border-t border-[#F1F1F1] pt-2">
+                    <button
+                      type="button"
+                      onClick={() => avatarInputRef.current?.click()}
+                      className="w-full cursor-pointer rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-[#0A0A0A] hover:bg-[#F6F6F6]"
+                    >
+                      {uiLocale === 'vi' ? 'Đổi ảnh đại diện' : 'Change avatar'}
+                    </button>
+                    <input
+                      ref={avatarInputRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                      onChange={(e) => void handleAvatarUpload(e.target.files?.[0])}
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      data-testid="topnav-logout-btn"
+                      onClick={() => {
+                        logoutAccount();
+                        setUserMenuOpen(false);
+                      }}
+                      className="w-full cursor-pointer rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold text-[#7D2727] hover:bg-[#F9ECEC]"
+                    >
+                      {uiLocale === 'vi' ? 'Đăng xuất' : 'Log out'}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -206,17 +334,6 @@ export function TopNav() {
               {t.nav.history}
             </a>
           </nav>
-
-          {!currentUser && (
-            <button
-              type="button"
-              data-testid="topnav-login-btn"
-              onClick={openAuthModal}
-              className="inline-flex cursor-pointer items-center rounded-full border border-[#0A0A0A] bg-white px-3 py-1.5 text-xs font-bold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
-            >
-              {uiLocale === 'vi' ? 'Đăng nhập' : 'Sign in'}
-            </button>
-          )}
 
           {/* Re-open Guided Tour Button */}
           <button

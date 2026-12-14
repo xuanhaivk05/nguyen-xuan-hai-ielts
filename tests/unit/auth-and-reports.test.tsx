@@ -150,6 +150,18 @@ describe('Account Registration, Duplicate Guard, Per-Account Reports & Duration 
 
     expect(screen.getByTestId('topnav-user-name')).toHaveTextContent('Ngọc Hân');
     expect(screen.getByTestId('topnav-user-avatar')).toHaveAttribute('src', '/avatars/panda.svg');
+
+    // Open settings button -> rename display name -> logout
+    fireEvent.click(screen.getByTestId('topnav-user-menu-btn'));
+    expect(screen.getByTestId('topnav-settings-menu')).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId('topnav-rename-input'), {
+      target: { value: 'Ngọc Hân IELTS' },
+    });
+    fireEvent.click(screen.getByTestId('topnav-rename-save-btn'));
+    expect(screen.getByTestId('topnav-user-name')).toHaveTextContent('Ngọc Hân IELTS');
+
+    fireEvent.click(screen.getByTestId('topnav-logout-btn'));
+    expect(screen.getByTestId('topnav-login-btn')).toBeInTheDocument();
   });
 
   it('displays writing duration in FeedbackPanel and ProgressHistory report with essay review', async () => {
